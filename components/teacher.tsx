@@ -45,6 +45,7 @@ export default function Teacher() {
                 height={SHAUNA_NEON.height}
                 sizes="(max-width: 768px) 100vw, 600px"
                 style={{ width: "100%", height: "auto", display: "block" }}
+                priority
               />
             </div>
           </div>
