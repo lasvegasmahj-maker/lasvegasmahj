@@ -129,9 +129,10 @@ test.describe("booking paths", () => {
   test("the lessons page offers a direct way to the class dates", async ({ page }) => {
     await page.goto("/mahjong-lessons-las-vegas");
     // Every button on this page used to lead back to the homepage.
-    const link = page.locator("main a.btn-outline", { hasText: "See the Class Schedule" });
-    await expect(link).toHaveAttribute("href", "/schedule");
-    await link.click();
+    const links = page.locator("main a.btn-outline", { hasText: "See the Class Schedule" });
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) await expect(link).toHaveAttribute("href", "/schedule");
+    await links.first().click();
     await expect(page).toHaveURL(/\/schedule$/);
   });
 
@@ -139,6 +140,10 @@ test.describe("booking paths", () => {
     // On a phone "Back to Homepage" used to wrap onto "Book a Lesson" and take a quarter to
     // a third of its tap area.
     for (const width of [360, 390, 430, 1280]) {
+      // Resizing an open page makes it ask for its photo at the new size, and leaving at once
+      // abandons that request; the local server then never answers the next request for the
+      // same photo. Resizing a blank page asks for nothing.
+      await page.goto("about:blank");
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/mahjong-lessons-las-vegas");
       const section = page.locator("main section", { hasText: "Ready to Play?" });
@@ -169,8 +174,10 @@ test.describe("booking paths", () => {
   test("the open play page's first button lands on the dates it promises", async ({ page }) => {
     await page.goto("/mahjong-open-play-las-vegas");
     await page.locator("main a.btn-primary", { hasText: "See Open Play Dates" }).first().click();
-    await expect(page).toHaveURL(/\/schedule#calendar$/);
+    // The button now opens the calendar already filtered to Open Play (approved 2026-12 visual review).
+    await expect(page).toHaveURL(/\/schedule\?show=open-play#calendar$/);
     await expect(page.locator("#calendar")).toBeInViewport();
+    await expect(page.locator('.sched-filter-btn[aria-pressed="true"]')).toContainText("Open Play");
   });
 });
 

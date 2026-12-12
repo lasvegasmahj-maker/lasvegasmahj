@@ -395,9 +395,9 @@ section {
 
 .section-label {
   font-family: var(--font-nav);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   /* --pink is 4.16:1 on navy-dark and 3.53:1 on navy at this size; --pink-light holds 4.5:1 on both. */
   color: var(--pink-light);
@@ -519,7 +519,7 @@ section {
   display: inline-block;
   margin-top: 0.85rem;
   font-family: var(--font-nav);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -641,7 +641,7 @@ section {
 
 .press-card-outlet {
   font-family: var(--font-nav);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -663,7 +663,7 @@ section {
 
 .press-card-cta {
   font-family: var(--font-nav);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -953,7 +953,7 @@ section {
 }
 
 .classes-cta p {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: rgba(255,255,255,0.65);
   line-height: 1.7;
   margin-bottom: 1.5rem;
@@ -965,7 +965,7 @@ section {
   align-items: center;
   padding: 0.8rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.07);
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .price-row:last-child { border-bottom: none; }
@@ -1025,7 +1025,7 @@ section {
 }
 
 .testimonial p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: rgba(255,255,255,0.72);
   font-style: italic;
   line-height: 1.65;
@@ -1421,8 +1421,8 @@ footer {
 .expect-num {
   font-family: var(--font-heading);
   font-size: 2.2rem;
-  color: var(--pink);
-  opacity: 0.4;
+  color: var(--pink-light);
+  opacity: 0.8;
   flex-shrink: 0;
   line-height: 1;
   padding-top: 0.2rem;
@@ -1513,10 +1513,10 @@ footer {
   z-index: 0;
 }
 
-@supports (background-image: image-set(url('/tile-texture-v2.webp') type('image/webp'))) {
+@supports (background-image: image-set(url('/tile-texture-v3.avif') type('image/avif'))) {
   .tile-bg::before {
     background-image: image-set(
-      url('/tile-texture-v2.webp') type('image/webp'),
+      url('/tile-texture-v3.avif') type('image/avif'),
       url('/tile-texture-v2.jpg') type('image/jpeg')
     );
   }
@@ -1962,7 +1962,7 @@ footer {
    twin: the bar is sized in rem, so a visitor who raises the browser's text size gets the
    menu button at a proportionally wider window instead of links running off the screen.
    At the default text size the two halves are the same width. */
-@media (max-width: 1439px), (max-width: 89.9375em) {
+@media (max-width: 1535px), (max-width: 95.9375em) {
   nav { padding: 1rem 1.5rem; }
   .nav-links { gap: 1rem; }
   .nav-links a { font-size: 0.72rem; letter-spacing: 0.06em; }
@@ -2022,7 +2022,7 @@ footer {
   .hero { padding: 5rem 1.2rem 6.5rem; min-height: 90vh; }
   .hero-title .line1,
   .hero-title .line2 { font-size: clamp(3rem, 18vw, 6rem); }
-  .hero-sub { font-size: 0.95rem; }
+  .hero-sub { font-size: 1rem; font-weight: 400; }
   .hero-btns { flex-direction: column; align-items: center; gap: 0.8rem; }
   .btn-primary, .btn-outline { width: 100%; text-align: center; }
 
@@ -2056,7 +2056,7 @@ footer {
 
   /* Testimonials */
   .testimonials-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
-  .testimonial p { font-size: 0.95rem !important; }
+  .testimonial p { font-size: 1rem !important; }
 
   /* About: winner photo gallery */
   .about-winners-grid { grid-template-columns: 1fr 1fr; gap: 0.85rem; }
@@ -2099,7 +2099,9 @@ footer {
   .why-pillars { grid-template-columns: 1fr 1fr; }
 
   /* Price row */
-  .price-row { font-size: 0.9rem; }
+  .price-row { font-size: 0.95rem; }
+
+  .instructor-photos { order: 2; }
 
   /* Book now button */
   .classes-cta a.btn-primary { padding: 0.9rem 1rem; }
@@ -2114,7 +2116,7 @@ footer {
   .hero-title .line1,
   .hero-title .line2 { font-size: clamp(2.5rem, 20vw, 4rem); }
   .section-title { font-size: clamp(1.6rem, 10vw, 2.5rem); }
-  .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.2em; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; }
   .tier { flex-direction: column; gap: 0.5rem; }
   .tier-num { font-size: 0.9rem; }
   .testimonials-grid { grid-template-columns: 1fr !important; }
@@ -2132,4 +2134,219 @@ footer {
   .scroll-hint { animation: none; }
   .lesson-card { transition: none; }
   .lesson-card:hover { transform: none; }
+}
+
+/* The larger page-top labels wrapped onto a second line on a phone; tighter spacing keeps them on one. */
+@media (max-width: 480px) {
+  .section-label { letter-spacing: 0.14em; }
+}
+
+.sched-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sched-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
+}
+.sched-filter-label {
+  flex: none;
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-right: 0.15rem;
+}
+.sched-filter-btn {
+  flex: none;
+  appearance: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 999px;
+  padding: 0 0.95rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+.sched-filter-btn:hover { border-color: var(--green); }
+.sched-filter-btn[aria-pressed="true"] {
+  color: var(--green);
+  border-color: var(--green);
+  background: rgba(57,230,57,0.12);
+}
+.sched-filter-count { font-weight: 400; color: rgba(255,255,255,0.7); }
+
+/* The id and !important keep this ahead of the phone layout rule below. Nothing here applies until
+   the list carries data-show, so every card shows when scripts are off. */
+#calendar .sched-list[data-show="mahj-101"] .sched-card:not([data-kind="mahj-101"]),
+#calendar .sched-list[data-show="mahj-102"] .sched-card:not([data-kind="mahj-102"]),
+#calendar .sched-list[data-show="mahj-103"] .sched-card:not([data-kind="mahj-103"]),
+#calendar .sched-list[data-show="open-play"] .sched-card:not([data-kind="open-play"]),
+#calendar .sched-list[data-show="more"] .sched-card:not([data-kind="more"]) { display: none !important; }
+
+.sched-list[data-show="mahj-101"] .sched-month:not(:has(.sched-card[data-kind="mahj-101"])),
+.sched-list[data-show="mahj-102"] .sched-month:not(:has(.sched-card[data-kind="mahj-102"])),
+.sched-list[data-show="mahj-103"] .sched-month:not(:has(.sched-card[data-kind="mahj-103"])),
+.sched-list[data-show="open-play"] .sched-month:not(:has(.sched-card[data-kind="open-play"])),
+.sched-list[data-show="more"] .sched-month:not(:has(.sched-card[data-kind="more"])) { display: none; }
+
+.sched-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+}
+
+.sched-details { margin-top: 0.3rem; }
+.sched-details summary {
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 6px 0;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+.sched-details summary::-webkit-details-marker { display: none; }
+.sched-details summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+.sched-details[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.sched-details summary:hover { text-decoration: underline; }
+.sched-details summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.sched-details p {
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0.2rem 0 0;
+}
+
+@media (max-width: 768px) {
+  .sched-filter-btn { min-height: 44px; }
+  .sched-details { margin-top: 0; }
+  .sched-details summary { min-height: 44px; padding: 12px 0; }
+  /* A link is inline, so the site's 44px minimum never reached this button. */
+  #calendar .sched-book .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto;
+    min-height: 44px;
+  }
+}
+
+/* On a phone every choice stays on screen: the counts and the label give way so six buttons fit
+   in two rows, and tighter spacing keeps the first date on the first screen. */
+@media (max-width: 600px) {
+  .sched-hero { padding: 2rem 1.25rem 1.75rem !important; }
+  #calendar { padding: 1.75rem 1.25rem 4rem !important; }
+  .sched-filter { gap: 0.4rem; margin-bottom: 1.1rem; }
+  .sched-filter-label,
+  .sched-filter-count { display: none; }
+  .sched-filter-btn { padding: 0 0.8rem; font-size: 0.95rem; }
+}
+
+/* A phone card is three short rows: the date beside the title and time, then Details and Book
+   side by side. Stacked, each closed card ran to about 260px. */
+@media (max-width: 768px) {
+  #calendar .sched-card {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.85rem !important;
+    row-gap: 0 !important;
+    align-items: start;
+    padding: 0.8rem 0.95rem !important;
+  }
+  #calendar .sched-date {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: block;
+    min-width: 2.6rem;
+    text-align: center !important;
+    border-right: 1px solid rgba(255,255,255,0.12) !important;
+    padding-right: 0.85rem !important;
+  }
+  #calendar .sched-body { display: contents; }
+  #calendar .sched-body > div { grid-column: 2 / -1; }
+  #calendar .sched-details { grid-column: 1 / -1; grid-row: 3; }
+  #calendar .sched-details summary { width: fit-content; }
+  #calendar .sched-book { grid-column: 1 / -1; width: auto; margin-top: 0.5rem; }
+  #calendar .sched-card:has(.sched-details) .sched-book {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: end;
+    margin-top: 0;
+  }
+  /* A partner night's longer label wraps to two lines and would cover the first line of an
+     opened description, so an open card moves its button under the text. */
+  #calendar .sched-card:has(.sched-details[open]) .sched-book {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .sched-filter { gap: 0.35rem; }
+  .sched-filter-btn { padding: 0 0.62rem; min-width: 44px; }
+}
+
+a.private-event-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Same ring as the other whole-card links, plus the hover edge. */
+a.private-event-card:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+  border-color: rgba(233,30,140,0.3);
+}
+
+/* The offsets keep the "x" where it sat while the tap area grows to 44 by 44. */
+.modal-close {
+  top: 0.375rem;
+  right: 0.25rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.85);
 }

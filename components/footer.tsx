@@ -21,8 +21,8 @@ export default function Footer() {
             Bringing people together, one tile at a time. Follow us for daily
             mahjong content, event updates, and community vibes.
           </p>
-          <address style={{ fontStyle: "normal", fontSize: "0.85rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.7, marginTop: "1rem" }}>
-            <strong style={{ color: "rgba(255,255,255,0.7)" }}>Our Studio</strong>
+          <address className="footer-address">
+            <strong>Our Studio</strong>
             <br />
             Inside Lucky Hare
             <br />
@@ -126,13 +126,13 @@ export default function Footer() {
 
         <div className="footer-col">
           <h2>Stay in the Loop</h2>
-          <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.5)", marginBottom: "0.75rem", lineHeight: 1.6 }}>
+          <p>
             Event announcements and open play reminders, straight to your inbox.
           </p>
           <form
             onSubmit={handleSubmit}
             noValidate
-            style={{ display: "flex", flexDirection: "column", gap: "0.5rem", maxWidth: "260px" }}
+            className="footer-form"
           >
             <input
               type="email"
@@ -144,9 +144,9 @@ export default function Footer() {
               aria-invalid={invalidEmail || undefined}
               aria-describedby={status === "error" ? "footer-newsletter-message" : undefined}
               disabled={status === "loading"}
-              style={{ padding: "0.6rem 0.75rem", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.05)", color: "#fff", fontSize: "0.9rem" }}
+              className="footer-input"
             />
-            <button type="submit" className="btn-primary" disabled={status === "loading"} style={{ padding: "0.6rem", fontSize: "0.9rem" }}>
+            <button type="submit" className="btn-primary" disabled={status === "loading"}>
               {status === "loading" ? "Subscribing..." : "Subscribe"}
             </button>
           </form>
@@ -154,7 +154,7 @@ export default function Footer() {
               its text arrives to be announced. */}
           <div role="status" aria-live="polite">
             {message && (
-              <p id="footer-newsletter-message" style={{ fontSize: "0.8rem", lineHeight: 1.5, margin: "0.5rem 0 0", maxWidth: "260px", color: status === "error" ? "#ff8a8a" : status === "success" ? "var(--green)" : "rgba(255,255,255,0.7)" }}>
+              <p id="footer-newsletter-message" className="footer-message" data-status={status}>
                 {message}
               </p>
             )}
@@ -162,8 +162,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-seo" style={{ padding: "1.5rem 2rem 0", maxWidth: "900px", margin: "0 auto" }}>
-        <p style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.7, textAlign: "center" }}>
+      <div className="footer-seo">
+        <p>
           Las Vegas Mahjong offers open play events, leagues, and tournaments at
           our studio inside Lucky Hare on West Sahara Avenue, plus mahjong lessons
           and private events serving Las Vegas, Summerlin, Henderson, Green Valley,

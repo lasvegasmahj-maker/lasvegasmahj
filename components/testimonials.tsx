@@ -1,6 +1,5 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import SectionHead from "@/components/ui/section-head";
+import { GOOGLE_REVIEWS } from "@/lib/reviews";
 
 const testimonials = [
   {
@@ -26,56 +25,37 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    const el = sectionRef.current;
-    if (el) {
-      const reveals = el.querySelectorAll(".reveal");
-      reveals.forEach((r) => observer.observe(r));
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="community" id="community" ref={sectionRef}>
+    <section className="community section section--evidence" id="community">
       <div className="container">
-        <div className="reveal">
-          <p className="section-label">Testimonials</p>
-          <h2 className="section-title">
-            What Players <span className="accent-pink">Are Saying</span>
-          </h2>
-          <a
-            href="https://maps.app.goo.gl/dGeHMfMDjuXjDFPs5"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ display: "inline-block", marginTop: "0.75rem", fontFamily: "var(--font-nav)", fontWeight: 700, fontSize: "0.95rem", letterSpacing: "0.03em", color: "rgba(255,255,255,0.7)" }}
-          >
-            <span style={{ color: "var(--gold)" }}>★★★★★</span>{" "}
-            <span style={{ color: "var(--green)" }}>5.0 on Google</span>
-            {" · 25+ five-star reviews"}
-          </a>
-        </div>
+        <SectionHead
+          label="Testimonials"
+          title={
+            <>
+              What Players <span className="accent-pink">Are Saying</span>
+            </>
+          }
+        />
+        <a
+          className="community-rating"
+          href={GOOGLE_REVIEWS.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="community-rating-stars">★★★★★</span>{" "}
+          <span className="community-rating-score">{GOOGLE_REVIEWS.score}</span>
+          {` · ${GOOGLE_REVIEWS.count}`}
+        </a>
 
         <div className="community-inner">
-          <div className="testimonials-grid reveal">
+          <div className="testimonials-grid" role="region" aria-label="Reviews from players" tabIndex={0}>
             {testimonials.map((t) => (
-              <div className="testimonial" key={t.name}>
-                <p>&ldquo;{t.text}&rdquo;</p>
-                <div className="testimonial-author">{t.name}</div>
-              </div>
+              <figure className="review-card testimonial" key={t.name}>
+                <blockquote>
+                  <p>&ldquo;{t.text}&rdquo;</p>
+                </blockquote>
+                <figcaption className="testimonial-author">{t.name}</figcaption>
+              </figure>
             ))}
           </div>
         </div>

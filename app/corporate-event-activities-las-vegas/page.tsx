@@ -3,6 +3,9 @@ import { ogBase, OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import RelatedExperiences from "@/components/related-experiences";
+import PageHero from "@/components/ui/page-hero";
+import SectionHead from "@/components/ui/section-head";
+import CtaBand from "@/components/ui/cta-band";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const PAGE_URL = "https://www.lasvegasmahj.com/corporate-event-activities-las-vegas";
@@ -139,36 +142,27 @@ export default function CorporateEventActivitiesLasVegas() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
-          <div className="container">
-            <p className="section-label">Company Events &middot; Client Nights &middot; Appreciation</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Corporate Event Activities in <span className="accent-green">{"Las\u00a0Vegas"}</span>
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "660px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              Looking for something your people will do together, not just attend? A hosted American Mahjong activity fits the occasions companies plan: thanking employees, hosting clients, rewarding a sales team, bringing leaders together, or celebrating the season. We bring it to your hotel, office, venue or private room.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=corporate-activities" className="btn-primary">Request a Quote</a>
-              <a href="/mahjong-corporate-las-vegas" className="btn-outline">How We Run Events</a>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" className="page corp">
+        <PageHero
+          label={<>Company Events &middot; Client Nights &middot; Appreciation</>}
+          title={<>Corporate Event Activities in <span className="accent-green">{"Las\u00a0Vegas"}</span></>}
+          lead="Looking for something your people will do together, not just attend? A hosted American Mahjong activity fits the occasions companies plan: thanking employees, hosting clients, rewarding a sales team, bringing leaders together, or celebrating the season. We bring it to your hotel, office, venue or private room."
+        >
+          <a href="/contact?source=corporate-activities" className="btn-primary">Request a Quote</a>
+          <a href="/mahjong-corporate-las-vegas" className="btn-outline">How We Run Events</a>
+        </PageHero>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
+        {/* BY OCCASION */}
+        <section className="section section--mid">
           <div className="container">
-            <p className="section-label">By Occasion</p>
-            <h2 className="section-title">Pick the <span className="accent-pink">Occasion</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
+            <SectionHead label="By Occasion" title={<>Pick the <span className="accent-pink">Occasion</span></>} />
+            <div className="grid-2">
               {occasions.map((item) => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.5rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.95rem", lineHeight: 1.7, margin: 0 }}>{item.desc}</p>
+                <div key={item.title} className="card">
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                   {item.link && (
-                    <p style={{ margin: "0.75rem 0 0", fontSize: "0.9rem" }}>
-                      <a href={item.link.href} style={{ color: "var(--green)", fontWeight: 600 }}>{item.link.text}</a>
-                    </p>
+                    <a href={item.link.href} className="card-cue">{item.link.text}</a>
                   )}
                 </div>
               ))}
@@ -176,34 +170,39 @@ export default function CorporateEventActivitiesLasVegas() {
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
+        {/* ONE ACTIVITY, SEVERAL JOBS */}
+        <section className="section section--deep">
           <div className="container">
-            <p className="section-label">One Activity, Several Jobs</p>
-            <h2 className="section-title">What It Can Be at <span className="accent-green">Your Event</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
+            <SectionHead label="One Activity, Several Jobs" title={<>What It Can Be at <span className="accent-green">Your Event</span></>} />
+            <dl className="corp-roles">
               {roles.map((item) => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.4rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{item.body}</p>
+                <div key={item.title} className="corp-role">
+                  <dt>{item.title}</dt>
+                  <dd>{item.body}</dd>
                 </div>
               ))}
+            </dl>
+            <div className="prose">
+              <p>
+                Every event includes the 152-tile American Mahjong sets, racks and other game materials, instruction from zero and facilitation from start to finish. NMJL card arrangements are confirmed in your quote. We confirm the venue, tables, chairs and setup arrangements when planning your event. Any food or drink comes from you or your venue.
+              </p>
+              <p>
+                For timing and what is included, see how we run{" "}
+                <a href="/mahjong-corporate-las-vegas">corporate mahjong events</a>.
+              </p>
             </div>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginTop: "2.5rem", maxWidth: "720px" }}>
-              Every event includes the 152-tile American Mahjong sets, racks and other game materials, instruction from zero and facilitation from start to finish. NMJL card arrangements are confirmed in your quote. We confirm the venue, tables, chairs and setup arrangements when planning your event. Any food or drink comes from you or your venue. For timing and what is included, see how we run{" "}
-              <a href="/mahjong-corporate-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>corporate mahjong events</a>.
-            </p>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-pink">Company Events</span></h2>
-            <div style={{ marginTop: "2rem" }}>
+        {/* FAQ */}
+        <section className="section section--mid">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-pink">Company Events</span></>} />
+            <div className="qa-list">
               {faqs.map((faq) => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
+                <div key={faq.q} className="qa">
+                  <h3>{faq.q}</h3>
+                  <p>{faq.a}</p>
                 </div>
               ))}
             </div>
@@ -211,9 +210,9 @@ export default function CorporateEventActivitiesLasVegas() {
         </section>
 
         <RelatedExperiences
+          surface="deep"
           heading="Plan Around"
           accent="Your Group"
-          background="var(--navy-dark)"
           links={[
             "/corporate-team-building-las-vegas",
             "/las-vegas-meeting-planner-activities",
@@ -222,17 +221,12 @@ export default function CorporateEventActivitiesLasVegas() {
           ]}
         />
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Tell Us the <span className="accent-green">Occasion</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Share the occasion, date, headcount and venue, and we will suggest the format that fits and send a quote.
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=corporate-activities" className="btn-primary">Request a Quote</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Tell Us the <span className="accent-green">Occasion</span></>}
+          lead="Share the occasion, date, headcount and venue, and we will suggest the format that fits and send a quote."
+        >
+          <a href="/contact?source=corporate-activities" className="btn-primary">Request a Quote</a>
+        </CtaBand>
       </main>
 
       <Footer />

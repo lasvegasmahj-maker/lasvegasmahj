@@ -10,7 +10,7 @@ export default function Hero() {
         priority
         fetchPriority="high"
         sizes="100vw"
-        style={{ objectFit: "cover", zIndex: 0 }}
+        className="hero-photo"
       />
       <div className="hero-overlay" />
 

@@ -1,33 +1,12 @@
 "use client";
 
-import { useRef, useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import SectionHead from "@/components/ui/section-head";
 import { useMailchimpSubscribe } from "@/lib/use-mailchimp";
 
 export default function Newsletter() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [email, setEmail] = useState("");
   const { status, message, subscribe, invalidEmail } = useMailchimpSubscribe();
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    const el = sectionRef.current;
-    if (el) {
-      const reveals = el.querySelectorAll(".reveal");
-      reveals.forEach((r) => observer.observe(r));
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,16 +14,18 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="newsletter" ref={sectionRef}>
-      <div className="container reveal">
-        <p className="section-label">Stay in the Loop</p>
-        <h2 className="section-title">
-          Never Miss a <span className="accent-green">Game</span>
-        </h2>
-        <p>
-          Get event announcements, open play reminders, and tips straight to your
-          inbox.
-        </p>
+    <section className="newsletter cta-band">
+      <div className="container container--mid">
+        <SectionHead
+          center
+          label="Stay in the Loop"
+          title={
+            <>
+              Never Miss a <span className="accent-green">Game</span>
+            </>
+          }
+          lead="Get event announcements, open play reminders, and tips straight to your inbox."
+        />
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="newsletter-form">
@@ -68,20 +49,7 @@ export default function Newsletter() {
         {/* A live region is only announced reliably if it exists before its text arrives. */}
         <div role="status" aria-live="polite">
           {message && (
-            <p
-              id="newsletter-message"
-              style={{
-                marginTop: "1rem",
-                fontSize: "0.95rem",
-                fontWeight: 600,
-                color:
-                  status === "error"
-                    ? "#ff8a8a"
-                    : status === "success"
-                    ? "var(--green)"
-                    : "rgba(255,255,255,0.85)",
-              }}
-            >
+            <p id="newsletter-message" className="newsletter-message" data-status={status}>
               {message}
             </p>
           )}

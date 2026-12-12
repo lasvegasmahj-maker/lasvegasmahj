@@ -254,9 +254,10 @@ test("each curriculum card on the lessons page is one link, by keyboard and by p
   const cards = page.locator("a.lesson-card");
   await expect(cards).toHaveCount(4);
   const expected = [
-    { num: "MAHJ101", title: "Absolute Beginners", price: "$60 per lesson", href: "/schedule#calendar" },
-    { num: "MAHJ102", title: "Beyond the Basics", price: "$60 per lesson", href: "/schedule#calendar" },
-    { num: "MAHJ103", title: "Confident Play", price: "$60 per lesson", href: "/schedule#calendar" },
+    // Each class card opens the calendar filtered to that class (approved 2026-12 visual review).
+    { num: "MAHJ101", title: "Absolute Beginners", price: "$60 per lesson", href: "/schedule?show=mahj-101#calendar" },
+    { num: "MAHJ102", title: "Beyond the Basics", price: "$60 per lesson", href: "/schedule?show=mahj-102#calendar" },
+    { num: "MAHJ103", title: "Confident Play", price: "$60 per lesson", href: "/schedule?show=mahj-103#calendar" },
     { num: "Private", title: "Private Lessons", price: "Contact for pricing", href: "/private-mahjong-lessons-las-vegas" },
   ];
   for (const [i, want] of expected.entries()) {
@@ -284,7 +285,7 @@ test("each curriculum card on the lessons page is one link, by keyboard and by p
   });
   expect(ring).toEqual({ style: "solid", width: "3px" });
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/schedule#calendar$/);
+  await expect(page).toHaveURL(/\/schedule\?show=mahj-10[123]#calendar$/);
   await expect(page.locator("#calendar")).toBeVisible();
 
   // Pointer: a press anywhere in the card follows the link, not only on its title.

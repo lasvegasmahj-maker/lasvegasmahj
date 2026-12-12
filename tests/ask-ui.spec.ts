@@ -183,7 +183,9 @@ test.describe("entry points", () => {
     for (const width of [1440, 1280, 1100, 1024, 900, 800]) {
       await page.setViewportSize({ width, height: 800 });
       const nav = (await page.locator("nav").boundingBox())!;
-      expect(nav.height, `nav height at ${width}px`).toBeLessThan(80);
+      // With the menu button showing, the bar is as tall as the logo's 44px tap target plus its
+      // padding (82.6px measured); a bar whose items wrapped onto a second row is over 100.
+      expect(nav.height, `nav height at ${width}px`).toBeLessThan(width > bp ? 80 : 90);
       if (width > bp) {
         await expect(page.locator(".nav-links"), `links visible at ${width}px`).toBeVisible();
         const links = (await page.locator(".nav-links").boundingBox())!;
@@ -193,6 +195,14 @@ test.describe("entry points", () => {
       }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, `overflow at ${width}px`).toBeLessThanOrEqual(0);
+    }
+    // The fixed bar never covers the top of an inner page, whichever form it takes.
+    await page.goto("/about");
+    for (const width of [1280, 1100, 800]) {
+      await page.setViewportSize({ width, height: 800 });
+      const nav = (await page.locator("nav").boundingBox())!;
+      const h1 = (await page.locator("h1").boundingBox())!;
+      expect(h1.y, `the heading clears the bar at ${width}px`).toBeGreaterThan(nav.y + nav.height);
     }
   });
 

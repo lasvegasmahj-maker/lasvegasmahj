@@ -92,32 +92,46 @@ test("/schedule carries a BreadcrumbList like every other inner page", () => {
 
 test("likely LCP images ask for high fetch priority and are never lazy", () => {
   // In Next 16 `priority` only preloads; it does not set fetchpriority on the <img>, and an
-  // image without priority, preload or loading="eager" is lazy.
+  // image without priority, preload or loading="eager" is lazy. Pages built on the shared
+  // hero pass the photo as a prop; the hero and Photo add priority and fetchpriority for it.
+  const photo = read("components/ui/photo.tsx");
+  expect(photo).toContain('priority={priority} fetchPriority={priority ? "high" : undefined}');
+  expect(photo).not.toContain('loading="lazy"');
+  expect(read("components/ui/page-hero.tsx")).toMatch(/<Photo [^>]*\bpriority\b/);
   for (const [rel, src] of [
-    ["components/hero.tsx", 'src="/hero-bg.jpg"'],
-    ["app/studio/page.tsx", "src={SHAUNA_AT_TABLE.src}"],
-    ["app/play-mahjong-las-vegas/page.tsx", "src={SEVENS_OPEN_PLAY.src}"],
-    ["app/about/page.tsx", "src={SHAUNA_NEON.src}"],
-    ["app/convention-activities-las-vegas/page.tsx", 'src="/lvm-tables-ready.jpg"'],
-    ["app/mahjong-leagues-las-vegas/page.tsx", "src={TABLES_SET_FOR_PLAY.src}"],
+    ["components/hero.tsx", '"/hero-bg.jpg"'],
+    ["app/studio/page.tsx", "SHAUNA_AT_TABLE.src"],
+    ["app/play-mahjong-las-vegas/page.tsx", "SEVENS_OPEN_PLAY.src"],
+    ["app/about/page.tsx", "SHAUNA_NEON.src"],
+    ["app/convention-activities-las-vegas/page.tsx", '"/lvm-tables-ready.jpg"'],
+    ["app/mahjong-leagues-las-vegas/page.tsx", "TABLES_SET_FOR_PLAY.src"],
   ]) {
     const file = read(rel);
-    const at = file.indexOf(src);
+    const heroProp = file.indexOf(`src: ${src},`);
+    if (heroProp > -1) {
+      expect(file.lastIndexOf("<PageHero", heroProp), `${rel} hero photo`).toBeGreaterThan(file.lastIndexOf("</PageHero>", heroProp));
+      continue;
+    }
+    const at = file.indexOf(`src=${src.startsWith('"') ? src : `{${src}}`}`);
     expect(at, `${rel} ${src}`).toBeGreaterThan(-1);
-    const image = file.slice(file.lastIndexOf("<Image", at), file.indexOf("/>", at));
-    expect(image, rel).toContain('fetchPriority="high"');
+    const open = Math.max(file.lastIndexOf("<Image", at), file.lastIndexOf("<Photo", at));
+    const image = file.slice(open, file.indexOf("/>", at));
+    if (image.startsWith("<Image")) expect(image, rel).toContain('fetchPriority="high"');
     expect(image, rel).toMatch(/\bpriority\b|\bpreload\b|loading="eager"/);
     expect(image, rel).not.toContain('loading="lazy"');
   }
 });
 
 test("the two fixed two-column sections stack on phones", () => {
+  // The 2026-12 redesign replaced the inline two-column grids with the shared .split layout.
   for (const rel of ["app/about/page.tsx", "app/mahjong-parties-las-vegas/page.tsx"]) {
-    expect(read(rel), rel).toMatch(/className="container split-stack" style=\{\{[^}]*gridTemplateColumns: "1fr 1fr"/);
+    const src = read(rel);
+    expect(src, rel).toMatch(/className="container split[ "]/);
+    expect(src, rel).not.toMatch(/gridTemplateColumns:/);
   }
-  const css = read("app/globals.css");
-  const phone = css.slice(css.indexOf("@media (max-width: 768px) {"));
-  expect(phone).toMatch(/\.split-stack \{ grid-template-columns: 1fr !important;/);
+  const css = read("app/styles/system.css");
+  const phone = css.slice(css.indexOf("@media (max-width: 860px) {"));
+  expect(phone).toMatch(/^ {2}\.split, \.split--even, [^{]*\{ grid-template-columns: minmax\(0, 1fr\); \}/m);
 });
 
 test("no auto-fit grid on a public page demands 300px, which overflows a 320px phone", () => {

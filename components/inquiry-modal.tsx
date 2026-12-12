@@ -84,7 +84,6 @@ export default function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
         aria-modal="true"
         aria-labelledby="inquiry-modal-title"
         tabIndex={-1}
-        style={{ outline: "none" }}
       >
         <button className="modal-close" onClick={onClose} aria-label="Close">
           &times;
@@ -92,12 +91,12 @@ export default function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
 
         <p className="modal-label">Let&rsquo;s Play</p>
         <h3 id="inquiry-modal-title">
-          Plan Your Mahjong <span style={{ color: "var(--green)" }}>Experience</span>
+          Plan Your Mahjong <span className="accent-green">Experience</span>
         </h3>
         <p className="modal-desc">
           Fill out the form below and we&rsquo;ll be in touch soon! Prefer email?
           Write to{" "}
-          <a href="mailto:hello@lasvegasmahj.com" style={{ color: "var(--green)", fontWeight: 600 }}>
+          <a href="mailto:hello@lasvegasmahj.com" className="text-link">
             hello@lasvegasmahj.com
           </a>
           .

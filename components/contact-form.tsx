@@ -82,6 +82,10 @@ const INQUIRY_TYPES = [
   "Something Else",
 ];
 
+// The corporate pages ask planners for a venue and a time slot, and the form has no field
+// for either, so the message box asks for them when one of these types is chosen.
+const PROGRAM_INQUIRY_TYPES = ["Corporate or Team Building", "Conference or Convention"];
+
 // The query string cannot change while the page is open, so there is nothing to subscribe
 // to. useSyncExternalStore is used because it is the one hook that reads browser-only state
 // without a hydration mismatch and without setting state from an effect.
@@ -299,39 +303,38 @@ export default function ContactForm({ source: fixedSource, successTitle, success
         </div>
         <div className="form-group">
           <label htmlFor="contact-date">Preferred Date</label>
-          {/* Scoped to this control: a scheme on <html> would repaint UA form controls
-              and scrollbars across the whole site. */}
+          {/* The dark picker is set on #contact-date in app/styles/parties-contact.css, scoped to
+              this control: a scheme on <html> would repaint UA form controls and scrollbars
+              across the whole site. */}
           <input
             type="date"
             id="contact-date"
             name="preferred_date"
-            style={{ colorScheme: "dark" }}
             onBlur={(e) => discardUnusableDate(e.currentTarget)}
             onInvalid={(e) => discardUnusableDate(e.currentTarget)}
           />
         </div>
       </div>
-      <div className="form-group" style={{ marginBottom: "1.5rem" }}>
+      <div className="form-group form-group--message">
         <label htmlFor="contact-message">Tell Us More</label>
         <textarea
           id="contact-message"
           name="message"
           rows={5}
-          placeholder="What are you planning? Anything you tell us here helps us answer properly the first time."
+          placeholder={
+            PROGRAM_INQUIRY_TYPES.includes(inquiry)
+              ? "Your venue, your time slot, and anything else about your program. It helps us answer properly the first time."
+              : "What are you planning? Anything you tell us here helps us answer properly the first time."
+          }
         />
       </div>
-      <button
-        type="submit"
-        className="btn-primary"
-        disabled={status === "sending"}
-        style={{ width: "100%", textAlign: "center", padding: "1rem" }}
-      >
+      <button type="submit" className="btn-primary contact-submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Send Message"}
       </button>
       {status === "error" && (
-        <p ref={revealStatus} tabIndex={-1} style={{ outline: "none", marginTop: "1rem", color: "#ff8a8a", fontSize: "0.9rem", lineHeight: 1.6 }}>
+        <p ref={revealStatus} tabIndex={-1} className="form-status-error">
           Something went wrong. Please email{" "}
-          <a href="mailto:hello@lasvegasmahj.com" style={{ color: "var(--green)", fontWeight: 600 }}>
+          <a href="mailto:hello@lasvegasmahj.com" className="text-link">
             hello@lasvegasmahj.com
           </a>{" "}
           and we will pick it up from there.

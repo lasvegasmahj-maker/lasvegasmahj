@@ -245,10 +245,52 @@ test.describe("LocalBusiness entity", () => {
 
 test.describe("decorative texture performance", () => {
   test("the optimized texture is served and cached immutably", async ({ request }) => {
-    const res = await request.get("/tile-texture-v2.webp");
+    const res = await request.get("/tile-texture-v3.avif");
     expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/avif");
+    expect(res.headers()["cache-control"]).toContain("immutable");
+    expect(Number(res.headers()["content-length"])).toBeLessThan(40_000);
+  });
+
+  test("the fallback for browsers without AVIF is served and cached immutably", async ({ request }) => {
+    const res = await request.get("/tile-texture-v2.jpg");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/jpeg");
     expect(res.headers()["cache-control"]).toContain("immutable");
     expect(Number(res.headers()["content-length"])).toBeLessThan(150_000);
+  });
+
+  test("no other version of the texture is served", async ({ request }) => {
+    for (const file of ["/tile-texture-v2.webp", "/tile-texture-v3.webp", "/tile-texture-v3.jpg"]) {
+      expect((await request.get(file)).status(), file).toBe(404);
+    }
+  });
+
+  test("a browser that shows AVIF downloads the light file once and never the fallback", async ({ page }) => {
+    for (const path of ["/", "/contact", "/about", "/schedule"]) {
+      const asked: string[] = [];
+      const note = (req: { url(): string }) => {
+        const file = new URL(req.url()).pathname;
+        if (file.startsWith("/tile-texture")) asked.push(file);
+      };
+      page.on("request", note);
+      await page.goto(path, { waitUntil: "load" });
+      // The footer paints the texture too; scrolling there must not start a second file.
+      await page.locator("footer").scrollIntoViewIfNeeded();
+      await page.waitForLoadState("networkidle");
+      page.off("request", note);
+      expect(asked, path).toEqual(["/tile-texture-v3.avif"]);
+    }
+  });
+
+  test("pages that open on the texture ask for it with the page; the homepage does not", async ({ request }) => {
+    const hint = /<link rel="preload" href="\/tile-texture-v3\.avif" as="image" type="image\/avif" fetchPriority="high"\/>/;
+    for (const path of ["/contact", "/about", "/schedule", "/mahjong-parties-las-vegas", "/rules/jokers"]) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).toMatch(hint);
+      expect(html.match(/rel="preload" href="\/tile-texture/g), path).toHaveLength(1);
+    }
+    expect(await (await request.get("/")).text()).not.toMatch(/rel="preload" href="\/tile-texture/);
   });
 
   test("the 431KB duplicate is gone", async ({ request }) => {

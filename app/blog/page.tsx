@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
+import PageHero from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
   title: { absolute: "Mahjong Blog | Las Vegas Mahjong" },
@@ -47,172 +48,62 @@ export default function BlogPage() {
       )}
       <SubpageNav />
 
-      <main id="main-content">
-        <section
-          style={{
-            background: "var(--navy-dark)",
-            padding: "5rem 1.5rem 3rem",
-            textAlign: "center",
-          }}
-        >
-          <div className="container">
-            <p className="section-label">Resources</p>
-            <h1 className="section-title">
-              Las Vegas Mahjong{" "}
-              <span className="accent-pink">Blog</span>
-            </h1>
-            <p
-              style={{
-                fontFamily: "var(--font-nav)",
-                color: "#ccc",
-                maxWidth: "520px",
-                margin: "1rem auto 0",
-                fontSize: "1rem",
-                lineHeight: "1.6",
-              }}
-            >
-              Tips, guides, and ideas for mahjong lovers in Las Vegas.
-            </p>
-          </div>
-        </section>
-
-        <section
-          style={{
-            background: "var(--navy)",
-            padding: "3rem 1.5rem 5rem",
-          }}
-        >
-          <div
-            className="container"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "2rem",
-              maxWidth: "860px",
-              margin: "0 auto",
-            }}
-          >
-            {posts.length === 0 && (
-              <p
-                style={{
-                  fontFamily: "var(--font-nav)",
-                  color: "#bbb",
-                  fontSize: "1rem",
-                  lineHeight: 1.7,
-                  textAlign: "center",
-                  margin: 0,
-                }}
-              >
-                New guides are in the works. In the meantime, the{" "}
-                <Link href="/rules" className="accent-green" style={{ textDecoration: "none", fontWeight: 600 }}>
-                  rules guide
-                </Link>{" "}
-                and{" "}
-                <Link href="/ask" className="accent-green" style={{ textDecoration: "none", fontWeight: 600 }}>
-                  Ask a Rule
-                </Link>{" "}
-                answer most questions straight away.
-              </p>
-            )}
-            {posts.map((post) => (
-              <article
-                key={post.href}
-                style={{
-                  background: "var(--navy-dark)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  borderRadius: "12px",
-                  padding: "2rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "1rem",
-                }}
-              >
-                <span
-                  className={post.tagColor}
-                  style={{
-                    fontFamily: "var(--font-nav)",
-                    fontSize: "0.75rem",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
-                    fontWeight: 600,
-                  }}
-                >
-                  {post.tag}
+      <main id="main-content" className="page">
+        <PageHero
+          label="Resources"
+          title={<>Las Vegas Mahjong <span className="accent-pink">Blog</span></>}
+          lead={
+            posts.length === 0 ? (
+              <>
+                Tips, guides, and ideas for mahjong lovers in Las Vegas.
+                <span className="blog-hero-line">
+                  New guides are in the works. In the meantime, the{" "}
+                  <Link href="/rules">rules guide</Link>{" "}
+                  and{" "}
+                  <Link href="/ask">Ask a Rule</Link>{" "}
+                  answer most questions straight away.
                 </span>
+              </>
+            ) : (
+              "Tips, guides, and ideas for mahjong lovers in Las Vegas."
+            )
+          }
+        />
 
-                <h2
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontSize: "1.5rem",
-                    color: "#fff",
-                    lineHeight: "1.2",
-                    margin: 0,
-                  }}
-                >
-                  {post.title}
-                </h2>
+        {posts.length > 0 && (
+          <section className="section section--mid">
+            <div className="container container--mid grid-auto">
+              {posts.map((post) => (
+                <article key={post.href} className="card blog-card">
+                  <span className={`blog-tag ${post.tagColor}`}>{post.tag}</span>
+                  <h2 className="card-title">{post.title}</h2>
+                  <p>{post.description}</p>
+                  <Link href={post.href} className="card-cue">
+                    Read more
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
-                <p
-                  style={{
-                    fontFamily: "inherit",
-                    color: "#bbb",
-                    fontSize: "0.95rem",
-                    lineHeight: "1.6",
-                    margin: 0,
-                    flexGrow: 1,
-                  }}
-                >
-                  {post.description}
-                </p>
-
-                <Link
-                  href={post.href}
-                  className="accent-green"
-                  style={{
-                    fontFamily: "var(--font-nav)",
-                    fontWeight: 600,
-                    fontSize: "0.95rem",
-                    textDecoration: "none",
-                  }}
-                >
-                  Read more &rarr;
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          style={{
-            background: "var(--navy-dark)",
-            padding: "4rem 1.5rem",
-            textAlign: "center",
-          }}
-        >
+        <section className={`section section--center ${posts.length > 0 ? "section--deep" : "section--mid"}`}>
           <div className="container">
-            <p
-              style={{
-                fontFamily: "var(--font-nav)",
-                color: "#ccc",
-                marginBottom: "1.5rem",
-                fontSize: "1rem",
-              }}
-            >
+            <p className="lead blog-links-lead">
               Ready to play? Join a class or book a private party in Las Vegas.
             </p>
-            <div
-              style={{
-                display: "flex",
-                gap: "1rem",
-                justifyContent: "center",
-                flexWrap: "wrap",
-              }}
-            >
-              <Link href="/mahjong-parties-las-vegas" className="btn-primary">
-                Plan a Party
+            <div className="related blog-links">
+              <Link href="/#classes" className="card">
+                <span className="card-cue">View Classes</span>
               </Link>
-              <Link href="/#classes" className="btn-outline">
-                View Classes
+              <Link href="/mahjong-parties-las-vegas" className="card">
+                <span className="card-cue">Plan a Party</span>
+              </Link>
+              <Link href="/rules" className="card">
+                <span className="card-cue">rules guide</span>
+              </Link>
+              <Link href="/ask" className="card">
+                <span className="card-cue">Ask a Rule</span>
               </Link>
             </div>
           </div>

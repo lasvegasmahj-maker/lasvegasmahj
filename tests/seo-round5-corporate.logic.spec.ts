@@ -51,7 +51,8 @@ test.describe("the four new corporate and group pages", () => {
       expect(src).toContain(`const PAGE_URL = "https://www.lasvegasmahj.com${route}"`);
       expect(src).toContain("alternates: { canonical: PAGE_URL }");
       expect(src).toContain(`title: "${title}"`);
-      expect(src.match(/<h1\b/g) ?? []).toHaveLength(1);
+      expect((src.match(/<h1\b|<PageHero\b/g) ?? []).length, "one H1: written out, or rendered by the page hero").toBe(1);
+      expect(read("components/ui/page-hero.tsx").match(/<h1\b/g) ?? []).toHaveLength(1);
       expect(src).not.toMatch(/robots:/);
     });
 

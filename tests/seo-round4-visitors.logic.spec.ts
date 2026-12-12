@@ -43,7 +43,8 @@ test.describe("/play-mahjong-las-vegas", () => {
     expect(src).toContain("Looking for a Mahjong Game While Visiting");
     expect(src).toContain('const PAGE_URL = "https://www.lasvegasmahj.com/play-mahjong-las-vegas"');
     expect(src).toContain("alternates: { canonical: PAGE_URL }");
-    expect(src.match(/<h1\b/g) ?? []).toHaveLength(1);
+    expect((src.match(/<h1\b|<PageHero\b/g) ?? []).length, "one H1: written out, or rendered by the page hero").toBe(1);
+    expect(read("components/ui/page-hero.tsx").match(/<h1\b/g) ?? []).toHaveLength(1);
   });
 
   test("the meta description fits a results page", () => {
@@ -109,10 +110,12 @@ test.describe("/play-mahjong-las-vegas", () => {
 
   test("leads with the schedule and offers the studio second", () => {
     const code = readCode(VISITORS);
-    const hero = code.slice(code.indexOf("<h1"), code.indexOf("<Image"));
-    expect(hero).toMatch(/href="\/schedule" className="btn-primary"/);
+    const hero = code.slice(code.indexOf("<PageHero"), code.indexOf("</PageHero>"));
+    expect(hero.length).toBeGreaterThan(0);
+    // The schedule button opens the calendar filtered to Open Play (approved 2026-12 visual review).
+    expect(hero).toMatch(/href="\/schedule\?show=open-play#calendar" className="btn-primary"/);
     expect(hero).toMatch(/href="\/studio" className="btn-outline"/);
-    expect(hero.indexOf('href="/schedule"')).toBeLessThan(hero.indexOf('href="/studio"'));
+    expect(hero.indexOf('href="/schedule')).toBeLessThan(hero.indexOf('href="/studio"'));
   });
 
   test("tells Open Play guests to bring their own card, as the booking listing does", () => {
