@@ -3,6 +3,10 @@ import { ogBase, OG_SHAUNA } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import ContactForm from "@/components/contact-form";
+import SectionHead from "@/components/ui/section-head";
+import Photo from "@/components/ui/photo";
+import Icon, { type IconName } from "@/components/ui/icon";
+import CtaBand from "@/components/ui/cta-band";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact Las Vegas Mahjong | Lessons, Parties, Events" },
@@ -36,8 +40,9 @@ const contactPage = {
   mainEntity: { "@id": "https://www.lasvegasmahj.com/#business" },
 };
 
-const routes = [
+const routes: { icon: IconName; title: string; body: string; links: { href: string; label: string }[] }[] = [
   {
+    icon: "chat",
     title: "Rules question?",
     body: "Ask it and get an answer straight away, or read the full guide.",
     links: [
@@ -46,11 +51,13 @@ const routes = [
     ],
   },
   {
+    icon: "calendar",
     title: "Ready to book?",
     body: "Classes and open play on the calendar are bookable right now.",
     links: [{ href: "/schedule", label: "See the Calendar" }],
   },
   {
+    icon: "gift",
     title: "Planning an event?",
     body: "See what we host, then send us the details and we will build it around your group.",
     links: [
@@ -67,91 +74,92 @@ export default function Contact() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPage).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        {/* HERO */}
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(233,30,140,0.2)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
+      <main id="main-content" className="page">
+        {/* HERO AND FORM: one block, so the form sits right under the page heading. */}
+        <section className="page-hero page-hero--center contact-top">
+          <div className="container container--mid">
             <p className="section-label">Lessons &middot; Private Parties &middot; Corporate Events</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
+            <h1>
               Contact <span className="accent-pink">Las Vegas Mahjong</span>
             </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", lineHeight: 1.75 }}>
-              Have a question about a lesson, a private party, or a corporate event? Send a message and we will get back to you. Tell us what you are planning, how many people you have, and the dates that work, and we will take it from there.
+            <p className="lead">
+              Have a question about a lesson, a private party, or a corporate event? Send a message and we will get back to you.
             </p>
-          </div>
-        </section>
 
-        {/* FORM */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "580px" }}>
-            <p className="section-label">Send a Message</p>
-            <h2 className="section-title">Tell Us What You Are <span className="accent-green">Planning</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.65)", lineHeight: 1.75, margin: "1rem 0 2rem" }}>
-              Fill in the form and it comes straight to our inbox. Prefer email? Write to{" "}
-              <a href="mailto:hello@lasvegasmahj.com" style={{ color: "var(--green)", fontWeight: 600 }}>
-                hello@lasvegasmahj.com
-              </a>
-              .
-            </p>
-            <ContactForm />
+            <div className="contact-panel">
+              <SectionHead label="Send a Message" title={<>Tell Us What You Are <span className="accent-green">Planning</span></>} />
+              <div className="prose">
+                <p>
+                  Tell us what you are planning, how many people you have, and the dates that work, and we will take it from there. Prefer email? Write to{" "}
+                  <a href="mailto:hello@lasvegasmahj.com">hello@lasvegasmahj.com</a>.
+                </p>
+              </div>
+              <ContactForm />
+            </div>
           </div>
         </section>
 
         {/* STUDIO AND EMAIL */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "820px" }}>
-            <p className="section-label">Where to Find Us</p>
-            <h2 className="section-title">Our <span className="accent-pink">Studio</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
-              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.8rem" }}>Studio</h3>
-                <address style={{ fontStyle: "normal", color: "rgba(255,255,255,0.65)", lineHeight: 1.8, marginBottom: "1rem" }}>
-                  Inside Lucky Hare
-                  <br />
-                  8687 W. Sahara Ave., Suite 200
-                  <br />
-                  Las Vegas, NV 89117
-                </address>
-                <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>
-                  Group lessons, private lessons, and open play all happen here.{" "}
-                  <a href="/studio" style={{ color: "var(--green)", fontWeight: 600 }}>See the studio</a>.
-                </p>
-              </div>
-              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.8rem" }}>Email</h3>
-                <p style={{ marginBottom: "1rem" }}>
-                  <a href="mailto:hello@lasvegasmahj.com" style={{ color: "var(--green)", fontWeight: 600 }}>
-                    hello@lasvegasmahj.com
-                  </a>
-                </p>
-                <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>
-                  We read every message and follow up.
+        <section className="section section--mid">
+          <div className="container split">
+            <div>
+              <SectionHead label="Where to Find Us" title={<>Our <span className="accent-pink">Studio</span></>} />
+              <dl className="facts contact-facts">
+                <div className="fact">
+                  <dt>Studio</dt>
+                  <dd>
+                    <address>
+                      Inside Lucky Hare
+                      <br />
+                      8687 W. Sahara Ave., Suite 200
+                      <br />
+                      Las Vegas, NV 89117
+                    </address>
+                    <p className="note">
+                      Group lessons, private lessons, and open play all happen here.{" "}
+                      <a href="/studio">See the studio</a>.
+                    </p>
+                  </dd>
+                </div>
+                <div className="fact">
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:hello@lasvegasmahj.com" className="text-link">hello@lasvegasmahj.com</a>
+                    <p className="note">We read every message and follow up.</p>
+                  </dd>
+                </div>
+              </dl>
+              <div className="prose">
+                <p>
+                  We serve Las Vegas, Summerlin, Henderson, Green Valley, Anthem, and the wider Las Vegas Valley. Private lessons, parties, and corporate events are customized to your group, so contact us for pricing. Group lesson pricing is listed on the{" "}
+                  <a href="/mahjong-lessons-las-vegas">mahjong lessons page</a>.
                 </p>
               </div>
             </div>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginTop: "2rem" }}>
-              We serve Las Vegas, Summerlin, Henderson, Green Valley, Anthem, and the wider Las Vegas Valley. Private lessons, parties, and corporate events are customized to your group, so contact us for pricing. Group lesson pricing is listed on the{" "}
-              <a href="/mahjong-lessons-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>
-                mahjong lessons page
-              </a>
-              .
-            </p>
+            <Photo
+              src="/lvm-neon-sign-lets-mahjong.jpg"
+              alt="A pink and blue neon sign that reads Let's Mahjong on a wall of mahjong tile wallpaper."
+              width={2000}
+              height={1350}
+              ratio="5 / 4"
+              sizes="(max-width: 860px) 100vw, 480px"
+            />
           </div>
         </section>
 
         {/* FASTER ANSWERS */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "900px" }}>
-            <p className="section-label">Faster Answers</p>
-            <h2 className="section-title">You Might Not Need <span className="accent-green">Us</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.2rem", marginTop: "2.5rem" }}>
+        <section className="section section--deep">
+          <div className="container">
+            <SectionHead label="Faster Answers" title={<>You Might Not Need <span className="accent-green">Us</span></>} />
+            <div className="grid-3 contact-routes">
               {routes.map(r => (
-                <div key={r.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.5rem" }}>{r.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.95rem", lineHeight: 1.65, marginBottom: "1rem" }}>{r.body}</p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <div key={r.title} className="card">
+                  <Icon name={r.icon} chip="green" />
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                  <div className="contact-links">
                     {r.links.map(l => (
-                      <a key={l.href} href={l.href} style={{ color: "var(--green)", fontWeight: 600, fontSize: "0.9rem" }}>
+                      <a key={l.href} href={l.href} className="btn-text">
                         {l.label}
                       </a>
                     ))}
@@ -162,19 +170,13 @@ export default function Contact() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">See You at the <span className="accent-pink">Table</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "480px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Book a lesson, join an open play, or bring us to your event.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/schedule" className="btn-primary">See the Calendar</a>
-              <a href="/mahjong-lessons-las-vegas" className="btn-outline">View Lessons</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>See You at the <span className="accent-pink">Table</span></>}
+          lead="Book a lesson, join an open play, or bring us to your event."
+        >
+          <a href="/schedule" className="btn-primary">See the Calendar</a>
+          <a href="/mahjong-lessons-las-vegas" className="btn-outline">View Lessons</a>
+        </CtaBand>
       </main>
 
       <Footer />

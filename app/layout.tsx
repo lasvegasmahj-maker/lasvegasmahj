@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Montserrat, DM_Sans } from "next/font/google";
 import { Analytics, AnalyticsNoscript } from "@/components/analytics";
+import TexturePreload from "@/components/ui/texture-preload";
 import { OPEN_PLAY_SERVICE } from "@/lib/schema";
 import "./globals.css";
+import "./styles/system.css";
+import "./styles/home.css";
+import "./styles/about-studio.css";
+import "./styles/lessons.css";
+import "./styles/learn-local.css";
+import "./styles/schedule-openplay.css";
+import "./styles/leagues-visitors.css";
+import "./styles/parties-contact.css";
+import "./styles/corporate.css";
+import "./styles/site-other.css";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -397,6 +408,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <TexturePreload />
         <AnalyticsNoscript />
         <Analytics />
         {children}

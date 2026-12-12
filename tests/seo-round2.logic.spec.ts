@@ -75,12 +75,12 @@ test("the CTA parser splits a source-tagged href into path and query", () => {
 // `count` is how many /contact CTAs the page must have, so a page that loses one fails even
 // when its remaining CTA still carries a listed label.
 const INQUIRY_PAGES: Record<string, { labels: string[]; count: number }> = {
-  "app/mahjong-corporate-las-vegas/page.tsx": { labels: ["Request a Quote", "Request a Corporate Quote"], count: 3 },
+  "app/mahjong-corporate-las-vegas/page.tsx": { labels: ["Request a Quote", "Request a Corporate Quote"], count: 4 },
   "app/corporate-team-building-las-vegas/page.tsx": { labels: ["Request a Quote"], count: 2 },
   "app/conference-activities-las-vegas/page.tsx": { labels: ["Request a Quote"], count: 2 },
   "app/convention-activities-las-vegas/page.tsx": { labels: ["Request a Quote", "Request a Convention Quote"], count: 2 },
   "app/mahjong-parties-las-vegas/page.tsx": {
-    labels: ["Plan Your Event", "Book a Birthday Party", "Get a Quote", "Book Your Event"],
+    labels: ["Plan Your Event", "Plan a Birthday Party", "Get a Quote"],
     count: 4,
   },
 };
@@ -103,11 +103,11 @@ test.describe("inquiry CTAs reach /contact", () => {
     });
   }
 
-  test("the inquiry pages carry exactly thirteen /contact CTAs between them", () => {
+  test("the inquiry pages carry exactly fourteen /contact CTAs between them", () => {
     const total = Object.keys(INQUIRY_PAGES)
       .flatMap((f) => ctas(f))
       .filter((c) => c.path === "/contact").length;
-    expect(total).toBe(13);
+    expect(total).toBe(14);
   });
 });
 
@@ -115,8 +115,9 @@ test.describe("no over-correction: booking and lesson CTAs are left alone", () =
   // These pages hand the visitor to the homepage lessons section on purpose. That section
   // states group pricing and its own Book Now goes to /schedule, so it is a real
   // destination for a lessons CTA, not a dead end.
+  // The main lessons page books into the schedule filtered to MAHJ101 (approved 2026-12 visual
+  // review); the two area pages keep /#classes by the owner's decision.
   const LESSON_ANCHOR_PAGES = [
-    "app/mahjong-lessons-las-vegas/page.tsx",
     "app/mahjong-lessons-summerlin/page.tsx",
     "app/mahjong-lessons-henderson/page.tsx",
   ];
@@ -133,6 +134,14 @@ test.describe("no over-correction: booking and lesson CTAs are left alone", () =
     });
   }
 
+  test("the main lessons page books through the schedule's beginner filter, never /contact", () => {
+    const file = "app/mahjong-lessons-las-vegas/page.tsx";
+    const booking = ctas(file).filter((c) => /^Book/.test(c.text));
+    expect(booking.length, `${file} lost its booking CTA`).toBeGreaterThan(0);
+    for (const b of booking) expect(b.href, `${b.text} on ${file}`).toBe("/schedule?show=mahj-101#calendar");
+    expect(ctas(file).filter((c) => c.path === "/contact")).toEqual([]);
+  });
+
   test("the homepage lessons section still books through /schedule", () => {
     const src = read("components/classes.tsx");
     expect(src).toContain('href="/schedule"');
@@ -147,10 +156,10 @@ test.describe("no over-correction: booking and lesson CTAs are left alone", () =
 
   test("Bookwhen, Ask, rules and open play CTAs are unchanged", () => {
     expect(read("app/schedule/page.tsx")).toContain('href="https://bookwhen.com/lasvegasmahjong"');
-    expect(read("app/schedule/page.tsx")).toContain('href="#calendar"');
+    expect(read("app/schedule/page.tsx")).toContain('<section id="calendar"');
     expect(read("components/faq.tsx")).toContain('href="/ask"');
     expect(read("app/rules/etiquette/page.tsx")).toContain('href="/mahjong-open-play-las-vegas"');
-    expect(read("app/mahjong-open-play-las-vegas/page.tsx")).toContain('href="/schedule"');
+    expect(read("app/mahjong-open-play-las-vegas/page.tsx")).toContain('href="/schedule?show=open-play#calendar"');
   });
 
   test("event ticket CTAs still go to the ticket URL, never to /contact", () => {

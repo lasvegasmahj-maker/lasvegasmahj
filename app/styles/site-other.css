@@ -1,0 +1,179 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+
+/* ===== RULES INDEX ===== */
+.rules-hero-note { margin: 1rem auto 0; }
+.rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.rules-card { display: flex; flex-direction: column; }
+.rules-card .card-title { font-size: 1.25rem; }
+.rules-card p { flex: 1; }
+.rules-card.card--accent .card-title { color: var(--pink-light); }
+.rules-grid + .ask-callout {
+  max-width: var(--w-mid);
+  margin-top: var(--gap-lg);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: var(--r-md);
+}
+.ask-callout p { color: var(--text-soft); font-size: var(--fs-card); max-width: 34rem; }
+.ask-callout strong { font-size: var(--fs-h3); margin-bottom: 0.3rem; }
+.ask-callout .btn-outline { padding: 0.9rem 1.5rem; font-size: 0.875rem; }
+.cta-band .section-label { margin-bottom: 0.85rem; }
+
+/* ===== RULE PAGES (one template, eight pages) ===== */
+.rule-hero { padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem); }
+.rule-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-nav);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.rule-back::before { content: "\2190"; transition: transform 0.15s; }
+.rule-back:hover { color: var(--green); }
+.rule-back:hover::before { transform: translateX(-3px); }
+.rule-back:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; border-radius: 4px; }
+
+.rule-qa .qa { padding: 1.75rem 0; }
+.rule-qa .qa:first-child { border-top: 0; padding-top: 0; }
+.rule-qa .qa h2 {
+  font-family: var(--font-nav);
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 0.65rem;
+  text-wrap: balance;
+}
+.rule-qa .qa p { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-soft); max-width: var(--measure); }
+
+.rule-callout { margin-top: var(--gap-lg); max-width: none; text-align: center; }
+.rule-callout p { max-width: 34rem; margin-inline: auto; }
+.rule-callout .btn-row { justify-content: center; margin-top: 1.25rem; }
+
+.rule-more-label {
+  font-family: var(--font-nav);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.rule-more { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.rule-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  font-family: var(--font-nav);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--text-soft);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.rule-more a:hover { background: var(--card-hover); border-color: rgba(57, 230, 57, 0.55); color: var(--text); }
+.rule-more a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* ===== ASK (the working parts keep their classes in globals.css; these only align them) ===== */
+.ask-hero.page-hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem); }
+.ask-hero .ask-title { font-size: var(--fs-h1); margin-bottom: 0.9rem; }
+.ask-lede { font-size: var(--fs-lead); color: var(--text-soft); }
+.ask-off { text-align: left; margin: 0; }
+.ask-off a { color: var(--green); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+.ask-shell { background: var(--surface-mid); padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter) clamp(2rem, 5vw, 3.5rem); }
+.ask-container { max-width: var(--w-prose); }
+.ask-turn { border-radius: var(--r-md); }
+.ask-turn-answer { background: var(--card); border-color: var(--line); }
+.ask-turn-who, .ask-starters-label { font-size: 0.75rem; letter-spacing: 0.18em; color: var(--text-muted); }
+.ask-starters-label { margin-bottom: 0.4rem; }
+.ask-answer-text { font-size: var(--fs-body); line-height: var(--lh-body); }
+.ask-thinking p { color: var(--text-muted); }
+.ask-note { font-size: var(--fs-small); color: var(--text-muted); }
+.ask-nudge { border-radius: var(--r-md); }
+.ask-nudge p { color: var(--text-soft); font-size: var(--fs-card); }
+.ask-nudge-cta { font-size: 0.8125rem; }
+.ask-input { border-radius: var(--r-btn); border-color: var(--line-strong); }
+.ask-input::placeholder { color: var(--text-faint); }
+.ask-input:focus-visible { border-color: var(--green); box-shadow: 0 0 0 2px rgba(57, 230, 57, 0.35); }
+.ask-hint { font-size: var(--fs-small); color: var(--text-muted); margin-top: 0.35rem; }
+.ask-chip { font-size: var(--fs-small); padding: 0.65rem 1.1rem; }
+.ask-starters { margin-top: 2rem; }
+
+.ask-about { border-top: 0; }
+.ask-about .container { max-width: var(--w-prose); }
+/* The shared section heading: white with one accent word. */
+.ask-about h2.section-title { font-size: var(--fs-h2); color: var(--text); line-height: 1.05; letter-spacing: 0.02em; margin-bottom: 1rem; }
+.ask-about p { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-soft); max-width: var(--measure); margin-bottom: 1.1rem; }
+.ask-about a { font-weight: 500; text-decoration: underline; text-decoration-color: rgba(57, 230, 57, 0.45); text-underline-offset: 3px; }
+.ask-about a:hover { text-decoration-color: currentColor; }
+.ask-about .ask-disclaimer {
+  font-size: var(--fs-small) !important;
+  color: var(--text-muted) !important;
+  margin: 1.75rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ===== PRIVACY ===== */
+.privacy-updated { margin: 1rem auto 0; }
+.privacy-prose .privacy-topic { padding: 2rem 0 0; margin-top: 2rem; border-top: 1px solid var(--line); background: none; }
+.privacy-prose .privacy-topic:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+.privacy-topic > * + * { margin-top: 1.1em; }
+.privacy-topic h2 {
+  font-family: var(--font-nav);
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+.privacy-topic ul { list-style: disc; }
+.privacy-topic a { overflow-wrap: anywhere; }
+
+/* ===== BLOG ===== */
+/* The second line of the hero while no guide is published. */
+.blog-hero-line { display: block; margin-top: 0.75rem; }
+.blog-hero-line a { color: var(--green); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(57, 230, 57, 0.45); text-underline-offset: 3px; }
+.blog-hero-line a:hover { text-decoration-color: currentColor; }
+/* The page's four links as one row of link cards; each card is its link label. */
+.blog-links-lead { margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
+main .section .related.blog-links { grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; }
+.blog-links .card { display: flex; align-items: center; min-height: 4.5rem; }
+.blog-links .card-cue { margin-top: 0; font-size: 1rem; text-transform: capitalize; }
+.blog-card { display: flex; flex-direction: column; }
+.blog-card p { flex: 1; }
+.blog-tag {
+  font-family: var(--font-nav);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* ===== NOT FOUND ===== */
+.nf-page > .page-hero { min-height: 62vh; display: grid; align-items: center; }
+
+@media (max-width: 1100px) {
+  main .section .related.blog-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .ask-shell { padding-inline: var(--gutter); }
+  .ask-hero.page-hero { padding-block: 1.75rem 1.25rem; }
+  .ask-answer-text { font-size: var(--fs-body); }
+  .rule-qa .qa { padding: 1.4rem 0; }
+}
+@media (max-width: 600px) {
+  main .section .related.blog-links { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .rule-callout .btn-row .btn-primary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rule-back::before, .rule-more a { transition: none; }
+}

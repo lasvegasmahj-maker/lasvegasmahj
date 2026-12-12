@@ -1,0 +1,145 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+
+/* ===== LESSONS PAGE (/mahjong-lessons-las-vegas) ===== */
+
+/* The three group classes read as one row; the private card runs full width under them. */
+.lessons-curriculum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.lessons-curriculum .lesson-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+/* These repeat the hover and focus states from globals.css, which the rule above would otherwise outrank. */
+.lessons-curriculum .lesson-card:hover,
+.lessons-curriculum .lesson-card:focus-visible { background: var(--card-hover); border-color: rgba(57, 230, 57, 0.55); }
+.lessons-card-num {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--pink-light);
+  margin-bottom: 0.6rem;
+}
+.lessons-curriculum .lesson-card h3 {
+  font-family: var(--font-nav);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.lessons-card-price { font-family: var(--font-nav); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--green); }
+.lessons-curriculum .checklist { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); gap: 0.5rem; }
+.lessons-curriculum .checklist li { font-size: var(--fs-card); line-height: 1.5; color: var(--text-muted); }
+
+@media (min-width: 1024px) {
+  .lessons-curriculum .lesson-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    /* The flexible first and last rows take the spare height, so the three heading lines stay together. */
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: var(--gap);
+  }
+  .lessons-curriculum .lesson-card:last-child > :not(.checklist) { grid-column: 1; }
+  .lessons-curriculum .lesson-card:last-child .lessons-card-num { grid-row: 2; }
+  .lessons-curriculum .lesson-card:last-child h3 { grid-row: 3; }
+  .lessons-curriculum .lesson-card:last-child .lessons-card-price { grid-row: 4; }
+  .lessons-curriculum .lesson-card:last-child .checklist {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin-top: 0;
+    padding: 0 0 0 clamp(1.25rem, 3vw, 1.75rem);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+@media (max-width: 1023px) {
+  .lessons-curriculum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .lessons-curriculum { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The chooser cards keep their two-colour display headings and a text link at the foot. */
+.lessons-choice { display: flex; flex-direction: column; }
+.lessons-choice h3 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+.lessons-choice h3 .accent-pink { color: var(--pink); }
+.lessons-choice h3 .accent-green { color: var(--green); }
+.lessons-choice .lessons-card-price { margin-bottom: 0.9rem; }
+.lessons-choice p strong { color: var(--text); font-weight: 600; }
+.lessons-choice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-nav);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.lessons-choice-link::after { content: "\2192"; transition: transform 0.15s; }
+.lessons-choice-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lessons-choice-link:hover::after { transform: translateX(3px); }
+
+/* One wide photo over two smaller photos of equal size. */
+.lessons-instructor-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.lessons-instructor-photos > :first-child { grid-column: 1 / -1; }
+.lessons-instructor-photos > :not(:first-child) img { aspect-ratio: 1 / 1; }
+
+/* The four reviews stand alone, two by two, under the heading. */
+.lessons-results .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.ask-callout.lessons-ask { margin: clamp(2rem, 5vw, 3rem) 0 0; border-radius: var(--r-md); flex-wrap: nowrap; }
+.lessons-ask p { flex: 1 1 auto; }
+.lessons-ask .btn-outline { flex: none; }
+@media (max-width: 768px) {
+  .ask-callout.lessons-ask { flex-wrap: wrap; }
+}
+
+@media (max-width: 768px) {
+  .lessons-results .reviews { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lessons-choice-link::after { transition: none; }
+}
+
+/* ===== PRIVATE LESSONS PAGE (/private-mahjong-lessons-las-vegas) ===== */
+
+/* A little more room for the words, so the two hero buttons share one row on a computer. */
+.private-lessons .hero-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.private-lessons .page-hero-photo { --ratio-phone: 6 / 5; }
+@media (max-width: 860px) {
+  .private-lessons .hero-split { grid-template-columns: minmax(0, 1fr); }
+}
+/* The wall photo is a small detail centred on the sign, so the address carries the section. */
+.split > .private-lessons-place { width: 100%; max-width: 380px; justify-self: center; }
+@media (max-width: 480px) {
+  .private-lessons .callout .btn-primary { padding-inline: 1rem; letter-spacing: 0.05em; }
+}
+.private-lessons-who { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.75rem; }
+.private-lessons-who .icon-chip { margin-bottom: 0; }
+.private-lessons-who h3 { margin-bottom: 0; }
+
+/* Large text on a narrow screen (see system.css, section 15). */
+@media (max-width: 19.9375em) {
+  .lessons-curriculum .lesson-card { padding: 0.9rem; }
+  /* The icon sits above the card title. */
+  .private-lessons-who { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}

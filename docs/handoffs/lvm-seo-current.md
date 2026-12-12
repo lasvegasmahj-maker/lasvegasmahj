@@ -21,8 +21,10 @@ failures. The test events have not yet been confirmed inside GA4 itself. **The A
 update of 2026-11-20 (next section) is MERGED, LIVE and VERIFIED:** pull request #133 was
 squash-merged into `main` as `1ba1dfa` on 2026-11-21, the owner promoted it to `www` at 18:27 PST
 that evening, and the checks on the live site found no failures in the update itself. They
-also showed that the provider rejects the key Ask a Rule's AI helper uses, which this update
-does not fix (same section). Sentences
+also showed that the provider rejected the key Ask a Rule's AI helper used. The owner replaced
+the key on 2026-11-22. The build of pull request #134 (records only, merged as `4b70a7b`) was
+the first made after that, `www` has served it since she promoted it at 15:05 PST, and the check
+on the live site that day passed (same section). Sentences
 in those sections that say the branch or pull request #130 is
 "local", "uncommitted", "not pushed", "not merged", "not live" or a draft, that PR #129 is not
 merged, or that sitemap dates were not changed describe the day each section was written.
@@ -91,25 +93,38 @@ pressed Promote, and `www` has served it since 18:27 PST.
   question excerpt, and the three earlier model-failure lines held only the provider's own error
   text.
 
-**Found by the live checks: the provider rejects the AI helper's key (not fixed by this
-update).** Every model call in the host log, four from 2026-11-06 to 2026-11-21, ended with HTTP
-401, and none succeeded. The three lines written before this update also hold the provider's
-error text (`authentication_error`, "invalid x-api-key"). The route falls back by design, so
-each answer went out from the written rules (`via: rules`) and nothing looked broken to a
-visitor; each call still carried the question to the provider, which refused it. The
-`ANTHROPIC_API_KEY` variable on `lasvegasmahj-h1iz`, the project that serves `www` (Production
-only), was last saved on 2026-08-30. The helper answered through the model on `www` on
-2026-09-06 (Round 2, "Production verification"), after that value was saved, so the key stopped
-being valid at the provider later. The fix needs the owner and starts on the provider's API keys
-page. A disabled key is switched back on only when it is known who disabled it and why, and the
-reason was not exposure. In every other case it takes a new key saved in that variable, then a
-new build (a saved value reaches only builds made after it) and her Promote. The key belongs
-only in that variable. The model stays `claude-haiku-4-5` and no code changes.
+**Found by the live checks: the provider rejected the AI helper's key (not fixed by this update;
+fixed 2026-11-22, below).** Every model call in the host log, four from 2026-11-06 to
+2026-11-21, ended with HTTP 401, and none succeeded. The three lines written before this update
+also hold the provider's error text (`authentication_error`, "invalid x-api-key"). The route
+falls back by design, so each answer went out from the written rules (`via: rules`) and nothing
+looked broken to a visitor; each call still carried the question to the provider, which refused
+it. The `ANTHROPIC_API_KEY` variable on `lasvegasmahj-h1iz`, the project that serves `www`
+(Production only), was last saved on 2026-08-30. The helper answered through the model on `www`
+on 2026-09-06 (Round 2, "Production verification"), after that value was saved, so the key
+stopped being valid at the provider later. The fix needs the owner and starts on the provider's
+API keys page. A disabled key is switched back on only when it is known who disabled it and why,
+and the reason was not exposure. In every other case it takes a new key saved in that variable,
+then a new build (a saved value reaches only builds made after it) and her Promote. The key
+belongs only in that variable. The model stays `claude-haiku-4-5` and no code changes.
 `docs/ask-rules-knowledge.md`, "What is logged", gives the choices to make when the key is
 created and how to check afterwards: send one plain rules question that the helper is consulted
 on and read that request's own log lines. An `ask_model` line with no `ask_model_error` line
 shows that the provider accepted the key and replied, and `via` on the `ask` line shows whether
 the reply was used.
+
+**Fixed 2026-11-22.** The owner saved a new key in that variable (Production only) at 14:31 PST
+and approved pull request #134, a records-only update, as the build that applies it. #134 was
+squash-merged as `4b70a7b` at 14:39 PST. Its build (`dpl_6JFmiKUumDePYN5mtZJj5V1sQBgD`) was made
+after the key was saved and waited as Staged until she pressed Promote; `www` has served it
+since 15:05 PST. The check after the Promote sent one typed rules question built around an
+invented word to the live Ask a Rule. The reply was the approved rule for a joker in a pair
+(`joker-in-pair`), served through the model (`via: model`). That request left exactly two lines
+in the host log, `ask_model` and `ask`, with no `ask_model_error` line. Both held fixed codes and
+numbers only, and the invented word appeared nowhere in the request's record. No code changed,
+and the model stays `claude-haiku-4-5`. Open, no action taken: that model call took 5.4
+seconds, close to the 6-second limit after which an answer falls back to the written rules
+(`MODEL_TIMEOUT_MS` in `lib/ask/llm.ts`). It is one reading.
 
 ---
 

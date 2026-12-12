@@ -15,6 +15,8 @@ import type { Metadata } from "next";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import { buildEventSchema } from "@/lib/schema";
+import SectionHead from "@/components/ui/section-head";
+import ReviewCard from "@/components/ui/review-card";
 
 /* ── PROP TYPES ── */
 
@@ -62,14 +64,6 @@ export interface EventPageProps {
 }
 
 /* ── HELPERS ── */
-
-const TAG_COLORS: Record<string, string> = {
-  "open-play": "var(--green)",
-  tournament: "#ff6b35",
-  lessons: "var(--pink)",
-  charity: "var(--gold)",
-  special: "var(--pink)",
-};
 
 function formatDisplayDate(iso: string): string {
   const d = new Date(iso);
@@ -126,7 +120,6 @@ export default function EventPage(props: EventPageProps) {
   const displayDate = formatDisplayDate(startDate);
   const startTime = formatDisplayTime(startDate);
   const endTime = formatDisplayTime(endDate);
-  const tagColor = tag ? TAG_COLORS[tag] ?? "var(--pink)" : "var(--pink)";
   const tagLabel = tag ? tag.replace("-", " ") : null;
 
   const jsonLd = buildEventSchema({
@@ -172,130 +165,60 @@ export default function EventPage(props: EventPageProps) {
 
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
+      <main id="main-content" className="page event">
 
         {/* ── HERO ── */}
-        <section
-          style={{
-            background: "var(--navy-dark)",
-            padding: "5rem 2rem 4rem",
-            textAlign: "center",
-            borderBottom: "1px solid rgba(233,30,140,0.2)",
-            position: "relative",
-          }}
-        >
-          {imageUrl && (
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: `url(${imageUrl})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                opacity: 0.12,
-                zIndex: 0,
-              }}
-            />
-          )}
-
-          <div className="container" style={{ position: "relative", zIndex: 1 }}>
-            {/* Breadcrumb, screen-reader friendly */}
-            <nav aria-label="Breadcrumb" style={{ marginBottom: "1.5rem" }}>
-              <ol
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  gap: "0.5rem",
-                  listStyle: "none",
-                  fontSize: "0.8rem",
-                  color: "rgba(255,255,255,0.4)",
-                  padding: 0,
-                  margin: 0,
-                }}
-              >
-                <li><a href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</a></li>
+        <section className="page-hero page-hero--center">
+          <div className="container container--mid">
+            {/* A div with the navigation role: a nav element would pick up the site menu's fixed bar styles. */}
+            <div role="navigation" aria-label="Breadcrumb" className="event-crumbs">
+              <ol>
+                <li><a href="/">Home</a></li>
                 <li aria-hidden>›</li>
-                <li><a href="/schedule" style={{ color: "inherit", textDecoration: "none" }}>Events</a></li>
+                <li><a href="/schedule">Events</a></li>
                 <li aria-hidden>›</li>
-                <li aria-current="page" style={{ color: "rgba(255,255,255,0.7)" }}>{name}</li>
+                <li aria-current="page">{name}</li>
               </ol>
-            </nav>
-
-            {tagLabel && (
-              <p
-                className="section-label"
-                style={{ color: tagColor, marginBottom: "0.75rem", textTransform: "uppercase", letterSpacing: "0.1em", fontSize: "0.8rem" }}
-              >
-                {tagLabel}
-              </p>
-            )}
-
-            <h1
-              className="section-title"
-              style={{ fontSize: "clamp(2rem, 7vw, 4.5rem)", marginBottom: "1.25rem", lineHeight: 1.05 }}
-            >
-              {name}
-            </h1>
-
-            <p
-              style={{
-                fontSize: "1.05rem",
-                color: "rgba(255,255,255,0.65)",
-                maxWidth: "580px",
-                margin: "0 auto 0.75rem",
-                lineHeight: 1.75,
-              }}
-            >
-              {description}
-            </p>
-
-            {/* Date / time / venue pill row */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                gap: "1rem",
-                margin: "1.75rem 0 2rem",
-              }}
-            >
-              {[
-                { icon: "📅", label: displayDate },
-                { icon: "🕐", label: `${startTime} to ${endTime}` },
-                { icon: "📍", label: venueAddress ? `${venueName}, ${venueAddress}` : `${venueName}, ${venueCity}, ${venueState}` },
-                ...(price ? [{ icon: "🎟️", label: price }] : []),
-              ].map(({ icon, label }) => (
-                <span
-                  key={label}
-                  style={{
-                    background: "rgba(255,255,255,0.07)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    borderRadius: "999px",
-                    padding: "0.4rem 1rem",
-                    fontSize: "0.875rem",
-                    color: "rgba(255,255,255,0.8)",
-                  }}
-                >
-                  {icon} {label}
-                </span>
-              ))}
             </div>
+
+            {past && <p className="event-status"><span className="pill pill--outline">This event has passed.</span></p>}
+
+            {tagLabel && <p className="section-label">{tagLabel}</p>}
+
+            <h1>{name}</h1>
+
+            <p className="lead">{description}</p>
+
+            <dl className="facts event-facts">
+              {[
+                { label: "Date", value: displayDate },
+                { label: "Time", value: `${startTime} to ${endTime}` },
+                { label: "Venue", value: venueAddress ? `${venueName}, ${venueAddress}` : `${venueName}, ${venueCity}, ${venueState}` },
+                ...(price ? [{ label: "Tickets", value: price }] : []),
+              ].map(({ label, value }) => (
+                <div key={label} className="fact">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             {/* CTA */}
             {!past && ticketUrl && (
-              <a
-                href={ticketUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-                style={{ display: "inline-block" }}
-              >
-                Reserve Your Spot
-              </a>
+              <div className="btn-row">
+                <a
+                  href={ticketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  Reserve Your Spot
+                </a>
+              </div>
             )}
             {past && (
-              <p style={{ color: "rgba(255,255,255,0.35)", fontStyle: "italic", fontSize: "0.9rem" }}>
-                This event has passed. See upcoming events below.
+              <p className="note event-past">
+                See upcoming events below.
               </p>
             )}
           </div>
@@ -303,144 +226,77 @@ export default function EventPage(props: EventPageProps) {
 
         {/* ── ABOUT THIS EVENT ── */}
         {body.length > 0 && (
-          <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-            <div className="container" style={{ maxWidth: "720px" }}>
-              <p className="section-label">About This Event</p>
-              <h2 className="section-title">
-                What to <span className="accent-pink">Expect</span>
-              </h2>
-              {body.map((paragraph, i) => (
-                <p
-                  key={i}
-                  style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.85, marginBottom: "1rem" }}
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* ── WHAT TO KNOW ── */}
-        {whatToKnow.length > 0 && (
-          <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-            <div className="container" style={{ maxWidth: "720px" }}>
-              <p className="section-label">Good to Know</p>
-              <h2 className="section-title">
-                What to <span className="accent-green">Bring</span>
-              </h2>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {whatToKnow.map((item, i) => (
-                  <li
-                    key={i}
-                    style={{
-                      display: "flex",
-                      gap: "0.75rem",
-                      alignItems: "flex-start",
-                      color: "rgba(255,255,255,0.72)",
-                      lineHeight: 1.7,
-                      marginBottom: "0.9rem",
-                    }}
-                  >
-                    <span style={{ color: "var(--green)", flexShrink: 0, marginTop: "0.15em" }}>✓</span>
-                    {item}
-                  </li>
+          <section className="section section--mid">
+            <div className="container split split--aside split--top">
+              <SectionHead label="About This Event" title={<>What to <span className="accent-pink">Expect</span></>} />
+              <div className="prose">
+                {body.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
                 ))}
-              </ul>
-
-              {!past && ticketUrl && (
-                <div style={{ marginTop: "2.5rem" }}>
-                  <a
-                    href={ticketUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                  >
-                    Get Your Ticket
-                  </a>
-                </div>
-              )}
+              </div>
             </div>
           </section>
         )}
 
-        {/* ── VENUE ── */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Where We Are</p>
-            <h2 className="section-title">
-              <span className="accent-gold">Venue</span>
-            </h2>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, marginBottom: "0.5rem", fontSize: "1.1rem", fontWeight: 600 }}>
-              {venueName}
-            </p>
-            {venueAddress && (
-              <p style={{ color: "rgba(255,255,255,0.5)", lineHeight: 1.7 }}>
-                {venueAddress}, {venueCity}, {venueState}
-              </p>
+        {/* ── WHAT TO KNOW, THE VENUE AND THE RECAP, SIDE BY SIDE ── */}
+        <section className="section section--deep">
+          <div className="container event-cols">
+            {whatToKnow.length > 0 && (
+              <div>
+                <SectionHead label="Good to Know" title={<>What to <span className="accent-green">Bring</span></>} />
+                <ul className="checklist">
+                  {whatToKnow.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+
+                {!past && ticketUrl && (
+                  <div className="btn-row">
+                    <a
+                      href={ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                    >
+                      Get Your Ticket
+                    </a>
+                  </div>
+                )}
+              </div>
             )}
-            {!venueAddress && (
-              <p style={{ color: "rgba(255,255,255,0.5)", lineHeight: 1.7 }}>
-                {venueCity}, {venueState}
-              </p>
+
+            {/* ── VENUE ── */}
+            <div>
+              <SectionHead label="Where We Are" title={<span className="accent-pink">Venue</span>} />
+              <address className="place">
+                <strong>{venueName}</strong>
+                <br />
+                {venueAddress ? `${venueAddress}, ${venueCity}, ${venueState}` : `${venueCity}, ${venueState}`}
+              </address>
+            </div>
+
+            {/* ── PAST EVENT RECAP (post-event SEO value) ── */}
+            {past && recapBody.length > 0 && (
+              <div>
+                <SectionHead label="Looking Back" title={<>Event <span className="accent-green">Recap</span></>} />
+                <div className="prose">
+                  {recapBody.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </section>
 
-        {/* ── PAST EVENT RECAP (post-event SEO value) ── */}
-        {past && recapBody.length > 0 && (
-          <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-            <div className="container" style={{ maxWidth: "720px" }}>
-              <p className="section-label">Looking Back</p>
-              <h2 className="section-title">
-                Event <span className="accent-green">Recap</span>
-              </h2>
-              {recapBody.map((paragraph, i) => (
-                <p
-                  key={i}
-                  style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.85, marginBottom: "1rem" }}
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* ── TESTIMONIALS ── */}
         {testimonials.length > 0 && (
-          <section style={{ padding: "5rem 2rem", background: past ? "var(--navy)" : "var(--navy-dark)" }}>
-            <div className="container" style={{ maxWidth: "860px" }}>
-              <p className="section-label">From the Table</p>
-              <h2 className="section-title">
-                What People <span className="accent-pink">Said</span>
-              </h2>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                  gap: "1.5rem",
-                  marginTop: "2.5rem",
-                }}
-              >
+          <section className="section section--evidence">
+            <div className="container">
+              <SectionHead label="From the Table" title={<>What People <span className="accent-pink">Said</span></>} />
+              <div className="reviews">
                 {testimonials.map((t, i) => (
-                  <blockquote
-                    key={i}
-                    style={{
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      borderRadius: "12px",
-                      padding: "1.5rem",
-                      margin: 0,
-                    }}
-                  >
-                    <p style={{ color: "rgba(255,255,255,0.8)", lineHeight: 1.75, marginBottom: "1rem", fontStyle: "italic" }}>
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
-                    <footer style={{ color: "var(--pink)", fontSize: "0.875rem", fontWeight: 600 }}>
-                      {t.name}
-                    </footer>
-                  </blockquote>
+                  <ReviewCard key={i} name={t.name}>{t.quote}</ReviewCard>
                 ))}
               </div>
             </div>
@@ -448,75 +304,53 @@ export default function EventPage(props: EventPageProps) {
         )}
 
         {/* ── BOTTOM CTA / RELATED EVENTS ── */}
-        <section
-          style={{
-            padding: "5rem 2rem",
-            background: "var(--navy-dark)",
-            textAlign: "center",
-            borderTop: "1px solid rgba(233,30,140,0.2)",
-          }}
-        >
-          <div className="container">
+        <section className="cta-band">
+          <div className="container container--mid">
             <p className="section-label">Las Vegas Mahjong</p>
             {past ? (
               <>
                 <h2 className="section-title">
                   Ready for the <span className="accent-pink">Next One?</span>
                 </h2>
-                <p style={{ color: "rgba(255,255,255,0.6)", marginBottom: "2rem", maxWidth: "520px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
+                <p className="lead">
                   We host open play events, themed parties, leagues, and tournaments across Las Vegas all year. Check out what is coming up next.
                 </p>
-                <a href="/schedule" className="btn-primary">See All Upcoming Events</a>
+                <div className="btn-row">
+                  <a href="/schedule" className="btn-primary">See All Upcoming Events</a>
+                </div>
               </>
             ) : (
               <>
                 <h2 className="section-title">
                   Grab Your <span className="accent-pink">Spot</span>
                 </h2>
-                <p style={{ color: "rgba(255,255,255,0.6)", marginBottom: "2rem", maxWidth: "520px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
+                <p className="lead">
                   Spots are limited. Reserve yours now and come join the Valley&rsquo;s most fun mahjong community.
                 </p>
-                {ticketUrl && (
-                  <a
-                    href={ticketUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                  >
-                    Reserve a Spot
-                  </a>
-                )}
-                <div style={{ marginTop: "1rem" }}>
-                  <a href="/schedule" style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.875rem" }}>
-                    View all upcoming events
-                  </a>
+                <div className="btn-row">
+                  {ticketUrl && (
+                    <a
+                      href={ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                    >
+                      Reserve a Spot
+                    </a>
+                  )}
+                  <a href="/schedule" className="btn-text">View all upcoming events</a>
                 </div>
               </>
             )}
 
             {relatedEventSlugs.length > 0 && (
-              <div style={{ marginTop: "3rem" }}>
-                <p style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.8rem", marginBottom: "1rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  More Events
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem" }}>
+              <div className="event-more">
+                <p className="section-label">More Events</p>
+                <div className="related">
                   {relatedEventSlugs.map(({ slug, name: relName, date }) => (
-                    <a
-                      key={slug}
-                      href={`/events/${slug}`}
-                      style={{
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        borderRadius: "8px",
-                        padding: "0.75rem 1.25rem",
-                        color: "rgba(255,255,255,0.75)",
-                        textDecoration: "none",
-                        fontSize: "0.875rem",
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      <strong style={{ display: "block", color: "white" }}>{relName}</strong>
-                      <span style={{ color: "rgba(255,255,255,0.4)" }}>{date}</span>
+                    <a key={slug} href={`/events/${slug}`} className="card">
+                      <h3>{relName}</h3>
+                      <p>{date}</p>
                     </a>
                   ))}
                 </div>

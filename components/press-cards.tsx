@@ -27,7 +27,7 @@ export default function PressCards({ size = "compact" }: { size?: "compact" | "f
               alt=""
               width={item.image.width}
               height={item.image.height}
-              sizes={full ? "(max-width: 860px) 100vw, 420px" : "(max-width: 860px) 100vw, 360px"}
+              sizes={full ? "(max-width: 599px) calc(100vw - 40px), (max-width: 860px) 100vw, 420px" : "(max-width: 599px) calc(100vw - 40px), (max-width: 860px) 100vw, 360px"}
             />
             <span className="press-card-play" aria-hidden="true" />
           </div>

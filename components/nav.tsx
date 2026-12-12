@@ -1,12 +1,26 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const MAIN_ID = "main-content";
 
+const LINKS = [
+  { href: "/studio", label: "Studio" },
+  { href: "/about", label: "About" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/mahjong-lessons-las-vegas", label: "Lessons" },
+  { href: "/mahjong-open-play-las-vegas", label: "Open Play" },
+  { href: "/ask", label: "Ask a Rule" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/mahjong-parties-las-vegas", label: "Private Parties" },
+  { href: "/mahjong-corporate-las-vegas", label: "Corporate" },
+  { href: "/contact", label: "Contact" },
+];
+
 // Each page's <main> carries this id in its server HTML, so the link works before any script
-// runs. Ask a Rule's page has no id on its <main>, so Nav names it once mounted. A click also
-// focuses <main>, which a fragment jump alone does not do.
+// runs. A <main> without one is named once Nav mounts. A click also focuses <main>, which a
+// fragment jump alone does not do.
 function skipToMain(e: React.MouseEvent<HTMLAnchorElement>) {
   const main = document.querySelector("main");
   if (!main) return;
@@ -21,6 +35,7 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,51 +101,13 @@ export default function Nav() {
         </button>
 
         <ul id="site-menu" ref={menuRef} className={`nav-links${menuOpen ? " open" : ""}`}>
-          <li>
-            <a href="/studio" onClick={handleLinkClick}>
-              Studio
-            </a>
-          </li>
-          <li>
-            <a href="/about" onClick={handleLinkClick}>
-              About
-            </a>
-          </li>
-          <li>
-            <a href="/schedule" onClick={handleLinkClick}>
-              Schedule
-            </a>
-          </li>
-          <li>
-            <a href="/mahjong-lessons-las-vegas" onClick={handleLinkClick}>
-              Lessons
-            </a>
-          </li>
-          <li>
-            <a href="/ask" onClick={handleLinkClick}>
-              Ask a Rule
-            </a>
-          </li>
-          <li>
-            <a href="/#shop" onClick={handleLinkClick}>
-              Shop
-            </a>
-          </li>
-          <li>
-            <a href="/mahjong-parties-las-vegas" onClick={handleLinkClick}>
-              Private Parties
-            </a>
-          </li>
-          <li>
-            <a href="/mahjong-corporate-las-vegas" onClick={handleLinkClick}>
-              Corporate
-            </a>
-          </li>
-          <li>
-            <a href="/contact" onClick={handleLinkClick}>
-              Contact
-            </a>
-          </li>
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={handleLinkClick} aria-current={pathname === link.href ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
         <a href="/schedule" className="nav-cta" onClick={handleLinkClick}>
           Join an Event

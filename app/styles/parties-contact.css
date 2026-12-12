@@ -1,0 +1,127 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+
+/* ===== PARTIES ===== */
+/* Seven kinds of event: three across, then two rows of two, so no card sits alone. */
+.parties-types { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+.parties-types > .card { grid-column: span 2; }
+.parties-types > .card:nth-child(n + 4) { grid-column: span 3; }
+
+.parties-review .section-head { margin-bottom: 1.25rem; }
+
+.parties-quote p + p { margin-top: 1rem; }
+.parties-quote .parties-includes { font-size: var(--fs-card); font-weight: 500; color: var(--text); }
+
+@media (max-width: 1023px) {
+  .parties-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parties-types > .card, .parties-types > .card:nth-child(n + 4) { grid-column: auto; }
+  .parties-types > .card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .parties-types { grid-template-columns: minmax(0, 1fr); }
+  .parties-types > .card:last-child { grid-column: auto; }
+  /* Seven cards in a row is a long scroll on a phone: the icon sits beside the title to keep each one short. */
+  .parties-types > .card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.9rem; align-items: center; }
+  .parties-types > .card .icon-chip, .parties-types > .card h3 { margin-bottom: 0; }
+  .parties-types > .card p { grid-column: 1 / -1; margin-top: 0.75rem; }
+}
+
+/* Large text on a narrow screen (see system.css, section 15): the icon sits above the card title. */
+@media (max-width: 19.9375em) {
+  .parties-types > .card { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; }
+  .parties-types > .card p { margin-top: 0; }
+}
+
+/* ===== CONTACT FORM (the same form sits inside the homepage inquiry pop-up) ===== */
+.form-group { margin-bottom: 1.15rem; }
+.form-group label {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+.form-group label span[aria-hidden="true"] { color: var(--pink-light); }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  min-height: 52px;
+  padding: 0.8rem 1rem;
+  border-color: var(--line-strong);
+  border-radius: var(--r-btn);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  transition: border-color 0.2s, background 0.2s;
+}
+.form-group select { padding-right: 2.75rem; }
+.form-group textarea { min-height: 9rem; }
+.form-group--message { margin-bottom: 1.5rem; }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-faint); opacity: 1; }
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover { background: var(--card-hover); }
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
+/* Scoped to this control: a scheme on <html> would repaint form controls and scrollbars across the whole site. */
+#contact-date { color-scheme: dark; }
+.form-error { font-size: var(--fs-small); }
+.form-row { gap: 0 var(--gap); }
+.contact-submit { width: 100%; min-height: 52px; }
+.form-status-error { margin-top: 1rem; font-size: var(--fs-small); line-height: 1.6; color: #ff8a8a; }
+.form-status-error:focus { outline: none; }
+.form-success { padding: 2.5rem 0; }
+.form-success h3,
+.form-success h4 { font-size: 2.25rem; line-height: 1.05; letter-spacing: 0.02em; }
+.form-success p { font-size: var(--fs-body); color: var(--text-soft); }
+
+/* ===== CONTACT PAGE ===== */
+.contact-top { padding-bottom: var(--section-y); }
+/* Keeps the business name on one line when the heading wraps. */
+.contact-top h1 .accent-pink { display: inline-block; }
+.contact-panel {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  text-align: left;
+  background: var(--surface-mid);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+.contact-panel .section-head { max-width: none; margin-bottom: 0.9rem; }
+.contact-panel .section-title { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.6rem); }
+.contact-panel .prose { max-width: none; margin-bottom: 1.75rem; }
+.contact-panel .prose p { max-width: var(--measure); }
+
+.contact-facts { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.5rem; }
+.contact-facts address { font-style: normal; }
+.contact-facts .note { margin-top: 0.4rem; }
+
+.contact-routes .card { display: flex; flex-direction: column; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: auto; padding-top: 0.6rem; }
+
+/* On a computer the form runs in two columns: who you are on the left, the event and the message on the right. */
+@media (min-width: 900px) {
+  .contact-panel form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .contact-panel form > .form-group { grid-column: 1; }
+  .contact-panel form > .form-row { grid-column: 2; grid-row: 1; }
+  .contact-panel form > .form-group--message { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-direction: column; margin-bottom: 1.15rem; }
+  .contact-panel form > .form-group--message textarea { flex: 1; }
+  .contact-panel form > .contact-submit { grid-column: 2; grid-row: 4; align-self: end; margin-bottom: 1.15rem; }
+  .contact-panel form > .form-status-error { grid-column: 1 / -1; margin-top: 0; }
+}
+
+/* Large text on a narrow screen (see system.css, section 15): the fields run in one column, each as wide as
+   the panel and never as wide as its own contents (a date field), and the panel and fields keep less padding. */
+@media (max-width: 19.9375em) {
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .form-group { min-width: 0; }
+  .contact-panel { padding: 0.9rem; }
+  .form-group input, .form-group textarea, .form-group select { padding-inline: 0.6rem; }
+  .form-group select { padding-right: 2.25rem; background-position: right 0.6rem center; }
+}

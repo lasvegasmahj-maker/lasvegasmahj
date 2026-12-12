@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ogBase, OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import RelatedExperiences from "@/components/related-experiences";
+import PageHero from "@/components/ui/page-hero";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
+import Photo from "@/components/ui/photo";
+import CtaBand from "@/components/ui/cta-band";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const PAGE_URL = "https://www.lasvegasmahj.com/las-vegas-meeting-planner-activities";
@@ -123,115 +127,100 @@ export default function LasVegasMeetingPlannerActivities() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
-          <div className="container">
-            <p className="section-label">Meeting Planners &middot; Breakouts &middot; Icebreakers</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Meeting Activities for <span className="accent-green">{"Las\u00a0Vegas Planners"}</span>
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "660px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              You have the room, the headcount and a gap in the agenda. Las Vegas Mahjong brings a facilitated American Mahjong session to your hotel meeting room, ballroom or breakout space and fits it to the time you have: an icebreaker to open the meeting, a breakout between sessions, or a hosted social to close the day.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=meeting-planners" className="btn-primary">Request a Quote</a>
-              <a href="/conference-activities-las-vegas" className="btn-outline">Conference Formats</a>
+      <main id="main-content" className="page corp">
+        <PageHero
+          label={<>Meeting Planners &middot; Breakouts &middot; Icebreakers</>}
+          title={<>Meeting Activities for <span className="accent-green">{"Las\u00a0Vegas Planners"}</span></>}
+          lead="You have the room, the headcount and a gap in the agenda. Las Vegas Mahjong brings a facilitated American Mahjong session to your hotel meeting room, ballroom or breakout space and fits it to the time you have: an icebreaker to open the meeting, a breakout between sessions, or a hosted social to close the day."
+        >
+          <a href="/contact?source=meeting-planners" className="btn-primary">Request a Quote</a>
+          <a href="/conference-activities-las-vegas" className="btn-outline">Conference Formats</a>
+        </PageHero>
+
+        {/* BY AGENDA SLOT */}
+        <section className="section section--mid">
+          <div className="container split">
+            <div>
+              <SectionHead label="By Agenda Slot" title={<>Where It Fits in <span className="accent-pink">Your Agenda</span></>} />
+              <Steps steps={slots} />
+              <p className="note">
+                Running a full conference rather than a single meeting? Our{" "}
+                <a href="/conference-activities-las-vegas">conference activities in Las Vegas</a>{" "}
+                page covers networking breaks, receptions and general sessions.
+              </p>
             </div>
+            <Photo
+              src="/lvm-hands-on-tiles.jpg"
+              alt="Four women playing mahjong around a table, with their tiles, racks and a colorful patterned mat laid out in front of them"
+              width={1800}
+              height={1440}
+              sizes="(max-width: 860px) 100vw, 480px"
+            />
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "1040px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "3rem", alignItems: "start" }}>
-              <div>
-                <p className="section-label">By Agenda Slot</p>
-                <h2 className="section-title">Where It Fits in <span className="accent-pink">Your Agenda</span></h2>
-                <div style={{ marginTop: "2.5rem" }}>
-                  {slots.map((item, i) => (
-                    <div key={item.title} style={{ display: "flex", gap: "1.5rem", padding: "1.5rem 0", borderBottom: i < slots.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none" }}>
-                      <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", color: "var(--green)", opacity: 0.35, flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</div>
-                      <div>
-                        <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.3rem" }}>{item.title}</h3>
-                        <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginTop: "2rem" }}>
-                  Running a full conference rather than a single meeting? Our{" "}
-                  <a href="/conference-activities-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>conference activities in Las Vegas</a>{" "}
-                  page covers networking breaks, receptions and general sessions.
-                </p>
-              </div>
-              <Image
-                src="/lvm-hands-on-tiles.jpg"
-                alt="Four women playing mahjong around a table, with their tiles, racks and a colorful patterned mat laid out in front of them"
-                width={1800}
-                height={1440}
-                sizes="(max-width: 760px) 100vw, 496px"
-                style={{ width: "100%", height: "auto", borderRadius: "8px", display: "block" }}
-              />
-            </div>
-          </div>
-        </section>
-
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
+        {/* ONE SESSION, SEVERAL JOBS */}
+        <section className="section section--deep">
           <div className="container">
-            <p className="section-label">One Session, Several Jobs</p>
-            <h2 className="section-title">What Mahjong Can Do for <span className="accent-green">Your Meeting</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
+            <SectionHead label="One Session, Several Jobs" title={<>What Mahjong Can Do for <span className="accent-green">Your Meeting</span></>} />
+            <dl className="corp-roles">
               {roles.map((item) => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.4rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{item.body}</p>
+                <div key={item.title} className="corp-role">
+                  <dt>{item.title}</dt>
+                  <dd>{item.body}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "780px" }}>
-            <p className="section-label">Logistics</p>
-            <h2 className="section-title">What We Bring, <span className="accent-pink">What You Provide</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
-              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(57,230,57,0.25)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem", color: "var(--green)" }}>We bring</h3>
-                <ul style={{ color: "rgba(255,255,255,0.65)", lineHeight: 1.8, margin: 0, paddingLeft: "1.1rem", listStyle: "disc" }}>
+        {/* LOGISTICS */}
+        <section className="section section--mid">
+          <div className="container">
+            <SectionHead label="Logistics" title={<>What We Bring, <span className="accent-pink">What You Provide</span></>} />
+            <div className="grid-2">
+              <div className="card card--accent">
+                <h3>We bring</h3>
+                <ul className="checklist">
                   <li>152-tile American Mahjong sets, racks and other game materials</li>
                   <li>Instruction from the very first tile</li>
                   <li>Facilitators matched to your headcount</li>
                   <li>Setting up and clearing the game at every table</li>
                 </ul>
-                <p style={{ color: "rgba(255,255,255,0.62)", fontSize: "0.9rem", lineHeight: 1.65, margin: "0.9rem 0 0" }}>NMJL card arrangements are confirmed in your quote.</p>
+                <p className="note">NMJL card arrangements are confirmed in your quote.</p>
               </div>
-              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(233,30,140,0.25)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem" }}>You provide</h3>
-                <ul style={{ color: "rgba(255,255,255,0.65)", lineHeight: 1.8, margin: 0, paddingLeft: "1.1rem", listStyle: "disc" }}>
+              <div className="card">
+                <h3>You provide</h3>
+                <ul className="checklist">
                   <li>The room: a hotel meeting room, ballroom, breakout space, hospitality suite or private room</li>
                   <li>The time slot in your agenda</li>
                   <li>Any food or drink you would like</li>
                 </ul>
-                <p style={{ color: "rgba(255,255,255,0.62)", fontSize: "0.9rem", lineHeight: 1.65, margin: "0.9rem 0 0" }}>We confirm the venue, tables, chairs and setup arrangements when planning your event.</p>
+                <p className="note">We confirm the venue, tables, chairs and setup arrangements when planning your event.</p>
               </div>
             </div>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginTop: "2rem" }}>
-              To get started, send us your dates, venue, headcount and time slot. Partner and referral arrangements are available for DMCs and event professionals. Contact us to discuss your program. For a whole company event rather than a meeting, see{" "}
-              <a href="/corporate-event-activities-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>corporate event activities</a>, and for how we run events for companies, see{" "}
-              <a href="/mahjong-corporate-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>corporate mahjong events</a>.
-            </p>
+            <div className="prose corp-crossnote">
+              <p>
+                To get started, send us your dates, venue, headcount and time slot. Partner and referral arrangements are available for DMCs and event professionals. Contact us to discuss your program.
+              </p>
+              <p>
+                For a whole company event rather than a meeting, see{" "}
+                <a href="/corporate-event-activities-las-vegas">corporate event activities</a>, and for how we run events for companies, see{" "}
+                <a href="/mahjong-corporate-las-vegas">corporate mahjong events</a>.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-pink">Meeting Planners</span></h2>
-            <div style={{ marginTop: "2rem" }}>
+        {/* FAQ */}
+        <section className="section section--deep">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-pink">Meeting Planners</span></>} />
+            <div className="qa-list">
               {faqs.map((faq) => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
+                <div key={faq.q} className="qa">
+                  <h3>{faq.q}</h3>
+                  <p>{faq.a}</p>
                 </div>
               ))}
             </div>
@@ -239,6 +228,7 @@ export default function LasVegasMeetingPlannerActivities() {
         </section>
 
         <RelatedExperiences
+          surface="mid"
           heading="More Formats for"
           accent="Your Program"
           links={[
@@ -249,17 +239,12 @@ export default function LasVegasMeetingPlannerActivities() {
           ]}
         />
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Tell Us About the <span className="accent-green">Slot You Need to Fill</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Share your dates, venue, headcount and agenda, and we will build a format that fits the time and the room.
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=meeting-planners" className="btn-primary">Request a Quote</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Tell Us About the <span className="accent-green">Slot You Need to Fill</span></>}
+          lead="Share your dates, venue, headcount and agenda, and we will build a format that fits the time and the room."
+        >
+          <a href="/contact?source=meeting-planners" className="btn-primary">Request a Quote</a>
+        </CtaBand>
       </main>
 
       <Footer />

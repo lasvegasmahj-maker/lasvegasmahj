@@ -122,7 +122,8 @@ test("6. pink buttons use #dd1d85 in every state; pink headings and accents keep
 });
 
 test("8. the About photo keeps its size setting (the owner declined P2)", () => {
-  expect(read("app/about/page.tsx")).toContain('sizes="(max-width: 768px) 100vw, 380px"');
+  // The redesign added a narrow-phone breakpoint in front; the 380px computer width is the part P2 kept.
+  expect(read("app/about/page.tsx")).toMatch(/sizes="[^"]*\(max-width: 768px\) 100vw, 380px"/);
 });
 
 test("9. the unused photos and the retired headshot are gone from public/ and nothing serves or rebuilds them", () => {
@@ -230,7 +231,8 @@ test("the four curriculum cards on the lessons page are whole-card links", () =>
   // made up. A class address on Bookwhen expires with the class.
   const src = read("app/mahjong-lessons-las-vegas/page.tsx");
   for (const group of ["MAHJ101", "MAHJ102", "MAHJ103"]) {
-    expect(src, group).toMatch(new RegExp(`\\{ num: "${group}",[^\\n]*href: "/schedule#calendar" \\},`));
+    // Each card now opens the calendar filtered to its own class (approved 2026-12 visual review).
+    expect(src, group).toMatch(new RegExp(`\\{ num: "${group}",[^\\n]*href: "/schedule\\?show=${group.toLowerCase().replace("mahj", "mahj-")}#calendar" \\},`));
   }
   expect(src).toMatch(/\{ num: "Private",[^\n]*href: "\/private-mahjong-lessons-las-vegas" \},/);
   expect(src).toContain('<a key={tier.num} href={tier.href} className="lesson-card">');

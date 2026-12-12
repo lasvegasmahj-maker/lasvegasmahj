@@ -1,0 +1,148 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+
+/* ===== LEAGUES (/mahjong-leagues-las-vegas) ===== */
+
+/* Two leagues to a row, so a season's daytime and evening choices sit side by side. */
+.leagues-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.leagues-grid > :only-child { grid-column: 1 / -1; max-width: var(--w-prose); }
+.leagues-card { display: flex; flex-direction: column; }
+.leagues-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.85rem; }
+.leagues-card-head h3 { font-size: 1.3125rem; margin-bottom: 0; }
+.card .leagues-price { font-family: var(--font-nav); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--green); }
+.leagues-meta { list-style: none; display: grid; gap: 0.4rem; }
+.leagues-meta li { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-card); line-height: 1.4; color: var(--text-soft); }
+.leagues-meta .icon { width: 1.125rem; height: 1.125rem; color: var(--green); }
+.card .leagues-details { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+/* The button or the closed line sits at the foot of the card, so a row of cards lines up. */
+.leagues-card-foot { margin-top: auto; padding-top: 1.4rem; }
+.card .leagues-closed { font-family: var(--font-nav); font-size: var(--fs-small); font-weight: 700; line-height: 1.5; color: var(--text-soft); }
+.leagues-empty { text-align: center; margin-inline: 0; }
+.leagues-empty .btn-row { justify-content: center; }
+.leagues-grid + .note { margin-top: 1.5rem; }
+
+@media (max-width: 860px) {
+  .leagues-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== VISITORS (/play-mahjong-las-vegas) ===== */
+
+/* A long question for a title: a smaller size keeps it to four lines beside the photo. */
+.visitors .page-hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 3.75rem); }
+
+.visitors-fact-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.75rem; }
+.visitors-fact-head .icon-chip { margin-bottom: 0; }
+.visitors-fact-head h3 { margin-bottom: 0; }
+
+/* The three points that define the game, as one highlighted card beside the words. */
+.visitors-apart h3 { margin-bottom: 1rem; }
+.visitors-apart .checklist { gap: 0.8rem; }
+.visitors-apart .checklist li { font-size: var(--fs-card); line-height: 1.55; }
+
+/* Heading and intro on the left, the list or cards on the right, the closing line and button
+   back on the left. On a phone they run in reading order: intro, list, closing. */
+.visitors-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 var(--gap-lg);
+  align-items: start;
+}
+.visitors-aside > .section-head { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+.visitors-aside-main { grid-column: 2; grid-row: 1 / span 2; }
+.visitors-aside-foot { grid-column: 1; grid-row: 2; margin-top: 1.75rem; }
+.visitors-aside-foot .btn-row { margin-top: 1.5rem; }
+
+/* The group section reads in one column: intro, the four cards, then the closing line and button. */
+.visitors-group-foot { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
+.visitors-group-foot .btn-row { margin-top: 1.5rem; }
+
+.visitors-dates { display: grid; gap: 0.75rem; }
+.visitors-dates .sched-card { align-items: center; }
+
+/* Eleven questions in two columns on a computer, so the page stays easy to scan. */
+.visitors-faq .qa-list { max-width: none; columns: 2; column-gap: var(--gap-lg); border-top: 1px solid var(--line); }
+.visitors-faq .qa { break-inside: avoid; border-top: 0; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .event-cols:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
+  .visitors-aside { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .visitors-aside > .section-head,
+  .visitors-aside-main,
+  .visitors-aside-foot { grid-column: 1; grid-row: auto; }
+  .visitors-aside-main { margin-top: 1.75rem; }
+  .visitors-faq .qa-list { columns: 1; }
+}
+
+/* A phone row keeps the date, the session and its Book button on one line. */
+@media (max-width: 768px) {
+  .visitors-dates .sched-card { flex-direction: row; gap: 0.85rem; padding: 0.8rem 0.95rem; }
+  .visitors-dates .sched-date {
+    display: block;
+    min-width: 2.6rem;
+    text-align: center !important;
+    border-right: 1px solid var(--line) !important;
+    padding-right: 0.85rem !important;
+  }
+  .visitors-dates .sched-body { width: auto; }
+  /* The month and the time each take a line, so neither breaks in the middle. */
+  .visitors-dates .sched-when { display: block; }
+  .visitors-dates .sched-when span { display: block; }
+  .visitors-dates .sched-when .visitors-dot { display: none; }
+  .visitors-dates .sched-book { width: auto; }
+  .visitors-dates .sched-book .btn-primary { width: auto; min-height: 44px; }
+}
+
+/* Large text on a narrow screen (see system.css, section 15). */
+@media (max-width: 19.9375em) {
+  /* The icon sits above the card title. */
+  .visitors-fact-head { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  /* A date row reads top to bottom: the day and date on one line, then the session, then its Book button. */
+  .visitors-dates .sched-card { display: block; padding: 0.9rem; }
+  .visitors-dates .sched-date {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: auto;
+    min-width: 0;
+    margin-bottom: 0.35rem;
+    padding-right: 0 !important;
+    border-right: 0 !important;
+    text-align: left !important;
+  }
+  .visitors-dates .sched-book { margin-top: 0.6rem; }
+}
+
+/* ===== EVENT PAGE (components/event-page.tsx) ===== */
+
+.event-crumbs { margin-bottom: 1.25rem; }
+.event-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.6rem; font-size: var(--fs-small); color: var(--text-muted); }
+.event-crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.event-crumbs a:hover { color: var(--text); text-decoration-color: currentColor; }
+.event-crumbs [aria-current="page"] { color: var(--text-soft); }
+
+.event-facts { margin-top: 2rem; text-align: left; }
+.event-past { margin: 1.5rem auto 0; }
+.event-status { margin-bottom: 1.25rem; }
+
+/* What to bring, the venue and the recap share one band; the list gets the widest column. */
+.event-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--gap-lg); align-items: start; }
+/* Above 860px only: the one-column rule for narrower screens sits higher in this file, and this later rule overrode it. */
+@media (min-width: 861px) {
+  .event-cols:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+.event-cols .section-head { margin-bottom: 1.5rem; }
+
+.event-more { margin-top: 3rem; text-align: left; }
+.event-more .section-label { text-align: center; }
+
+@media (max-width: 480px) {
+  /* The title sits right under the trail, so a phone drops the trail's copy of it. */
+  .event-crumbs li:nth-last-child(-n+2) { display: none; }
+  .event-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .event-facts .fact { padding: 0.9rem 1rem; }
+}
+
+/* Large text on a narrow screen (see system.css, section 15): the event facts run in one column. */
+@media (max-width: 19.9375em) {
+  .event-facts { grid-template-columns: minmax(0, 1fr); }
+}

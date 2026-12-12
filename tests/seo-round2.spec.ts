@@ -11,7 +11,7 @@ const INQUIRY_PAGES = [
   { path: "/convention-activities-las-vegas", ctas: ["Request a Quote", "Request a Convention Quote"] },
   {
     path: "/mahjong-parties-las-vegas",
-    ctas: ["Plan Your Event", "Book a Birthday Party", "Get a Quote", "Book Your Event"],
+    ctas: ["Plan Your Event", "Plan a Birthday Party", "Get a Quote"],
   },
 ];
 

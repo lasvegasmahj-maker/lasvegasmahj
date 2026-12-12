@@ -3,6 +3,11 @@ import { ogBase, OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import RelatedExperiences from "@/components/related-experiences";
+import PageHero from "@/components/ui/page-hero";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
+import Icon, { type IconName } from "@/components/ui/icon";
+import CtaBand from "@/components/ui/cta-band";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const PAGE_URL = "https://www.lasvegasmahj.com/trade-show-booth-activities-las-vegas";
@@ -50,11 +55,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Trade Show Booth Activities", url: PAGE_URL },
 ]);
 
-const reasons = [
-  { title: "Something to watch", desc: "A live game with real tiles gives people in the aisle something to watch, and a seat if they want to play." },
-  { title: "Your team gets an opening", desc: "A demo table gives your staff a natural reason to start a conversation with the person who just sat down." },
-  { title: "It gets people off their feet", desc: "Show days are long and most activities keep attendees standing. A seat at a table is a reason to stay a while." },
-  { title: "Something to remember", desc: "Visitors who sit down leave having played a game at your booth, not only having picked up a brochure." },
+const reasons: { icon: IconName; title: string; desc: string }[] = [
+  { icon: "tile", title: "Something to watch", desc: "A live game with real tiles gives people in the aisle something to watch, and a seat if they want to play." },
+  { icon: "chat", title: "Your team gets an opening", desc: "A demo table gives your staff a natural reason to start a conversation with the person who just sat down." },
+  { icon: "clock", title: "It gets people off their feet", desc: "Show days are long and most activities keep attendees standing. A seat at a table is a reason to stay a while." },
+  { icon: "heart", title: "Something to remember", desc: "Visitors who sit down leave having played a game at your booth, not only having picked up a brochure." },
 ];
 
 const formats = [
@@ -105,66 +110,50 @@ export default function TradeShowBoothActivitiesLasVegas() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
-          <div className="container">
-            <p className="section-label">Exhibitors &middot; Sponsors &middot; Hospitality Suites</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Trade Show Booth Activities in <span className="accent-green">{"Las\u00a0Vegas"}</span>
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "660px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              Give attendees a reason to stop. Las Vegas Mahjong runs short, hosted American Mahjong sessions at your booth, longer play in your hospitality suite, and hosted play in a lounge you sponsor, so people have a reason to sit down, play and talk with your team.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=trade-show" className="btn-primary">Request a Quote</a>
-              <a href="/convention-activities-las-vegas" className="btn-outline">Convention Activities</a>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" className="page corp">
+        <PageHero
+          label={<>Exhibitors &middot; Sponsors &middot; Hospitality Suites</>}
+          title={<>Trade Show Booth Activities in <span className="accent-green">{"Las\u00a0Vegas"}</span></>}
+          lead="Give attendees a reason to stop. Las Vegas Mahjong runs short, hosted American Mahjong sessions at your booth, longer play in your hospitality suite, and hosted play in a lounge you sponsor, so people have a reason to sit down, play and talk with your team."
+        >
+          <a href="/contact?source=trade-show" className="btn-primary">Request a Quote</a>
+          <a href="/convention-activities-las-vegas" className="btn-outline">Convention Activities</a>
+        </PageHero>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
+        {/* ON THE SHOW FLOOR */}
+        <section className="section section--mid">
           <div className="container">
-            <p className="section-label">On the Show Floor</p>
-            <h2 className="section-title">Why a Live Table <span className="accent-pink">Works</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
+            <SectionHead label="On the Show Floor" title={<>Why a Live Table <span className="accent-pink">Works</span></>} />
+            <div className="grid-2">
               {reasons.map((item) => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.4rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
+                <div key={item.title} className="card">
+                  <Icon name={item.icon} chip="green" />
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "680px" }}>
-            <p className="section-label">Formats</p>
-            <h2 className="section-title">For Exhibitors and <span className="accent-green">Sponsors</span></h2>
-            <div style={{ marginTop: "2.5rem" }}>
-              {formats.map((item, i) => (
-                <div key={item.title} style={{ display: "flex", gap: "1.5rem", padding: "1.5rem 0", borderBottom: i < formats.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none" }}>
-                  <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", color: "var(--green)", opacity: 0.35, flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</div>
-                  <div>
-                    <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.3rem" }}>{item.title}</h3>
-                    <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginTop: "2rem" }}>
+        {/* FORMATS */}
+        <section className="section section--deep">
+          <div className="container">
+            <SectionHead label="Formats" title={<>For Exhibitors and <span className="accent-green">Sponsors</span></>} />
+            <Steps steps={formats} cols />
+            <p className="note">
               Organizing the convention itself, or bringing an attendee group? See{" "}
-              <a href="/convention-activities-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>convention activities in Las Vegas</a>{" "}
+              <a href="/convention-activities-las-vegas">convention activities in Las Vegas</a>{" "}
               for attendee engagement sessions and group downtime.
             </p>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">Before You Book</p>
-            <h2 className="section-title">Planning the <span className="accent-pink">Space</span></h2>
-            <ul style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.9, margin: "1.5rem 0 0", paddingLeft: "1.25rem", listStyle: "disc" }}>
+        {/* BEFORE YOU BOOK */}
+        <section className="section section--mid">
+          <div className="container split split--aside split--top">
+            <SectionHead label="Before You Book" title={<>Planning the <span className="accent-pink">Space</span></>} />
+            <ul className="checklist">
               <li>Check your show&rsquo;s exhibitor rules for booth activities and seating.</li>
               <li>Send us your booth size and layout, the show dates, and the hours you want covered.</li>
               <li>Plan space for a table and seating in your booth, suite or lounge; we bring the game materials.</li>
@@ -174,28 +163,30 @@ export default function TradeShowBoothActivitiesLasVegas() {
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">One Table, Several Jobs</p>
-            <h2 className="section-title">What It Can Do at <span className="accent-green">the Show</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: "1.5rem 0 1rem" }}>
-              At the booth, a live table is booth engagement and attendee engagement in one, and a natural way into networking conversations for your staff. In a suite or lounge it becomes a breakout from the show floor, client entertainment for the accounts you invite, or a hosted social that we run from start to finish.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: 0 }}>
-              As an experiential marketing activation, it gives attendees something to do in your space rather than something to carry away. And once the show closes, the same game works as a group activity, or light team building, for your own booth team.
-            </p>
+        {/* ONE TABLE, SEVERAL JOBS */}
+        <section className="section section--deep">
+          <div className="container split split--aside split--top">
+            <SectionHead label="One Table, Several Jobs" title={<>What It Can Do at <span className="accent-green">the Show</span></>} />
+            <div className="prose">
+              <p>
+                At the booth, a live table is booth engagement and attendee engagement in one, and a natural way into networking conversations for your staff. In a suite or lounge it becomes a breakout from the show floor, client entertainment for the accounts you invite, or a hosted social that we run from start to finish.
+              </p>
+              <p>
+                As an experiential marketing activation, it gives attendees something to do in your space rather than something to carry away. And once the show closes, the same game works as a group activity, or light team building, for your own booth team.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-pink">Booths and Activations</span></h2>
-            <div style={{ marginTop: "2rem" }}>
+        {/* FAQ */}
+        <section className="section section--mid">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-pink">Booths and Activations</span></>} />
+            <div className="qa-list">
               {faqs.map((faq) => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
+                <div key={faq.q} className="qa">
+                  <h3>{faq.q}</h3>
+                  <p>{faq.a}</p>
                 </div>
               ))}
             </div>
@@ -203,9 +194,9 @@ export default function TradeShowBoothActivitiesLasVegas() {
         </section>
 
         <RelatedExperiences
+          surface="deep"
           heading="More for"
           accent="Your Show Week"
-          background="var(--navy-dark)"
           links={[
             "/convention-activities-las-vegas",
             "/conference-activities-las-vegas",
@@ -214,17 +205,12 @@ export default function TradeShowBoothActivitiesLasVegas() {
           ]}
         />
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Tell Us About <span className="accent-green">Your Show</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Send the show, the dates and the space you have, whether that is a booth, a suite or a lounge, and we will suggest a format and quote it.
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=trade-show" className="btn-primary">Request a Quote</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Tell Us About <span className="accent-green">Your Show</span></>}
+          lead="Send the show, the dates and the space you have, whether that is a booth, a suite or a lounge, and we will suggest a format and quote it."
+        >
+          <a href="/contact?source=trade-show" className="btn-primary">Request a Quote</a>
+        </CtaBand>
       </main>
 
       <Footer />

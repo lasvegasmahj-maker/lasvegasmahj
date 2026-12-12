@@ -60,7 +60,9 @@ test.describe(PATH, () => {
     const hero = page.locator("main section").first();
     await expect(hero.locator("a.btn-outline")).toHaveAttribute("href", "/studio");
     await hero.locator("a.btn-primary", { hasText: "See Open Play Dates" }).click();
-    await expect(page).toHaveURL(/\/schedule$/);
+    // The button opens the calendar already filtered to Open Play (approved 2026-12 visual review).
+    await expect(page).toHaveURL(/\/schedule\?show=open-play#calendar$/);
+    await expect(page.locator('.sched-filter-btn[aria-pressed="true"]')).toContainText("Open Play");
   });
 
   test("lists upcoming studio Open Play from the booking feed, or says there is none", async ({ page }) => {
