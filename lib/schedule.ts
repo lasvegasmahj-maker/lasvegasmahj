@@ -280,8 +280,8 @@ function buildEvent(fields: Record<string, string>): ScheduleEvent | null {
     num: String(d),
     monthLabel: `${MONTHS[mo - 1]} ${y}`,
     time: timeStr,
-    room: room ?? (venue || "Lucky Hare"),
-    // room label: known type -> its studio; otherwise the venue from the feed
+    // Titles like "Open Play" are also used off site, so a non-studio address beats the title.
+    room: !atStudio && venue && !/lucky (hare|sevens|wishbone)/i.test(venue) ? `at ${venue}` : (room ?? (venue || "Lucky Hare")),
     tone,
     url: fields["URL"] || "https://bookwhen.com/lasvegasmahjong",
     bookLabel: "Book",
