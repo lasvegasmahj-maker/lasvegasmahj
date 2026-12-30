@@ -140,6 +140,9 @@ function classify(title: string): { tone: Tone; room: string | null } {
   return { tone: "pink", room: null };
 }
 
+// Two classes share this morning and titles cannot tell their rooms apart (owner, 2026-12-29).
+const ROOM_OVERRIDES = [{ day: "20270128", title: /with misty/i, room: "in Lucky Sevens room" }];
+
 function todayInPacific(): number {
   return pacificDayKey(Date.now());
 }
@@ -259,6 +262,7 @@ function buildEvent(fields: Record<string, string>): ScheduleEvent | null {
 
   const title = unescapeText(summary).trim();
   const { tone, room } = classify(title);
+  const override = ROOM_OVERRIDES.find((o) => o.day === sm[1] + sm[2] + sm[3] && o.title.test(title));
   const locationRaw = unescapeText(fields["LOCATION"] || "");
   const venue = locationRaw.split(",")[0].trim();
   const atStudio = isStudioAddress(locationRaw);
@@ -281,7 +285,7 @@ function buildEvent(fields: Record<string, string>): ScheduleEvent | null {
     monthLabel: `${MONTHS[mo - 1]} ${y}`,
     time: timeStr,
     // Titles like "Open Play" are also used off site, so a non-studio address beats the title.
-    room: !atStudio && venue && !/lucky (hare|sevens|wishbone)/i.test(venue) ? `at ${venue}` : (room ?? (venue || "Lucky Hare")),
+    room: !atStudio && venue && !/lucky (hare|sevens|wishbone)/i.test(venue) ? `at ${venue}` : (override?.room ?? room ?? (venue || "Lucky Hare")),
     tone,
     url: fields["URL"] || "https://bookwhen.com/lasvegasmahjong",
     bookLabel: "Book",
