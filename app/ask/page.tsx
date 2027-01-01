@@ -47,9 +47,9 @@ export default function AskPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main style={{ paddingTop: "80px" }}>
-        <section className="ask-hero">
-          <div className="container">
+      <main id="main-content" className="page">
+        <section className="page-hero page-hero--center ask-hero">
+          <div className="container container--mid">
             <p className="section-label">Ask a Mahjong Rule</p>
             <h1 className="section-title ask-title">
               Ask <span className="accent-pink">Las Vegas</span> Mahjong
@@ -61,7 +61,7 @@ export default function AskPage() {
         {process.env.ASK_DISABLED === "1" ? (
           <section className="ask-shell">
             <div className="container ask-container">
-              <p className="ask-lede" style={{ textAlign: "left" }}>
+              <p className="ask-lede ask-off">
                 The rules helper is switched off for the moment. The written <Link href="/rules">rules guide</Link> has every topic, and it will be back soon.
               </p>
             </div>
@@ -70,9 +70,9 @@ export default function AskPage() {
           <AskClient />
         )}
 
-        <section className="ask-about">
-          <div className="container">
-            <h2>How this works</h2>
+        <section className="section section--deep ask-about">
+          <div className="container container--prose">
+            <h2 className="section-title">How this <span className="accent-pink">works</span></h2>
             <p>
               Answers are based on National Mah Jongg League rules, checked against the rules printed on the card and our certified instructor&rsquo;s written guide, in plain language. Ask about jokers, the Charleston, calling tiles, dead hands, scoring, or the card, then keep going with a follow-up like &ldquo;what about a kong?&rdquo; When something varies by house rule, we say so. When we cannot verify a rule, we tell you instead of guessing. Some answers carry a Pending instructor review label while she checks the wording.
             </p>

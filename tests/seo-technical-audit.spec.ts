@@ -73,7 +73,7 @@ test.describe("phone layout", () => {
       ["/mahjong-parties-las-vegas", "Make Her Feel Like the"],
     ] as const) {
       await page.goto(p);
-      const grid = page.locator(".split-stack", { has: page.locator("h2", { hasText: heading }) });
+      const grid = page.locator(".split", { has: page.locator("h2", { hasText: heading }) });
       const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").filter((t) => parseFloat(t) > 0).length);
       expect(cols, p).toBe(1);
     }

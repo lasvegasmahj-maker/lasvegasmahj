@@ -30,7 +30,7 @@ function readCode(rel: string) {
 
 // Every page that tags its /contact CTAs, and the slug each one must use.
 const TAGGED_PAGES: Record<string, { slug: string; count: number }> = {
-  "app/mahjong-corporate-las-vegas/page.tsx": { slug: "corporate", count: 3 },
+  "app/mahjong-corporate-las-vegas/page.tsx": { slug: "corporate", count: 4 },
   "app/corporate-team-building-las-vegas/page.tsx": { slug: "team-building", count: 2 },
   "app/conference-activities-las-vegas/page.tsx": { slug: "conference", count: 2 },
   "app/convention-activities-las-vegas/page.tsx": { slug: "convention", count: 2 },

@@ -324,13 +324,14 @@ test.describe("navigation", () => {
     await expect(page).toHaveURL(/\/studio$/);
   });
 
-  test("all nine links stay reachable in the phone menu", async ({ page, isMobile }) => {
+  test("all ten links stay reachable in the phone menu", async ({ page, isMobile }) => {
     test.skip(!isMobile, "phone project only");
     await page.goto("/");
     await page.locator(".nav-toggle").click();
     const links = page.locator("nav .nav-links a");
-    await expect(links).toHaveCount(9);
-    for (let i = 0; i < 9; i++) {
+    // Ten since the 2026-12 redesign added Open Play to the menu.
+    await expect(links).toHaveCount(10);
+    for (let i = 0; i < 10; i++) {
       const el = links.nth(i);
       await el.scrollIntoViewIfNeeded();
       await expect(el, `link ${i} is reachable`).toBeInViewport();
@@ -519,7 +520,9 @@ test.describe("the ranking pages are unchanged", () => {
 
   test("the lessons page keeps its booking CTA and gains only a studio link", async ({ page }) => {
     await page.goto("/mahjong-lessons-las-vegas");
-    await expect(page.locator('a.btn-primary[href="/#classes"]').first()).toBeVisible();
+    // Booking now opens the calendar filtered to the beginner class (approved 2026-12 visual review).
+    await expect(page.locator('a.btn-primary[href="/schedule?show=mahj-101#calendar"]').first()).toBeVisible();
+    await expect(page.locator('main a.btn-primary[href^="/contact"]')).toHaveCount(0);
     await expect(page.locator('main a[href="/studio"]')).toHaveCount(1);
   });
 });

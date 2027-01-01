@@ -3,6 +3,11 @@ import { ogBase, OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import RelatedExperiences from "@/components/related-experiences";
+import PageHero from "@/components/ui/page-hero";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
+import Icon, { type IconName } from "@/components/ui/icon";
+import CtaBand from "@/components/ui/cta-band";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const PAGE_URL = "https://www.lasvegasmahj.com/incentive-group-activities-las-vegas";
@@ -48,11 +53,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Incentive Group Activities", url: PAGE_URL },
 ]);
 
-const reasons = [
-  { title: "It feels like a reward", desc: "A hosted, social experience with nothing to prepare. The group is on the trip to be thanked, and this reads as a treat, not another session." },
-  { title: "It mixes the group", desc: "Winners from different teams, offices or regions sit four to a table and get to know each other over a shared game." },
-  { title: "It comes to the group", desc: "We bring the game to the hotel, ballroom, hospitality suite or private room your program has booked, so guests do not need to leave the property." },
-  { title: "Everyone can take part", desc: "No one needs to have played before. We teach from the first tile, and guests who already play sit alongside first-timers." },
+const reasons: { icon: IconName; title: string; desc: string }[] = [
+  { icon: "gift", title: "It feels like a reward", desc: "A hosted, social experience with nothing to prepare. The group is on the trip to be thanked, and this reads as a treat, not another session." },
+  { icon: "users", title: "It mixes the group", desc: "Winners from different teams, offices or regions sit four to a table and get to know each other over a shared game." },
+  { icon: "pin", title: "It comes to the group", desc: "We bring the game to the hotel, ballroom, hospitality suite or private room your program has booked, so guests do not need to leave the property." },
+  { icon: "smile", title: "Everyone can take part", desc: "No one needs to have played before. We teach from the first tile, and guests who already play sit alongside first-timers." },
 ];
 
 const slots = [
@@ -103,103 +108,104 @@ export default function IncentiveGroupActivitiesLasVegas() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
-          <div className="container">
-            <p className="section-label">Incentive Travel &middot; DMC Programs &middot; VIP Groups</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Incentive Group Activities in <span className="accent-green">{"Las\u00a0Vegas"}</span>
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "660px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              An incentive trip is a reward, so the activities should feel like one. Las Vegas Mahjong brings a hosted, facilitated American Mahjong experience to the resort, ballroom, hospitality suite or private room your program has booked. No one needs to have played before, and everyone learns together.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=incentive" className="btn-primary">Request a Quote</a>
-              <a href="/corporate-event-activities-las-vegas" className="btn-outline">Event Ideas</a>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" className="page corp">
+        <PageHero
+          label={<>Incentive Travel &middot; DMC Programs &middot; VIP Groups</>}
+          title={<>Incentive Group Activities in <span className="accent-green">{"Las\u00a0Vegas"}</span></>}
+          lead="An incentive trip is a reward, so the activities should feel like one. Las Vegas Mahjong brings a hosted, facilitated American Mahjong experience to the resort, ballroom, hospitality suite or private room your program has booked. No one needs to have played before, and everyone learns together."
+        >
+          <a href="/contact?source=incentive" className="btn-primary">Request a Quote</a>
+          <a href="/corporate-event-activities-las-vegas" className="btn-outline">Event Ideas</a>
+        </PageHero>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
+        {/* WHY IT WORKS */}
+        <section className="section section--mid">
           <div className="container">
-            <p className="section-label">Why It Works</p>
-            <h2 className="section-title">Built for a <span className="accent-pink">Reward Trip</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
+            <SectionHead label="Why It Works" title={<>Built for a <span className="accent-pink">Reward Trip</span></>} />
+            <div className="grid-2">
               {reasons.map((item) => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.4rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
+                <div key={item.title} className="card">
+                  <Icon name={item.icon} chip="green" />
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "680px" }}>
-            <p className="section-label">In the Program</p>
-            <h2 className="section-title">Where It Fits in <span className="accent-green">the Trip</span></h2>
-            <div style={{ marginTop: "2.5rem" }}>
-              {slots.map((item, i) => (
-                <div key={item.title} style={{ display: "flex", gap: "1.5rem", padding: "1.5rem 0", borderBottom: i < slots.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none" }}>
-                  <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", color: "var(--green)", opacity: 0.35, flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</div>
-                  <div>
-                    <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.3rem" }}>{item.title}</h3>
-                    <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
+        {/* IN THE PROGRAM */}
+        <section className="section section--deep">
+          <div className="container">
+            <div>
+              <SectionHead label="In the Program" title={<>Where It Fits in <span className="accent-green">the Trip</span></>} />
+              <Steps steps={slots} />
             </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">For DMCs and Incentive Planners</p>
-            <h2 className="section-title">Building a <span className="accent-pink">Client Program?</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: "1.5rem 0 1rem" }}>
-              If you are a destination management company (DMC) or incentive planner putting together a Las Vegas program for a client, send us the program dates, the hotel, the headcount and the time slot. We quote each event individually and bring the 152-tile American Mahjong sets, racks and other game materials, plus the facilitators. NMJL card arrangements are confirmed in your quote. We confirm the venue, tables, chairs and setup arrangements when planning your event. The hotel or venue provides any food or drink. Partner and referral arrangements are available for DMCs and event professionals. Contact us to discuss your program.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: 0 }}>
-              Planning a meeting inside the trip as well? See{" "}
-              <a href="/las-vegas-meeting-planner-activities" style={{ color: "var(--green)", fontWeight: 600 }}>meeting planner activities</a>{" "}
-              for icebreakers and breakouts, and{" "}
-              <a href="/mahjong-corporate-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>corporate mahjong events</a>{" "}
-              for how we run events for companies.
-            </p>
+        {/* FOR DMCS AND INCENTIVE PLANNERS */}
+        <section className="section section--mid">
+          <div className="container split split--aside split--top">
+            <SectionHead label="For DMCs and Incentive Planners" title={<>Building a <span className="accent-pink">Client Program?</span></>} />
+            <div className="prose">
+              <p>
+                If you are a destination management company (DMC) or incentive planner putting together a Las Vegas program for a client, send us the program dates, the hotel, the headcount and the time slot.
+              </p>
+              <p>
+                We quote each event individually and bring the 152-tile American Mahjong sets, racks and other game materials, plus the facilitators. NMJL card arrangements are confirmed in your quote. We confirm the venue, tables, chairs and setup arrangements when planning your event. The hotel or venue provides any food or drink.
+              </p>
+              <p>
+                Partner and referral arrangements are available for DMCs and event professionals. Contact us to discuss your program.
+              </p>
+              <p>
+                Planning a meeting inside the trip as well? See{" "}
+                <a href="/las-vegas-meeting-planner-activities">meeting planner activities</a>{" "}
+                for icebreakers and breakouts, and{" "}
+                <a href="/mahjong-corporate-las-vegas">corporate mahjong events</a>{" "}
+                for how we run events for companies.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">One Experience, Several Jobs</p>
-            <h2 className="section-title">What It Can Do for <span className="accent-green">Your Group</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: "1.5rem 0 0" }}>
-              On a reward trip, one hosted session does several jobs. It is light team building for colleagues who rarely work together, networking between top performers from different offices, and guest engagement, because everyone learns by playing. It fits the schedule as a breakout block in one room, becomes client entertainment when clients travel with the group, and runs as a hosted social from the first tile to the last: a group activity, with facilitators planned around your headcount.
-            </p>
+        {/* ONE EXPERIENCE, SEVERAL JOBS */}
+        <section className="section section--deep">
+          <div className="container split split--aside split--top">
+            <SectionHead label="One Experience, Several Jobs" title={<>What It Can Do for <span className="accent-green">Your Group</span></>} />
+            <div className="prose">
+              <p>
+                On a reward trip, one hosted session does several jobs. It is light team building for colleagues who rarely work together, networking between top performers from different offices, and guest engagement, because everyone learns by playing.
+              </p>
+              <p>
+                It fits the schedule as a breakout block in one room, becomes client entertainment when clients travel with the group, and runs as a hosted social from the first tile to the last: a group activity, with facilitators planned around your headcount.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">Guests Who Already Play</p>
-            <h2 className="section-title">A Game on a <span className="accent-pink">Free Day</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: "1.5rem 0 0" }}>
-              Some of your guests may already play American Mahjong. If a Social Open Play session falls on a free day, they can book a seat at our studio inside Lucky Hare while seats remain, on their own or with friends from the trip. Registration is required, spots are limited, and dates are on the schedule. Here is how to{" "}
-              <a href="/play-mahjong-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>play mahjong while visiting Las Vegas</a>.
-            </p>
+        {/* GUESTS WHO ALREADY PLAY */}
+        <section className="section section--mid">
+          <div className="container split split--aside split--top">
+            <SectionHead label="Guests Who Already Play" title={<>A Game on a <span className="accent-pink">Free Day</span></>} />
+            <div className="prose">
+              <p>
+                Some of your guests may already play American Mahjong. If a Social Open Play session falls on a free day, they can book a seat at our studio inside Lucky Hare while seats remain, on their own or with friends from the trip. Registration is required, spots are limited, and dates are on the schedule. Here is how to{" "}
+                <a href="/play-mahjong-las-vegas">play mahjong while visiting Las Vegas</a>.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-pink">Incentive Groups</span></h2>
-            <div style={{ marginTop: "2rem" }}>
+        {/* FAQ */}
+        <section className="section section--deep">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-pink">Incentive Groups</span></>} />
+            <div className="qa-list">
               {faqs.map((faq) => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
+                <div key={faq.q} className="qa">
+                  <h3>{faq.q}</h3>
+                  <p>{faq.a}</p>
                 </div>
               ))}
             </div>
@@ -207,6 +213,7 @@ export default function IncentiveGroupActivitiesLasVegas() {
         </section>
 
         <RelatedExperiences
+          surface="mid"
           heading="Round Out"
           accent="the Program"
           links={[
@@ -217,17 +224,12 @@ export default function IncentiveGroupActivitiesLasVegas() {
           ]}
         />
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Send Us the <span className="accent-green">Program Details</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Dates, hotel, headcount and the slot you want to fill. We will build the experience around the program and send a quote.
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=incentive" className="btn-primary">Request a Quote</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Send Us the <span className="accent-green">Program Details</span></>}
+          lead="Dates, hotel, headcount and the slot you want to fill. We will build the experience around the program and send a quote."
+        >
+          <a href="/contact?source=incentive" className="btn-primary">Request a Quote</a>
+        </CtaBand>
       </main>
 
       <Footer />

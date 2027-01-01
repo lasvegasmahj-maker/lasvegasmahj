@@ -1,0 +1,506 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+/* Every rule is scoped to .home (the homepage's <main>) or to the inquiry modal, which only the homepage opens. */
+
+/* ===== RHYTHM ===== */
+/* The old per-section border lines go; the surfaces and the two evidence bands carry the rhythm. */
+.home > .section:not(.section--evidence) { border: 0; }
+.home .split > .photo-frame { width: 100%; }
+
+@media (max-width: 768px) {
+  .home { --section-y: 3rem; }
+}
+
+/* ===== HERO (the tile photograph stays) ===== */
+.home .hero {
+  min-height: clamp(36rem, 92vh, 56rem);
+  padding: calc(var(--nav-h) + 2rem) var(--gutter) 7.5rem;
+}
+.home .hero-photo { object-fit: cover; z-index: 0; }
+/* Darker behind the words, lighter at the edges so the tiles still read, and a fade into the next section. */
+.home .hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(17, 18, 74, 0) 70%, var(--surface-deep) 100%),
+    radial-gradient(ellipse 62% 70% at 50% 47%, rgba(17, 18, 74, 0.9) 30%, rgba(17, 18, 74, 0.62) 100%);
+}
+.home .hero-eyebrow { font-size: var(--fs-label); letter-spacing: 0.26em; margin-bottom: 1rem; }
+.home .hero-title { line-height: 0.88; margin-bottom: 1.4rem; }
+.home .hero-sub {
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 36rem;
+  margin-bottom: 2rem;
+}
+
+/* ===== STUDIO ===== */
+.home .studio-open-badge {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 1.1rem;
+}
+.home .studio-banner .section-head { margin-bottom: 0; }
+.home .studio-room-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 1.75rem 0 0;
+}
+.home .studio-room-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-top-color: var(--line);
+  border-right-color: var(--line);
+  border-bottom-color: var(--line);
+  padding: 1.15rem 1.25rem 1.1rem;
+}
+.home .studio-room-card:hover { background: var(--card-hover); }
+.home .studio-room-card h3 { font-size: var(--fs-h3); line-height: 1.3; margin-bottom: 0.35rem; }
+.home .studio-room-card p { font-size: var(--fs-card); line-height: 1.55; }
+.home .studio-room-cue {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* ===== PRESS ===== */
+.home .press .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.home .press-cards { max-width: 60rem; margin: 0 auto; gap: var(--gap); }
+.home .press-card { background: var(--card); border-color: var(--line); }
+.home .press-card:hover { background: var(--card-hover); }
+.home .press-card-body { padding: 1.15rem 1.35rem 1.3rem; gap: 0.4rem; }
+.home .press-card-outlet { font-size: var(--fs-label); letter-spacing: 0.14em; }
+.home .press-card-headline { font-family: var(--font-nav); font-size: 1.0625rem; line-height: 1.4; }
+.home .press-card-date { font-size: var(--fs-small); color: var(--text-muted); }
+.home .press-card-cta { font-size: 0.875rem; letter-spacing: 0.04em; text-transform: none; padding-top: 0.5rem; }
+.home .press-card-play { width: 48px; height: 48px; }
+.home .press-credit { font-size: var(--fs-label); color: var(--text-faint); margin-top: 0.25rem; }
+
+/* ===== OUR WHY ===== */
+.home .why-copy strong { color: var(--green); font-weight: 500; }
+.home .why-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap) clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+.home .pillar, .home .pillar:hover { background: none; border: 0; border-radius: 0; padding: 0; }
+.home .pillar .icon-chip { margin-bottom: 0.9rem; }
+.home .pillar h3 { font-size: 0.875rem; letter-spacing: 0.1em; line-height: 1.3; margin-bottom: 0.35rem; }
+.home .pillar p { font-size: var(--fs-card); line-height: 1.55; }
+
+/* ===== TEACHER ===== */
+.home .teacher-photo-wrapper { border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+
+/* ===== LESSONS ===== */
+.home .class-tiers { gap: 0; }
+.home .tier, .home .tier:hover {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 1.25rem;
+  padding: 1.25rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.home .tier:first-child { border-top: 0; padding-top: 0; }
+.home .tier:last-child { padding-bottom: 0; }
+.home .tier-num { font-size: 1.5rem; line-height: 1.15; letter-spacing: 0.03em; min-width: 0; opacity: 1; }
+.home .tier h3 { font-size: var(--fs-h3); line-height: 1.3; margin-bottom: 0.35rem; }
+.home .tier p { font-size: var(--fs-card); line-height: 1.6; }
+
+/* The booking card is the one accented card on the page. */
+.home .classes-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem var(--gap-lg);
+  align-items: center;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background: var(--rule) top / 100% 3px no-repeat, var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+.home .classes-cta h3 {
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.75rem;
+}
+.home .classes-cta .accent-green { color: var(--green); }
+.home .classes-cta p { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-soft); margin: 0; }
+/* The value stays on one line; when a long value leaves the label under 8rem, the value drops to its own line.
+   A value wider than the whole row (at a large text size) wraps inside the row. */
+.home .price-row { flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-card); }
+.home .price-row:first-child { padding-top: 0; }
+.home .price-row span:first-child { flex: 1 1 8rem; min-width: 0; color: var(--text-soft); }
+.home .price-row .price { flex: none; max-width: 100%; margin-left: auto; text-align: right; }
+/* The inquiry window's backdrop hides the paper review cards behind it. */
+.modal-overlay { background: rgba(10, 10, 40, 0.97); }
+/* The scroll hint reads at full contrast; only its line pulses. */
+.home .scroll-hint { opacity: 1; animation: none; }
+.home .scroll-hint span { font-size: 0.75rem; color: var(--text-muted); }
+.home .scroll-hint-line { animation: pulse 2s infinite; }
+.home .classes-cta-prices .btn-primary { display: flex; width: 100%; margin-top: 1.4rem; }
+.home .classes-cta .classes-cta-note {
+  grid-column: 1 / -1;
+  max-width: none;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.home .classes-cta-note a { padding: 0.4rem 0; }
+
+/* ===== PRIVATE EVENTS ===== */
+.home .private-events-intro .section-head { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+.home .private-events-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.home .private-event-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  align-items: center;
+  padding: 1rem 1.15rem;
+}
+.home .private-event-card .icon-chip { margin: 0; }
+.home .private-event-card h3 { font-size: 1.0625rem; margin-bottom: 0.2rem; }
+.home .private-event-card p { font-size: var(--fs-card); line-height: 1.5; }
+/* A drawn chevron marks each row as a link. */
+.home .private-event-card::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.2rem;
+  border: solid var(--green);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.home .private-events-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.home .private-events-cta p { font-size: var(--fs-body); color: var(--text-soft); margin: 0; }
+
+/* ===== REVIEWS ===== */
+.home .community .section-head { margin-bottom: 0.9rem; }
+.home .community-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.45rem;
+  min-height: 44px;
+  font-family: var(--font-nav);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-soft);
+}
+.home .community-rating-stars { color: var(--gold); letter-spacing: 0.08em; }
+.home .community-rating-score { color: var(--green); }
+.home .community-rating:hover .community-rating-score { text-decoration: underline; text-underline-offset: 3px; }
+.home .community-inner { margin-top: clamp(1.25rem, 3vw, 2rem); }
+/* Two wide cards for the two long reviews, three below. */
+.home .testimonials-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+.home .testimonial { grid-column: span 2; border-left: 0; border-radius: var(--r-md); }
+.home .testimonial:nth-child(-n+2) { grid-column: span 3; }
+.home .testimonial p { font-style: normal; margin: 0; }
+.home .testimonial-author { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-accent); }
+
+/* ===== QUESTIONS ===== */
+.home .faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--gap) var(--gap-lg);
+  align-items: start;
+}
+.home .faq-layout > .section-head { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+.home .faq-list { grid-column: 2; grid-row: 1 / span 2; max-width: none; margin: 0; border-top: 1px solid var(--line); }
+.home .faq-item { border-bottom-color: var(--line); }
+.home .faq-question { min-height: 60px; padding: 1.1rem 0; }
+.home .faq-question:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.home .testimonials-grid:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; border-radius: var(--r-md); }
+.home .faq-question-text { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.home .faq-toggle { color: var(--pink-light); }
+.home .faq-answer { padding: 0 2.5rem 1.3rem 0; }
+.home .faq-answer p { font-size: var(--fs-card); line-height: 1.65; }
+.home .ask-callout {
+  grid-column: 1;
+  grid-row: 2;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 26rem;
+  margin: 0.75rem 0 0;
+  padding: 1.35rem 1.5rem 1.5rem;
+  border-radius: var(--r-md);
+}
+.home .ask-callout p { font-size: var(--fs-card); color: var(--text-soft); }
+.home .ask-callout strong { font-size: var(--fs-h3); margin-bottom: 0.3rem; }
+/* When a reader enlarges text, the words and the button wrap inside the box instead of running over the questions. */
+.home .ask-callout > * { max-width: 100%; }
+.home .ask-callout .btn-outline { white-space: normal; }
+
+/* ===== SHOP ===== */
+.home .shop-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.25rem var(--gap-lg);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+.home .shop-intro .section-head { margin-bottom: 0; }
+.home .shop-intro-side { display: grid; gap: 1rem; justify-items: start; }
+.home .shop-code {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--r-btn);
+  background: rgba(57, 230, 57, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(57, 230, 57, 0.3);
+}
+.home .shop-code-label {
+  font-family: var(--font-nav);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.home .shop-code-value { font-family: var(--font-heading); font-size: 1.6rem; line-height: 1.1; letter-spacing: 0.12em; color: var(--green); }
+
+.home .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.home .shop-grid > .event-card,
+.home .shop-grid > .event-card:hover {
+  cursor: default;
+  transform: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.home .shop-grid .event-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--white);
+  border-bottom: 0;
+}
+.home .shop-card-logo { flex: none; width: 7.5rem; height: 4rem; object-fit: contain; }
+.home .shop-grid .event-card-header h3 {
+  font-family: var(--font-nav);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 0.15rem;
+}
+.home .shop-grid .event-card-header .event-meta { font-size: var(--fs-label); line-height: 1.3; }
+.home .shop-grid .event-card-body { gap: 0.9rem; padding: 1rem 1.1rem 1.1rem; }
+.home .shop-grid .event-card-body > p { font-size: var(--fs-card); line-height: 1.55; color: var(--text-muted); margin: 0; }
+.home .shop-grid .btn-outline { width: 100%; margin-top: auto; }
+/* Long web addresses and the TikTok handle wrap inside their cards when a reader enlarges text or the screen is very narrow. */
+.home .shop-grid .event-card-header > div,
+.home .instagram-card > div { min-width: 0; }
+.home .shop-grid .event-card-header :is(h3, .event-meta),
+.home .instagram-card h3 { overflow-wrap: anywhere; }
+.home .shop-grid .btn-outline { white-space: normal; }
+
+.home .shop-grid > .shop-amazon { grid-column: 1 / -1; }
+.home .shop-amazon .event-card-header { padding: 0.9rem 1.25rem; }
+.home .shop-grid > .shop-amazon > .event-card-body {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem var(--gap);
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+.home .shop-amazon-item { display: flex; flex-direction: column; gap: 0.7rem; }
+.home .shop-amazon-item p { flex: 1; font-size: var(--fs-card); font-weight: 500; line-height: 1.4; color: var(--text); margin: 0; }
+
+/* ===== FOLLOW ALONG ===== */
+.home .instagram-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: none; }
+.home .instagram-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 72px;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  background: var(--card);
+  border-color: var(--line);
+}
+.home .instagram-card:hover { transform: translateY(-2px); background: var(--card-hover); border-color: rgba(57, 230, 57, 0.55); }
+.home .instagram-card:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.home .instagram-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 77, 166, 0.45);
+  background: rgba(233, 30, 140, 0.1);
+  color: var(--pink-light);
+}
+.home .instagram-card h3 { font-size: 1rem; line-height: 1.3; margin-bottom: 0.1rem; }
+.home .instagram-card p { font-size: var(--fs-small); line-height: 1.4; color: var(--text-muted); }
+
+/* ===== NEWSLETTER (the closing band) ===== */
+.home .newsletter { border-bottom: 0; }
+.home .newsletter .section-head { margin-bottom: 1.75rem; }
+.home .newsletter .section-label { font-size: var(--fs-label); color: var(--pink-light); max-width: none; margin: 0 0 0.85rem; }
+.home .newsletter .section-title { font-size: var(--fs-h2); }
+.home .newsletter .lead { font-size: var(--fs-lead); color: var(--text-soft); max-width: var(--measure); margin: 1rem auto 0; }
+.home .newsletter-form { max-width: 30rem; gap: 0.75rem; }
+.home .newsletter-form input {
+  min-height: 50px;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  border-radius: var(--r-btn);
+  border-color: var(--line-strong);
+}
+.home .newsletter-form input::placeholder { color: var(--text-faint); }
+.home .newsletter-form input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); box-shadow: none; }
+.home .newsletter-form .btn-primary { min-height: 50px; }
+.home .newsletter .newsletter-message {
+  max-width: 30rem;
+  margin: 1rem auto 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.home .newsletter .newsletter-message[data-status="error"] { color: #ff8a8a; }
+.home .newsletter .newsletter-message[data-status="success"] { color: var(--green); }
+
+/* ===== INQUIRY MODAL (style only) ===== */
+.modal-content {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--surface-mid);
+  border-color: var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+.modal-content:focus { outline: none; }
+/* The window sits outside <main>, so it sets the same wrapping for itself: a long address breaks onto the next line. */
+.modal-content { overflow-wrap: anywhere; }
+.modal-label { font-size: var(--fs-label); letter-spacing: 0.18em; }
+.modal-content h3 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.4rem); line-height: 1.05; letter-spacing: 0.02em; }
+.modal-content h3 .accent-green { color: var(--green); }
+.modal-desc { font-size: var(--fs-card); line-height: 1.6; color: var(--text-muted); }
+
+/* ===== TABLET ===== */
+@media (max-width: 1023px) {
+  .home .testimonial, .home .testimonial:nth-child(-n+2) { grid-column: span 3; }
+  .home .testimonial:last-child { grid-column: 1 / -1; }
+  .home .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .home .shop-grid > .shop-amazon > .event-card-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== WHERE THE SPLITS STACK ===== */
+@media (max-width: 860px) {
+  .home .split > .photo-frame, .home .private-events-photo { max-width: 36rem; }
+  .home .why-photo img { aspect-ratio: 4 / 3; object-position: center 40%; }
+  .home .teacher-photo-wrapper img { aspect-ratio: 1 / 1; object-position: center 42%; }
+  .home .classes-photo img { aspect-ratio: 3 / 2; object-position: center 20%; }
+  .home .private-events-photo { max-width: 26rem; }
+  .home .why-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .classes-cta, .home .shop-intro { grid-template-columns: minmax(0, 1fr); }
+  .home .faq-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1.5rem; }
+  .home .faq-layout > .section-head, .home .faq-list, .home .ask-callout { grid-column: auto; grid-row: auto; }
+  .home .ask-callout { max-width: none; margin-top: 0.5rem; }
+}
+
+/* Three social cards need about 900px; below that they stack in one narrow column. */
+@media (max-width: 900px) {
+  .home .instagram-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: 26rem; margin-inline: auto; }
+}
+
+/* ===== PHONE ===== */
+@media (max-width: 768px) {
+  .home .hero { min-height: 82svh; padding-bottom: 6.5rem; }
+  .home .hero-eyebrow { letter-spacing: 0.2em; }
+  .home .hero-sub { font-size: 1.0625rem; }
+  .home .press-card-art { aspect-ratio: 2.2 / 1; }
+  .home .press-card-body { padding: 1rem 1.1rem 1.1rem; }
+  .home .press-card-headline { font-size: 1rem; }
+  .home .private-events-cta { flex-direction: column; align-items: stretch; text-align: center; }
+  .home .faq-answer { padding-right: 0; }
+}
+
+@media (max-width: 640px) {
+  .home .shop-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0.85rem; }
+  .home .shop-grid > .shop-amazon > .event-card-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0.4rem; }
+  .home .shop-amazon-item { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.9rem; padding: 0.75rem 0; }
+  .home .shop-amazon-item + .shop-amazon-item { border-top: 1px solid var(--line); }
+  .home .shop-amazon-item .btn-outline { flex: none; width: auto; margin: 0; padding: 0.6rem 0.85rem; letter-spacing: 0.05em; }
+
+  /* The five reviews sit in one row that swipes sideways, so the section is one screen tall. */
+  .home .testimonials-grid {
+    display: flex;
+    gap: 0.85rem !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 1.5rem;
+    scrollbar-width: none;
+  }
+  .home .testimonials-grid::-webkit-scrollbar { display: none; }
+  .home .testimonial, .home .testimonial:nth-child(-n+2), .home .testimonial:last-child { flex: 0 0 86%; scroll-snap-align: start; }
+}
+
+@media (max-width: 560px) {
+  .home .studio-banner .section-label { letter-spacing: 0.1em; }
+  /* The stars take the first line so the reviews line reads whole on the second. */
+  .home .community-rating-stars { flex-basis: 100%; }
+  .home .community-rating { font-size: 0.875rem; }
+  .home .studio-room-cards { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .home .why-pillars { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .home .pillar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+  .home .pillar .icon-chip { margin: 0.1rem 0 0; }
+  .home .tier, .home .tier:hover { grid-template-columns: minmax(0, 1fr); }
+  .home .tier-num { font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .home .price-row { align-items: baseline; }
+  .home .private-event-card { gap: 0 0.85rem; padding: 0.9rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .scroll-hint-line { animation: none; }
+  .home .instagram-card:hover, .home .studio-room-card:hover, .home .press-card:hover { transform: none; }
+  .home .testimonials-grid { scroll-behavior: auto; }
+}
+/* At 320px wide (a phone zoomed in) an Amazon row cannot hold its label and button side by side, so they stack.
+   The em half does the same when a reader enlarges the text; at the default text size the two halves are the same width. */
+@media (max-width: 359px), (max-width: 22.4375em) {
+  .home .shop-amazon-item { flex-direction: column; align-items: flex-start; }
+}
+
+/* ===== LARGE TEXT ON A NARROW SCREEN (see system.css, section 15) ===== */
+@media (max-width: 19.9375em) {
+  .home .classes-cta { padding: 0.9rem; }
+  /* The icon or the logo sits above its words instead of beside them. */
+  .home .private-event-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .home .private-event-card .icon-chip { grid-column: 1 / -1; margin-bottom: 0.6rem; }
+  .home .pillar { grid-template-columns: minmax(0, 1fr); row-gap: 0.5rem; }
+  .home .shop-grid .event-card-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .modal-overlay { padding: 0.75rem; }
+  .modal-content { padding: 0.9rem; }
+}

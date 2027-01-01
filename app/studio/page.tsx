@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ogBase, studioOgImage } from "@/lib/og";
 import {
   WISHBONE_ROOM,
@@ -13,6 +12,11 @@ import Footer from "@/components/footer";
 import { buildBreadcrumbSchema, STUDIO_PLACE } from "@/lib/schema";
 import { STUDIO_MEDIA } from "@/lib/studio-media";
 import PressCards from "@/components/press-cards";
+import PageHero from "@/components/ui/page-hero";
+import TrustStrip from "@/components/ui/trust-strip";
+import SectionHead from "@/components/ui/section-head";
+import Photo from "@/components/ui/photo";
+import CtaBand from "@/components/ui/cta-band";
 
 const MAP_URL = "https://maps.app.goo.gl/dGeHMfMDjuXjDFPs5";
 
@@ -90,14 +94,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
 const experience = [
   {
-    title: "One address, always",
-    body: "You come to the same place every time, inside Lucky Hare at 8687 W. Sahara Ave., Suite 200, Las Vegas, NV 89117.",
-  },
-  {
-    title: "Two rooms, two moods",
-    body: "Lucky Wishbone holds the classes, the leagues and the special events. Lucky Sevens holds open play. Learning and playing each get their own room.",
-  },
-  {
     title: "Every level is welcome",
     body: "Absolute beginners, players coming back after years away, and people who already know all the hands. There is something on the calendar for each of you, and none of it assumes you did homework first.",
   },
@@ -106,6 +102,9 @@ const experience = [
     body: "We run on classes and events rather than drop-in hours, so the schedule is the place to look. Every session lists the date and the time, most of them name the room, and you book your seat online.",
   },
 ];
+
+/** The photo's own shape, stated so the page holds its space before the file loads. Nothing is cropped. */
+const whole = (photo: { width: number; height: number }) => `${photo.width} / ${photo.height}`;
 
 export default function Studio() {
   return (
@@ -124,123 +123,110 @@ export default function Studio() {
       />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        {/* HERO */}
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
-          <div className="container">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "3rem", alignItems: "center" }}>
-              <div>
-                <span className="studio-open-badge">Now Open</span>
-                <p className="section-label">Inside Lucky Hare &middot; West Sahara</p>
-                <h1 className="section-title" style={{ fontSize: "clamp(2.3rem, 7vw, 4.4rem)", marginBottom: "1.5rem", textAlign: "left" }}>
-                  Our Mahjong <span className="accent-green">Studio</span> in Las Vegas
-                </h1>
-                <p style={{ fontSize: "1.12rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.8, marginBottom: "2rem" }}>
-                  Las Vegas Mahjong has a studio of its own, inside Lucky Hare at
-                  8687 W. Sahara Ave., Suite 200. Two rooms, one community, and a
-                  seat at the table for you whether you have played a thousand
-                  games or never touched a tile.
-                </p>
-                <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-                  <a href="/schedule" className="btn-primary">View the Schedule</a>
-                  <a href="#visit" className="btn-outline">How to Visit</a>
-                </div>
-              </div>
-              <Image
-                src={SHAUNA_AT_TABLE.src}
-                alt={SHAUNA_AT_TABLE.alt}
-                width={SHAUNA_AT_TABLE.width}
-                height={SHAUNA_AT_TABLE.height}
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 760px) 100vw, 48vw"
-                style={{ width: "100%", height: "auto", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)", display: "block" }}
-              />
+      <main id="main-content" className="page studio">
+        <PageHero
+          label={<><span className="pill">Now Open</span>Inside Lucky Hare &middot; West Sahara</>}
+          title={<>Our Mahjong <span className="accent-green">Studio</span> in Las Vegas</>}
+          lead="Las Vegas Mahjong has a studio of its own, inside Lucky Hare at 8687 W. Sahara Ave., Suite 200. Two rooms, one community, and a seat at the table for you whether you have played a thousand games or never touched a tile."
+          photo={{
+            src: SHAUNA_AT_TABLE.src,
+            alt: SHAUNA_AT_TABLE.alt,
+            width: SHAUNA_AT_TABLE.width,
+            height: SHAUNA_AT_TABLE.height,
+          }}
+        >
+          <a href="/schedule" className="btn-primary">View the Schedule</a>
+          <a href="#visit" className="btn-outline">How to Visit</a>
+        </PageHero>
+
+        <TrustStrip items={["reviews", "press"]} />
+
+        {/* WHAT HAPPENS HERE */}
+        <section className="section section--mid">
+          <div className="container split split--aside split--top">
+            <SectionHead label="What Happens Here" title={<>Two Rooms, One <span className="accent-pink">Community</span></>} />
+            <div className="prose">
+              <p>
+                There are two rooms here, and each one has its own personality. One
+                is where you learn and where the group gathers. The other is where
+                you sit down and play. You are welcome in both.
+              </p>
+              <p>
+                Classes, open play, leagues and special events all run here, and
+                everything that is currently scheduled, at the studio and out
+                around town, sits on one calendar.
+              </p>
+              <p>
+                Private lessons are held here too, with in-home available by
+                request. For a private party or a corporate group, tell me what
+                you have in mind and we will build it around your people.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* WHAT HAPPENS HERE */}
-        <section className="tile-bg" style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">What Happens Here</p>
-            <h2 className="section-title">Two Rooms, One <span className="accent-pink">Community</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: "1.5rem 0 1rem" }}>
-              There are two rooms here, and each one has its own personality. One
-              is where you learn and where the group gathers. The other is where
-              you sit down and play. You are welcome in both.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: 0 }}>
-              Classes, open play, leagues and special events all run here, and
-              everything that is currently scheduled, at the studio and out
-              around town, sits on one calendar. Private lessons are held here
-              too, with in-home available by request. For a private party or a
-              corporate group, tell me what you have in mind and we will build
-              it around your people.
-            </p>
-          </div>
-        </section>
-
         {/* THE TWO ROOMS */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)", borderTop: "1px solid rgba(233,30,140,0.15)" }}>
+        <section className="section section--deep">
           <div className="container">
-            <p className="section-label">The Rooms</p>
-            <h2 className="section-title">Lucky Wishbone &amp; Lucky <span className="accent-green">Sevens</span></h2>
+            <SectionHead label="The Rooms" title={<>The <span className="accent-pink">Teaching Room</span> &amp; the <span className="accent-green">Playing Room</span></>} />
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "2rem", marginTop: "2.5rem" }}>
-              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(233,30,140,0.25)", borderRadius: "10px", padding: "2rem" }}>
-                <Image
+            <div className="grid-2">
+              <div className="card studio-space">
+                <Photo
                   src={WISHBONE_ROOM.src}
                   alt={WISHBONE_ROOM.alt}
                   width={WISHBONE_ROOM.width}
                   height={WISHBONE_ROOM.height}
-                  sizes="(max-width: 760px) 100vw, 46vw"
-                  style={{ width: "100%", height: "auto", borderRadius: "8px", display: "block", marginBottom: "1.25rem" }}
+                  ratio={whole(WISHBONE_ROOM)}
+                  sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 768px) 100vw, 500px"
                 />
-                <h3 className="section-title" style={{ fontSize: "1.6rem", marginBottom: "1rem", textAlign: "left" }}>
+                <h3 className="section-title">
                   <span className="accent-pink">Lucky Wishbone</span>
                 </h3>
-                <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, marginBottom: "1rem" }}>
+                <p>
                   Lucky Wishbone is the teaching room. Classes meet here, from
                   people who have never touched a tile to players who already know
-                  the card and want to get sharper. <a href="/mahjong-leagues-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>Leagues</a> run here, and so do
+                  the card and want to get sharper. <a href="/mahjong-leagues-las-vegas" className="text-link">Leagues</a> run here, and so do
                   special events, so this is the room where the community comes
                   together.
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: 0 }}>
+                <p>
                   If it is the classes that brought you here, everything about our{" "}
-                  <a href="/mahjong-lessons-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>
+                  <a href="/mahjong-lessons-las-vegas" className="text-link">
                     mahjong lessons in Las Vegas
                   </a>{" "}
                   lives on its own page.
                 </p>
               </div>
 
-              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(57,230,57,0.25)", borderRadius: "10px", padding: "2rem" }}>
-                <Image
+              <div className="card studio-space">
+                <Photo
                   src={SEVENS_OPEN_PLAY.src}
                   alt={SEVENS_OPEN_PLAY.alt}
                   width={SEVENS_OPEN_PLAY.width}
                   height={SEVENS_OPEN_PLAY.height}
-                  sizes="(max-width: 760px) 100vw, 46vw"
-                  style={{ width: "100%", height: "auto", borderRadius: "8px", display: "block", marginBottom: "1.25rem" }}
+                  ratio={whole(SEVENS_OPEN_PLAY)}
+                  sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 768px) 100vw, 500px"
                 />
-                <h3 className="section-title" style={{ fontSize: "1.6rem", marginBottom: "1rem", textAlign: "left" }}>
+                <h3 className="section-title">
                   <span className="accent-green">Lucky Sevens</span>
                 </h3>
-                <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, marginBottom: "1rem" }}>
+                <p>
                   Lucky Sevens is the playing room. This is where Social Open Play
                   happens: book a seat, sit down, and play. It is for players who
-                  already know American Mahjong and are comfortable playing independently. Come on your own or bring a friend, and
+                  already know American Mahjong and are comfortable playing independently.
+                </p>
+                <p>
+                  Come on your own or bring a friend, and
                   expect to leave knowing a few more names than when you walked in.
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, margin: 0 }}>
+                <p>
                   Want the details? Here is how{" "}
-                  <a href="/mahjong-open-play-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>
+                  <a href="/mahjong-open-play-las-vegas" className="text-link">
                     open play
                   </a>{" "}
                   works. Visiting from out of town? See how to{" "}
-                  <a href="/play-mahjong-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>
+                  <a href="/play-mahjong-las-vegas" className="text-link">
                     play mahjong while you are in Las Vegas
                   </a>.
                 </p>
@@ -250,100 +236,94 @@ export default function Studio() {
         </section>
 
         {/* STUDIO EXPERIENCE */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container">
-            <p className="section-label">What It Is Like</p>
-            <h2 className="section-title">Friendship, Community, <span className="accent-pink">Fun</span></h2>
-            <Image
+        <section className="section section--mid">
+          <div className="container split split--reverse">
+            <div>
+              <SectionHead label="Before You Come" title={<>Friendship, Community, <span className="accent-pink">Fun</span></>} />
+              <div className="stack">
+                {experience.map((item) => (
+                  <div key={item.title} className="card">
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Photo
               src={OPEN_PLAY_SNACKS.src}
               alt={OPEN_PLAY_SNACKS.alt}
               width={OPEN_PLAY_SNACKS.width}
               height={OPEN_PLAY_SNACKS.height}
-              sizes="(max-width: 900px) 100vw, 860px"
-              style={{ width: "100%", maxWidth: "860px", height: "auto", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)", display: "block", margin: "2.5rem auto 0" }}
+              ratio={whole(OPEN_PLAY_SNACKS)}
+              sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 860px) 100vw, 580px"
             />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
-              {experience.map((item) => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.5rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.95rem", lineHeight: 1.7, margin: 0 }}>{item.body}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
         {/* AS SEEN ON. Linked cards, never a re-hosted clip: see lib/studio-media.ts. */}
         {STUDIO_MEDIA.length > 0 && (
-          <section id="press" style={{ padding: "5rem 2rem", background: "var(--navy-dark)", borderTop: "1px solid rgba(255,215,0,0.2)" }}>
-            <div className="container" style={{ maxWidth: "980px" }}>
-              <p className="section-label">In the Local Press</p>
-              <h2 className="section-title">As Seen on <span className="accent-green">FOX5 Las Vegas</span></h2>
-              <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.8, margin: "1.25rem auto 0", maxWidth: "620px", textAlign: "center" }}>
-                FOX5 came to the studio for our Grand Opening, filmed both rooms,
-                and asked what American Mahjong actually is. Both segments play on
-                FOX5&rsquo;s own site.
-              </p>
+          <section id="press" className="section section--evidence">
+            <div className="container">
+              <SectionHead
+                center
+                label="In the Local Press"
+                title={<>As Seen on <span className="accent-green">FOX5 Las Vegas</span></>}
+                lead="FOX5 came to the studio for our Grand Opening, filmed both rooms, and asked what American Mahjong actually is."
+              />
               <PressCards size="full" />
             </div>
           </section>
         )}
 
         {/* VISIT THE STUDIO */}
-        <section id="visit" style={{ padding: "5rem 2rem", background: "var(--navy-dark)", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">Visit the Studio</p>
-            <h2 className="section-title">Where to <span className="accent-green">Find Us</span></h2>
-
-            <address style={{ fontStyle: "normal", color: "rgba(255,255,255,0.85)", fontSize: "1.05rem", lineHeight: 1.9, margin: "1.75rem 0 1.5rem", textAlign: "center" }}>
-              <strong>Our Studio</strong>
-              <br />
-              Inside Lucky Hare
-              <br />
-              8687 W. Sahara Ave., Suite 200
-              <br />
-              Las Vegas, NV 89117
-            </address>
-
-            <p style={{ color: "rgba(255,255,255,0.72)", lineHeight: 1.8, marginBottom: "1rem" }}>
-              We run on classes and events rather than drop-in hours, so pick a
-              session on the calendar and book it before you come. If you are not
-              sure which one is right for you, email{" "}
-              <a href="mailto:hello@lasvegasmahj.com" style={{ color: "var(--green)", fontWeight: 600 }}>
-                hello@lasvegasmahj.com
-              </a>{" "}
-              and I will help you choose.
-            </p>
-
-            <Image
+        <section id="visit" className="section section--deep">
+          <div className="container split studio-visit">
+            <div>
+              <SectionHead label="Visit the Studio" title={<>Where to <span className="accent-green">Find Us</span></>} />
+              <div className="prose">
+                <address className="place">
+                  <strong>Our Studio</strong>
+                  <br />
+                  Inside Lucky Hare
+                  <br />
+                  8687 W. Sahara Ave., Suite 200
+                  <br />
+                  Las Vegas, NV 89117
+                </address>
+                <p>
+                  We run on classes and events rather than drop-in hours, so pick a
+                  session on the calendar and book it before you come. If you are not
+                  sure which one is right for you, email{" "}
+                  <a href="mailto:hello@lasvegasmahj.com">
+                    hello@lasvegasmahj.com
+                  </a>{" "}
+                  and I will help you choose.
+                </p>
+              </div>
+              <div className="btn-row">
+                <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">Get Directions</a>
+                <a href="/schedule" className="btn-text">View the Schedule</a>
+              </div>
+            </div>
+            <Photo
               src={LUCKY_HARE_DOOR.src}
               alt={LUCKY_HARE_DOOR.alt}
               width={LUCKY_HARE_DOOR.width}
               height={LUCKY_HARE_DOOR.height}
+              ratio={whole(LUCKY_HARE_DOOR)}
               sizes="(max-width: 620px) 70vw, 320px"
-              style={{ width: "100%", maxWidth: "320px", height: "auto", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)", display: "block", margin: "2rem auto 0" }}
+              className="studio-door"
             />
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", marginTop: "2rem" }}>
-              <a href="/schedule" className="btn-primary">View the Schedule</a>
-              <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">Get Directions</a>
-            </div>
           </div>
         </section>
 
-        {/* CLOSING CTA */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)", textAlign: "center" }}>
-          <div className="container">
-            <h2 className="section-title">Come Sit <span className="accent-pink">With Us</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.65)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.75 }}>
-              Book a class, join open play, or bring your own group. Whatever gets
-              you through the door first, there is a seat at the table for you.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/schedule" className="btn-primary">See What Is On</a>
-              <a href="/contact?source=studio" className="btn-outline">Plan Something Private</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Come Sit <span className="accent-pink">With Us</span></>}
+          lead="Book a class, join open play, or bring your own group. Whatever gets you through the door first, there is a seat at the table for you."
+        >
+          <a href="/schedule" className="btn-primary">See What Is On</a>
+          <a href="/contact?source=studio" className="btn-outline">Plan Something Private</a>
+        </CtaBand>
       </main>
 
       <Footer />

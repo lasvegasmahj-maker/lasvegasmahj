@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ogBase, OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
+import PageHero from "@/components/ui/page-hero";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
+import QaList from "@/components/ui/qa-list";
+import Photo from "@/components/ui/photo";
+import Icon, { type IconName } from "@/components/ui/icon";
+import CtaBand from "@/components/ui/cta-band";
 
 export const metadata: Metadata = {
   title: "Corporate Team Building Las Vegas",
@@ -69,6 +75,27 @@ const faqs = [
   { q: "How long does a typical team building event run?", a: "Most events run 2-3 hours, and we tailor the length to your agenda. Tell us your schedule and we will fit the experience to it. Contact us for a quote." },
 ];
 
+const reasons: { icon: IconName; title: string; desc: string }[] = [
+  { icon: "tile", title: "Strategy Sharpens Thinking", desc: "Mahjong demands planning, reading the table, and adapting fast. The instincts that make a strong player are the same ones that make a strong teammate." },
+  { icon: "users", title: "Levels the Hierarchy", desc: "The VP and the new hire start as beginners together. That shared learning moment dissolves rank in a way no icebreaker can manufacture." },
+  { icon: "chat", title: "Builds Real Communication", desc: "Side-by-side, low-pressure, and genuinely engaging. The table sparks the kind of conversation a presentation or workshop never will." },
+  { icon: "heart", title: "Genuinely Memorable", desc: "Teams leave saying \"we should do that again,\" not \"that was a nice dinner.\" That is the difference between a team event and a team experience." },
+];
+
+const steps = [
+  { title: "First Tiles, Together", desc: "We teach the whole group at once, so the opening minutes are a shared puzzle rather than a presentation." },
+  { title: "Learning Side by Side", desc: "The tiles, the card and how a hand comes together. Tablemates ask questions out loud and help each other through the first hands." },
+  { title: "Reading the Table", desc: "Once play gets going, everyone watches discards, plans a hand and changes course when the tiles do not cooperate, with mistakes that cost nothing." },
+  { title: "Play, Connect, and Compete", desc: "The room comes alive once people are playing, whether your team likes a little competition or keeps it relaxed and social." },
+];
+
+const related = [
+  { href: "/conference-activities-las-vegas", title: "Conference Activities in Las Vegas", desc: "A standout break-out or evening session for conference attendees. We slot mahjong into your agenda and bring the game to the room." },
+  { href: "/convention-activities-las-vegas", title: "Convention Activities in Las Vegas", desc: "A memorable activity for out-of-town convention groups. Perfect for hospitality suites, booth draws, and after-hours gatherings." },
+  { href: "/las-vegas-meeting-planner-activities", title: "Meeting Planner Activities in Las Vegas", desc: "An icebreaker, a breakout between sessions or an evening social, fitted to the slot in your meeting agenda." },
+  { href: "/corporate-event-activities-las-vegas", title: "Corporate Event Activities in Las Vegas", desc: "Employee appreciation, client nights, sales meetings and holiday parties, with the format that suits each." },
+];
+
 export default function CorporateTeamBuildingLasVegas() {
   return (
     <>
@@ -77,140 +104,95 @@ export default function CorporateTeamBuildingLasVegas() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
-          <div className="container">
-            <p className="section-label">Team Building · Offsites · Departments</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Corporate Team Building in <span className="accent-green">Las Vegas</span>
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "660px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              Your team has done the happy hours and the escape rooms. Give them something genuinely different: a strategic, social mahjong experience that builds communication and real connection. Everyone learns together, from the very first tile.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=team-building" className="btn-primary">Request a Quote</a>
-              <a href="/mahjong-corporate-las-vegas" className="btn-outline">See Corporate Details</a>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" className="page corp">
+        <PageHero
+          label={<>Team Building &middot; Offsites &middot; Departments</>}
+          title={<>Corporate Team Building in <span className="accent-green">Las Vegas</span></>}
+          lead="Your team has done the happy hours and the escape rooms. Give them something genuinely different: a strategic, social mahjong experience that builds communication and real connection. Everyone learns together, from the very first tile."
+        >
+          <a href="/contact?source=team-building" className="btn-primary">Request a Quote</a>
+          <a href="/mahjong-corporate-las-vegas" className="btn-outline">See Corporate Details</a>
+        </PageHero>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "780px" }}>
-            <p className="section-label">Why Mahjong</p>
-            <h2 className="section-title">A Team Building Activity That <span className="accent-pink">Actually Works</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginTop: "1.5rem", marginBottom: "0.5rem", maxWidth: "640px" }}>
-              Most team building lands somewhere between forgettable and forced. Mahjong is different because the game itself does the work: four people at a table, focused on the same goal, learning to read each other and adapt in real time.
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
-              {[
-                { icon: "🧠", title: "Strategy Sharpens Thinking", desc: "Mahjong demands planning, reading the table, and adapting fast. The instincts that make a strong player are the same ones that make a strong teammate." },
-                { icon: "🤝", title: "Levels the Hierarchy", desc: "The VP and the new hire start as beginners together. That shared learning moment dissolves rank in a way no icebreaker can manufacture." },
-                { icon: "💬", title: "Builds Real Communication", desc: "Side-by-side, low-pressure, and genuinely engaging. The table sparks the kind of conversation a presentation or workshop never will." },
-                { icon: "🎯", title: "Genuinely Memorable", desc: "Teams leave saying \"we should do that again,\" not \"that was a nice dinner.\" That is the difference between a team event and a team experience." },
-              ].map(item => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <div style={{ fontSize: "1.8rem", marginBottom: "0.6rem" }}>{item.icon}</div>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.4rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
+        {/* WHY MAHJONG */}
+        <section className="section section--mid">
+          <div className="container">
+            <SectionHead
+              label="Why Mahjong"
+              title={<>A Team Building Activity That <span className="accent-pink">Actually Works</span></>}
+              lead="Most team building lands somewhere between forgettable and forced. Mahjong is different because the game itself does the work: four people at a table, focused on the same goal, learning to read each other and adapt in real time."
+            />
+            <div className="grid-2">
+              {reasons.map(item => (
+                <div key={item.title} className="card">
+                  <Icon name={item.icon} chip="green" />
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "1040px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "3rem", alignItems: "start" }}>
-              <div>
-                <p className="section-label">The Team Experience</p>
-                <h2 className="section-title">What Happens at <span className="accent-green">the Table</span></h2>
-                <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginTop: "1.5rem" }}>
-                  Here is how a session unfolds for a team, from the first tile to the final hand.
-                </p>
-                <div style={{ marginTop: "2.5rem" }}>
-                  {[
-                    { title: "First Tiles, Together", desc: "We teach the whole group at once, so the opening minutes are a shared puzzle rather than a presentation." },
-                    { title: "Learning Side by Side", desc: "The tiles, the card and how a hand comes together. Tablemates ask questions out loud and help each other through the first hands." },
-                    { title: "Reading the Table", desc: "Once play gets going, everyone watches discards, plans a hand and changes course when the tiles do not cooperate, with mistakes that cost nothing." },
-                    { title: "Play, Connect, and Compete", desc: "The room comes alive once people are playing, whether your team likes a little competition or keeps it relaxed and social." },
-                  ].map((item, i) => (
-                    <div key={item.title} style={{ display: "flex", gap: "1.5rem", padding: "1.5rem 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.06)" : "none" }}>
-                      <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", color: "var(--green)", opacity: 0.35, flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</div>
-                      <div>
-                        <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.3rem" }}>{item.title}</h3>
-                        <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <Image
-                src="/lvm-cheers-toast.jpg"
-                alt="A group of smiling women clinking wine glasses together above a mahjong table mid-game"
-                width={1800}
-                height={1201}
-                sizes="(max-width: 760px) 100vw, 496px"
-                style={{ width: "100%", height: "auto", borderRadius: "8px", display: "block" }}
+        {/* THE TEAM EXPERIENCE */}
+        <section className="section section--deep">
+          <div className="container split">
+            <div>
+              <SectionHead
+                label="The Team Experience"
+                title={<>What Happens at <span className="accent-green">the Table</span></>}
+                lead="Here is how a session unfolds for a team, from the first tile to the final hand."
               />
+              <Steps steps={steps} />
             </div>
+            <Photo
+              src="/lvm-cheers-toast.jpg"
+              alt="A group of smiling women clinking wine glasses together above a mahjong table mid-game"
+              width={1800}
+              height={1201}
+              sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 860px) 100vw, 480px"
+            />
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "780px" }}>
-            <p className="section-label">Related Corporate Experiences</p>
-            <h2 className="section-title">More Ways to <span className="accent-pink">Bring Mahjong to Work</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginTop: "1.5rem", marginBottom: "0.5rem" }}>
-              Team building is one part of what we do for organizations in Las Vegas. If you are planning around a larger program, these formats fit naturally into a busy week.
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
-              <a href="/conference-activities-las-vegas" style={{ display: "block", textDecoration: "none", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.4rem", color: "var(--green)" }}>Conference Activities in Las Vegas</h3>
-                <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>A standout break-out or evening session for conference attendees. We slot mahjong into your agenda and bring the game to the room.</p>
-              </a>
-              <a href="/convention-activities-las-vegas" style={{ display: "block", textDecoration: "none", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.4rem", color: "var(--green)" }}>Convention Activities in Las Vegas</h3>
-                <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>A memorable activity for out-of-town convention groups. Perfect for hospitality suites, booth draws, and after-hours gatherings.</p>
-              </a>
-              <a href="/las-vegas-meeting-planner-activities" style={{ display: "block", textDecoration: "none", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.4rem", color: "var(--green)" }}>Meeting Planner Activities in Las Vegas</h3>
-                <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>An icebreaker, a breakout between sessions or an evening social, fitted to the slot in your meeting agenda.</p>
-              </a>
-              <a href="/corporate-event-activities-las-vegas" style={{ display: "block", textDecoration: "none", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.4rem", color: "var(--green)" }}>Corporate Event Activities in Las Vegas</h3>
-                <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>Employee appreciation, client nights, sales meetings and holiday parties, with the format that suits each.</p>
-              </a>
-            </div>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginTop: "2rem" }}>
-              Want the full rundown on how we run events for companies? See our <a href="/mahjong-corporate-las-vegas" style={{ color: "var(--green)", textDecoration: "underline" }}>corporate mahjong events page</a> for formats, logistics, and what is included.
-            </p>
+        {/* FAQ */}
+        <section className="section section--mid">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-green">Team Building</span></>} />
+            <QaList items={faqs} />
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-green">Team Building</span></h2>
-            <div style={{ marginTop: "2rem" }}>
-              {faqs.map(faq => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
-                </div>
+        {/* RELATED */}
+        <section className="section section--deep">
+          <div className="container">
+            <SectionHead
+              label="Related Corporate Experiences"
+              title={<>More Ways to <span className="accent-pink">Bring Mahjong to Work</span></>}
+              lead="Team building is one part of what we do for organizations in Las Vegas. If you are planning around a larger program, these formats fit naturally into a busy week."
+            />
+            <div className="related">
+              {related.map(item => (
+                <a key={item.href} href={item.href} className="card">
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </a>
               ))}
             </div>
+            <div className="prose corp-crossnote">
+              <p>
+                Want the full rundown on how we run events for companies? See our <a href="/mahjong-corporate-las-vegas">corporate mahjong events page</a> for formats, logistics, and what is included.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Build Something <span className="accent-green">Your Team Remembers</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Tell us your group size, date, and what you are looking for, and we will follow up with a custom quote.
-            </p>
-            <a href="/contact?source=team-building" className="btn-primary">Request a Quote</a>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Build Something <span className="accent-green">Your Team Remembers</span></>}
+          lead="Tell us your group size, date, and what you are looking for, and we will follow up with a custom quote."
+        >
+          <a href="/contact?source=team-building" className="btn-primary">Request a Quote</a>
+        </CtaBand>
       </main>
 
       <Footer />

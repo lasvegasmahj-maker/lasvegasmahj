@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 
 // Accessibility sprint, 2026-11-13: keyboard paths, form announcements, contrast steps,
 // reduced motion and larger browser text. Each test pins one fix so it cannot quietly regress.
@@ -27,6 +27,20 @@ function over(fg: string, bg: number[]) {
 
 const NAVY = [26, 27, 110];
 const NAVY_DARK = [17, 18, 74];
+
+// The colour actually painted behind an element: every background colour from the page down,
+// composited in order. Pass outside=true for a focus ring, which is drawn on the parent.
+// Background images are not read, so use this only where the backdrop is a flat colour.
+function backdrop(target: Locator, outside = false): Promise<number[]> {
+  return target.evaluate((el, fromParent) => {
+    const layers: number[][] = [];
+    for (let node: Element | null = fromParent ? el.parentElement : el; node; node = node.parentElement) {
+      const c = getComputedStyle(node).backgroundColor.match(/[\d.]+/g)!.map(Number);
+      if ((c[3] ?? 1) > 0) layers.unshift(c);
+    }
+    return layers.reduce((under, c) => under.map((v, i) => (c[3] ?? 1) * c[i] + (1 - (c[3] ?? 1)) * v), [255, 255, 255]);
+  }, outside);
+}
 
 async function tabUntil(page: Page, predicate: () => boolean, max = 60) {
   for (let i = 0; i < max; i++) {
@@ -132,7 +146,7 @@ test.describe("keyboard", () => {
     expect(box.height).toBeGreaterThanOrEqual(44);
   });
 
-  test("buttons and form fields show a green focus ring", async ({ page, isMobile }) => {
+  test("buttons and form fields show a clear focus ring", async ({ page, isMobile }) => {
     test.skip(isMobile, "Tab-key focus is a keyboard concern, not a phone one");
     await page.goto("/");
     const faqButton = page.locator(".faq-question").first();
@@ -142,7 +156,12 @@ test.describe("keyboard", () => {
       const s = getComputedStyle(el);
       return { style: s.outlineStyle, width: parseFloat(s.outlineWidth), color: s.outlineColor };
     });
-    expect(ring).toEqual({ style: "solid", width: 2, color: "rgb(57, 230, 57)" });
+    // The 2026-12 redesign draws a white ring on its dark sections where the old one was green.
+    // The promise is unchanged: a solid ring, at least 2px, that stands out from what is behind it.
+    expect(ring.style).toBe("solid");
+    expect(ring.width).toBeGreaterThanOrEqual(2);
+    const behind = await backdrop(faqButton, true);
+    expect(contrast(over(ring.color, behind), behind), "ring against the section behind it").toBeGreaterThanOrEqual(3);
 
     await page.goto("/contact");
     await page.locator("#contact-name").focus();
@@ -279,40 +298,32 @@ test.describe("without JavaScript", () => {
 test.describe("contrast", () => {
   test("pink labels and quiet text hold WCAG AA", async ({ page }) => {
     await page.goto("/");
-    const css = await page.evaluate(() => {
-      const get = (sel: string, prop: string) => {
-        const el = document.querySelector(sel);
-        return el ? getComputedStyle(el).getPropertyValue(prop) : "";
-      };
-      return {
-        label: get(".section-label", "color"),
-        author: get(".testimonial-author", "color"),
-        tierNumOpacity: get(".tier-num", "opacity"),
-        tierNum: get(".tier-num", "color"),
-        tierText: get(".tier p", "color"),
-        pressDate: get(".press-card-date", "color"),
-        pressCredit: get(".press-credit", "color"),
-        instagram: get(".instagram-card p", "color"),
-        footerBrand: get("footer .footer-brand > p", "color"),
-        footerBottom: get("footer .footer-bottom", "color"),
-      };
-    });
-    for (const bg of [NAVY, NAVY_DARK]) {
-      expect(contrast(over(css.label, bg), bg), "section label").toBeGreaterThanOrEqual(4.5);
-      expect(contrast(over(css.footerBrand, bg), bg), "footer text").toBeGreaterThanOrEqual(4.5);
-      expect(contrast(over(css.footerBottom, bg), bg), "footer bottom line").toBeGreaterThanOrEqual(4.5);
-      expect(contrast(over(css.pressCredit, bg), bg), "press credit").toBeGreaterThanOrEqual(4.5);
+    // Each colour is measured against the background painted behind it on the page, so a
+    // card that changes from dark to light (as the review cards did in 2026-12) is still held to AA.
+    for (const [selector, name] of [
+      [".section-label", "section label"],
+      [".testimonial-author", "review names"],
+      [".tier-num", "class labels"],
+      [".tier p", "class descriptions"],
+      [".press-card-date", "press dates"],
+      [".press-credit", "press credit"],
+      [".instagram-card p", "social card lines"],
+      ["footer .footer-brand > p", "footer text"],
+      ["footer .footer-bottom", "footer bottom line"],
+    ] as const) {
+      const items = await page.locator(selector).all();
+      expect(items.length, `${name} (${selector}) is on the homepage`).toBeGreaterThan(0);
+      for (const item of items) {
+        const behind = await backdrop(item);
+        const { color, opacity } = await item.evaluate((el) => ({ color: getComputedStyle(el).color, opacity: Number(getComputedStyle(el).opacity) }));
+        const { rgb, a } = rgba(color);
+        const shown = rgb.map((v, i) => a * opacity * v + (1 - a * opacity) * behind[i]);
+        expect(contrast(shown, behind), name).toBeGreaterThanOrEqual(4.5);
+      }
     }
-    const card = over("rgba(255,255,255,0.03)", NAVY_DARK);
-    expect(contrast(over(css.author, card), card), "review names").toBeGreaterThanOrEqual(4.5);
-    expect(contrast(over(css.instagram, card), card), "social card lines").toBeGreaterThanOrEqual(4.5);
-    const pressCard = over("rgba(255,255,255,0.04)", NAVY);
-    expect(contrast(over(css.pressDate, pressCard), pressCard), "press dates").toBeGreaterThanOrEqual(4.5);
-    const tierBg = over("rgba(255,255,255,0.03)", NAVY);
-    const tierColor = rgba(css.tierNum).rgb;
-    const tierLabel = tierColor.map((v, i) => Number(css.tierNumOpacity) * v + (1 - Number(css.tierNumOpacity)) * tierBg[i]);
-    expect(contrast(tierLabel, tierBg), "class labels").toBeGreaterThanOrEqual(4.5);
-    expect(contrast(over(css.tierText, tierBg), tierBg), "class descriptions").toBeGreaterThanOrEqual(4.5);
+    // The two section backgrounds themselves, so a label moved between them still passes.
+    const label = await page.locator(".section-label").first().evaluate((el) => getComputedStyle(el).color);
+    for (const bg of [NAVY, NAVY_DARK]) expect(contrast(over(label, bg), bg), "section label").toBeGreaterThanOrEqual(4.5);
   });
 });
 
@@ -321,8 +332,18 @@ test.describe("motion", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
-    const reveal = await page.locator("#faq .reveal").first().evaluate((el) => ({ o: getComputedStyle(el).opacity, t: getComputedStyle(el).transform }));
-    expect(reveal).toEqual({ o: "1", t: "none" });
+    // The 2026-12 redesign dropped the scroll-reveal effect. Nothing may wait hidden for a
+    // scroll, and nothing in the page body may animate, whatever replaces it later.
+    const motion = await page.evaluate(() => {
+      const shown = [...document.querySelectorAll("main *")].filter((el) => (el as HTMLElement).offsetParent !== null);
+      return {
+        hidden: shown.filter((el) => getComputedStyle(el).opacity === "0").length,
+        animating: shown.filter((el) => getComputedStyle(el).animationName !== "none" && parseFloat(getComputedStyle(el).animationDuration) > 0.01).length,
+      };
+    });
+    expect(motion).toEqual({ hidden: 0, animating: 0 });
+    const faq = await page.locator("#faq .faq-question").first().evaluate((el) => ({ o: getComputedStyle(el).opacity, t: getComputedStyle(el).transform }));
+    expect(faq).toEqual({ o: "1", t: "none" });
     const hero = await page.locator(".hero-title").evaluate((el) => ({ o: getComputedStyle(el).opacity, a: getComputedStyle(el).animationName }));
     expect(hero).toEqual({ o: "1", a: "none" });
 
@@ -332,9 +353,10 @@ test.describe("motion", () => {
 });
 
 test.describe("layout", () => {
-  // The footer headings became h2 (the outline jumped from h2 to h5 on every page); these are
-  // the h5 values measured before the change, so the footer must look exactly the same.
-  test("footer headings are h2 and render exactly as the old h5 did", async ({ page }) => {
+  // The footer headings became h2 (the outline jumped from h2 to h5 on every page) and must
+  // keep reading as small green labels, not as section titles. The sizes are the approved
+  // 2026-12 type scale.
+  test("footer headings are h2 and still render as small green labels", async ({ page }) => {
     await page.goto("/about");
     await expect(page.locator("footer h5")).toHaveCount(0);
     const heads = page.locator("footer .footer-col > h2");
@@ -346,55 +368,86 @@ test.describe("layout", () => {
       }),
     );
     for (const s of styles) {
-      expect(s).toEqual({ size: "11.52px", weight: "700", spacing: "1.728px", transform: "uppercase", color: "rgb(57, 230, 57)", lineHeight: "17.28px", margin: "0px 0px 16px", font: "Montserrat", height: 17 });
+      expect(s).toEqual({ size: "13px", weight: "700", spacing: "2.08px", transform: "uppercase", color: "rgb(57, 230, 57)", lineHeight: "19.5px", margin: "0px 0px 17.6px", font: "Montserrat", height: 20 });
     }
   });
 
-  // Compares the class with a copy that carries the inline grid the class replaced, at the
-  // default text size and at two larger browser text sizes, since the old gap was in rem.
-  test("the About experience grid keeps the old columns and centres a short last row", async ({ page, isMobile, browserName }) => {
+  // The approved 2026-12 About page lays the experience cards out so every row is filled edge
+  // to edge: three then two on a computer, pairs with a full-width last card on a tablet, one
+  // column on a phone. Checked at the default text size and at two larger browser text sizes.
+  test("the About experience cards fill every row at any width and text size", async ({ page, isMobile, browserName }) => {
     test.skip(isMobile || browserName !== "chromium", "desktop Chromium: the text size is set through the DevTools protocol");
     const cdp = await page.context().newCDPSession(page);
     for (const [text, width] of [16, 24, 32].flatMap((t) => [390, 600, 768, 831, 832, 900, 1280].map((w) => [t, w] as const))) {
       if (width === 390) {
+        // The last resize may still be fetching a photo at its new size. Leaving before it lands
+        // abandons that request, and the local server then never answers the next one for it.
+        await page.waitForLoadState("networkidle");
         await cdp.send("Page.setFontSizes", { fontSizes: { standard: text, fixed: 13 } });
         await page.goto("/about");
       }
       await page.setViewportSize({ width, height: 900 });
       const r = await page.evaluate(() => {
-        const grid = document.querySelector(".about-experience-grid") as HTMLElement;
-        const old = grid.cloneNode(true) as HTMLElement;
-        old.className = "";
-        old.setAttribute("style", "display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem");
-        grid.after(old);
-        const boxes = (g: HTMLElement) => {
-          const o = g.getBoundingClientRect();
-          return [...g.children].map((c) => {
+        const grid = document.querySelector(".about-experience") as HTMLElement;
+        const o = grid.getBoundingClientRect();
+        return {
+          gw: o.width,
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          cards: [...grid.children].map((c) => {
             const b = c.getBoundingClientRect();
-            return { x: b.left - o.left, y: b.top - o.top, w: b.width, gw: o.width };
-          });
+            return { x: b.left - o.left, y: b.top - o.top, w: b.width, spill: (c as HTMLElement).scrollWidth - (c as HTMLElement).clientWidth };
+          }),
         };
-        const out = { reference: boxes(old), cls: boxes(grid), heights: [grid.getBoundingClientRect().height, old.getBoundingClientRect().height] };
-        old.remove();
-        return out;
       });
-      const cls = r.cls;
-      const perRow = cls.filter((c) => Math.abs(c.y - cls[0].y) < 1).length;
-      const refPerRow = r.reference.filter((c) => Math.abs(c.y - r.reference[0].y) < 1).length;
-      expect(perRow, `columns at ${width}px, text ${text}px`).toBe(refPerRow);
-      expect(Math.abs(r.heights[0] - r.heights[1]), `grid height at ${width}px, text ${text}px`).toBeLessThan(0.5);
-      const full = Math.floor(cls.length / perRow) * perRow;
-      for (let i = 0; i < full; i++) {
-        expect(Math.abs(cls[i].w - r.reference[i].w), `card ${i} width at ${width}px, text ${text}px`).toBeLessThan(0.5);
-        expect(Math.abs(cls[i].x - r.reference[i].x), `card ${i} x at ${width}px, text ${text}px`).toBeLessThan(0.5);
+      const at = `at ${width}px, text ${text}px`;
+      expect(r.cards.length, `cards ${at}`).toBe(5);
+      expect(r.overflow, `sideways scroll ${at}`).toBeLessThanOrEqual(0);
+      const rows = new Map<number, typeof r.cards>();
+      for (const card of r.cards) {
+        const key = [...rows.keys()].find((y) => Math.abs(y - card.y) < 1) ?? card.y;
+        rows.set(key, [...(rows.get(key) ?? []), card]);
       }
-      const last = cls.slice(full);
-      if (last.length) {
-        const left = last[0].x;
-        const right = last[0].gw - (last[last.length - 1].x + last[last.length - 1].w);
-        expect(Math.abs(left - right), `last row centred at ${width}px, text ${text}px`).toBeLessThan(1);
-        expect(Math.abs(last[0].w - cls[0].w), `last row card width at ${width}px, text ${text}px`).toBeLessThan(0.5);
+      for (const row of rows.values()) {
+        const last = row[row.length - 1];
+        expect(row[0].x, `row starts at the left edge ${at}`).toBeLessThan(1);
+        expect(Math.abs(last.x + last.w - r.gw), `row ends at the right edge ${at}`).toBeLessThan(1);
+        for (const card of row) {
+          expect(Math.abs(card.w - row[0].w), `cards in a row share one width ${at}`).toBeLessThan(1);
+          expect(card.spill, `text stays inside its card ${at}`).toBeLessThanOrEqual(0);
+        }
       }
+    }
+  });
+
+  // A reader who doubles the browser's text size on a 390px phone gets every main page inside
+  // the screen: long words and addresses wrap, and side-by-side pieces stack. The root size is
+  // checked first, so the test fails if the larger text was never applied.
+  test("no main page scrolls sideways at double text size on a 390px phone", async ({ page, isMobile, browserName }) => {
+    test.skip(isMobile || browserName !== "chromium", "desktop Chromium: the text size is set through the DevTools protocol");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const cdp = await page.context().newCDPSession(page);
+    for (const path of [
+      "/",
+      "/mahjong-lessons-las-vegas",
+      "/schedule",
+      "/private-mahjong-lessons-las-vegas",
+      "/mahjong-corporate-las-vegas",
+      "/studio",
+      "/about",
+      "/contact",
+      "/mahjong-sets-guide",
+      "/convention-activities-las-vegas",
+      "/mahjong-parties-las-vegas",
+      "/play-mahjong-las-vegas",
+    ]) {
+      await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 13 } });
+      await page.goto(path);
+      const r = await page.evaluate(() => ({
+        root: getComputedStyle(document.documentElement).fontSize,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      }));
+      expect(r.root, `text size on ${path}`).toBe("32px");
+      expect(r.overflow, `sideways scroll on ${path}`).toBeLessThanOrEqual(0);
     }
   });
 });

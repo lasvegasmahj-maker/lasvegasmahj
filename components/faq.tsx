@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import SectionHead from "@/components/ui/section-head";
 
 const faqs = [
   {
@@ -38,41 +39,21 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    const el = sectionRef.current;
-    if (el) {
-      const reveals = el.querySelectorAll(".reveal");
-      reveals.forEach((r) => observer.observe(r));
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="faq" id="faq" ref={sectionRef}>
-      <div className="container">
-        <div className="reveal">
-          <p className="section-label">Questions?</p>
-          <h2 className="section-title">
-            Frequently <span className="accent-pink">Asked</span>
-          </h2>
-        </div>
+    <section className="faq section section--deep" id="faq">
+      <div className="container faq-layout">
+        <SectionHead
+          label="Questions?"
+          title={
+            <>
+              Frequently <span className="accent-pink">Asked</span>
+            </>
+          }
+        />
 
-        <div className="faq-list reveal">
+        <div className="faq-list">
           {/* The button carries the keyboard and screen reader semantics; its click bubbles to
               the item, so a click anywhere on an item still toggles it as before. */}
           {faqs.map((faq, i) => (
@@ -101,7 +82,7 @@ export default function FAQ() {
           ))}
         </div>
 
-        <div className="ask-callout reveal">
+        <div className="ask-callout">
           <p>
             <strong>Have a rules question?</strong>
             Jokers, the Charleston, calling tiles, dead hands. Ask and get a straight answer.

@@ -1,6 +1,5 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
 
 const steps = [
   {
@@ -16,60 +15,28 @@ const steps = [
   {
     num: "03",
     title: "Play Your First Hand",
-    desc: "You\u2019ll play a game in your first lesson. We\u2019re right there guiding you through every pick, pass, and call.",
+    desc: "You’ll play a game in your first lesson. We’re right there guiding you through every pick, pass, and call.",
   },
   {
     num: "04",
     title: "Leave Hooked",
-    desc: "By the end, you\u2019ll know the game, have new friends, and already be thinking about your next session.",
+    desc: "By the end, you’ll know the game, have new friends, and already be thinking about your next session.",
   },
 ];
 
 export default function WhatToExpect() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    const el = sectionRef.current;
-    if (el) {
-      const reveals = el.querySelectorAll(".reveal");
-      reveals.forEach((r) => observer.observe(r));
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="what-to-expect" ref={sectionRef}>
+    <section className="what-to-expect section section--mid">
       <div className="container">
-        <div className="reveal">
-          <p className="section-label">First Time?</p>
-          <h2 className="section-title">
-            What to <span className="accent-green">Expect</span>
-          </h2>
-        </div>
-
-        <div className="expect-steps">
-          {steps.map((step) => (
-            <div className="expect-step reveal" key={step.num}>
-              <div className="expect-num">{step.num}</div>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <SectionHead
+          label="First Time?"
+          title={
+            <>
+              What to <span className="accent-green">Expect</span>
+            </>
+          }
+        />
+        <Steps steps={steps} cols />
       </div>
     </section>
   );

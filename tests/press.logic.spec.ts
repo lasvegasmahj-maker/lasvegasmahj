@@ -174,9 +174,33 @@ test.describe("placement", () => {
 
   test("the About page carries one small mention, not a second media section", () => {
     const about = read("app/about/page.tsx");
-    expect(about).toContain("Featured on");
-    expect(about).toContain('href="/studio#press"');
+    // The mention now lives in the shared trust strip, which About renders with its press item on.
+    expect(about).toMatch(/import TrustStrip from "@\/components\/ui\/trust-strip"/);
+    expect(about).toMatch(/<TrustStrip(?![^>]*items=\{\[(?![^\]]*"press")[^\]]*\]\})[^>]*\/>/);
+    const strip = read("components/ui/trust-strip.tsx");
+    expect(strip).toContain('href="/studio#press"');
+    expect(strip).toContain("As Seen on FOX5 Las Vegas");
+    expect(strip, "the strip shares the mention, never the cards").not.toContain("PressCards");
     expect(about, "About should not import the cards").not.toContain("PressCards");
     expect((about.match(/FOX5/g) ?? []).length, "one mention is enough").toBeLessThanOrEqual(2);
+  });
+
+  test("the Google rating is written in one place, and both places that show it read it there", () => {
+    const stated = /\b\d\.\d on Google|\d+\+ five-star reviews/;
+    const holders: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+        const rel = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(rel);
+        else if (/\.(tsx?|mdx?)$/.test(entry.name) && stated.test(read(rel))) holders.push(rel);
+      }
+    };
+    for (const dir of ["app", "components", "lib", "content"]) walk(dir);
+    expect(holders).toEqual([path.join("lib", "reviews.ts")]);
+    for (const rel of ["components/testimonials.tsx", "components/ui/trust-strip.tsx"]) {
+      const src = read(rel);
+      expect(src, rel).toContain('import { GOOGLE_REVIEWS } from "@/lib/reviews";');
+      for (const field of ["url", "score", "count"]) expect(src, rel).toContain(`GOOGLE_REVIEWS.${field}`);
+    }
   });
 });

@@ -3,6 +3,12 @@ import { ogBase, OG_HERO } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
 import RelatedExperiences from "@/components/related-experiences";
+import PageHero from "@/components/ui/page-hero";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
+import QaList from "@/components/ui/qa-list";
+import Icon, { type IconName } from "@/components/ui/icon";
+import CtaBand from "@/components/ui/cta-band";
 
 export const metadata: Metadata = {
   title: "Conference Activities Las Vegas",
@@ -68,6 +74,21 @@ const faqs = [
   { q: "How much does a conference mahjong activity cost?", a: "Pricing depends on group size, format, and length, so we put together a custom proposal. Contact us and we will follow up with a quote." },
 ];
 
+const reasons: { icon: IconName; title: string; desc: string }[] = [
+  { icon: "chat", title: "A Real Ice-Breaker", desc: "Four people at one small table, learning a new game together. Attendees who would never strike up a conversation at a reception end up laughing and trading tips within minutes." },
+  { icon: "users", title: "Scales With Your Group", desc: "Run a single table or a ballroom session. We add facilitators to match your headcount so every group gets hands-on instruction." },
+  { icon: "pin", title: "Runs in Your Meeting Room", desc: "No off-site logistics, no buses, no scheduling around a venue. We set up in your hotel meeting room or breakout space and have your group playing in minutes." },
+  { icon: "heart", title: "Genuinely Memorable", desc: "Out-of-town attendees have seen plenty of receptions and panels. A mahjong session gives them something different to remember from the week." },
+];
+
+const formats = [
+  { title: "Networking Break-Out", desc: "A 60 to 90 minute session that drops into your agenda between keynotes or sessions. Perfect for getting a room of strangers talking and energized." },
+  { title: "Conference Reception Activity", desc: "Run a session during a welcome reception or evening social. Guests rotate through, learn the game, and connect over something more engaging than small talk." },
+  { title: "Exhibit Booth Draw", desc: "A live demo table at your booth pulls attendees in and gives your team a natural reason to start conversations. A standout way to drive booth traffic." },
+  { title: "Out-of-Town Group Activity", desc: "Hosting an incoming group in Las Vegas? A guided mahjong session gives visiting attendees a uniquely local, social experience without leaving the property." },
+  { title: "Large Meeting or General Session", desc: "For big groups, we bring a team of facilitators so every attendee gets hands-on instruction at the same time." },
+];
+
 export default function ConferenceActivitiesLasVegas() {
   return (
     <>
@@ -76,78 +97,62 @@ export default function ConferenceActivitiesLasVegas() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(57,230,57,0.2)" }}>
+      <main id="main-content" className="page corp">
+        <PageHero
+          label={<>Conferences &middot; Networking &middot; General Sessions</>}
+          title={<>Conference Activities in <span className="accent-green">Las Vegas</span></>}
+          lead="Give your attendees a break that they actually remember. A mahjong break-out is a networking activity that runs right in your hotel meeting room or ballroom and needs zero experience to enjoy."
+        >
+          <a href="/contact?source=conference" className="btn-primary">Request a Quote</a>
+          <a href="/corporate-team-building-las-vegas" className="btn-outline">Corporate Team Building</a>
+        </PageHero>
+
+        {/* WHY MAHJONG */}
+        <section className="section section--mid">
           <div className="container">
-            <p className="section-label">Conferences · Networking · General Sessions</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Conference Activities in <span className="accent-green">Las Vegas</span>
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "640px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              Give your attendees a break that they actually remember. A mahjong break-out is a networking activity that runs right in your hotel meeting room or ballroom and needs zero experience to enjoy.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=conference" className="btn-primary">Request a Quote</a>
-              <a href="/corporate-team-building-las-vegas" className="btn-outline">Corporate Team Building</a>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "780px" }}>
-            <p className="section-label">Why Mahjong</p>
-            <h2 className="section-title">The Networking Activity That <span className="accent-pink">Gets People Talking</span></h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
-              {[
-                { icon: "🤝", title: "A Real Ice-Breaker", desc: "Four people at one small table, learning a new game together. Attendees who would never strike up a conversation at a reception end up laughing and trading tips within minutes." },
-                { icon: "📈", title: "Scales With Your Group", desc: "Run a single table or a ballroom session. We add facilitators to match your headcount so every group gets hands-on instruction." },
-                { icon: "🏨", title: "Runs in Your Meeting Room", desc: "No off-site logistics, no buses, no scheduling around a venue. We set up in your hotel meeting room or breakout space and have your group playing in minutes." },
-                { icon: "🌟", title: "Genuinely Memorable", desc: "Out-of-town attendees have seen plenty of receptions and panels. A mahjong session gives them something different to remember from the week." },
-              ].map(item => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <div style={{ fontSize: "1.8rem", marginBottom: "0.6rem" }}>{item.icon}</div>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, marginBottom: "0.4rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
+            <SectionHead label="Why Mahjong" title={<>The Networking Activity That <span className="accent-pink">Gets People Talking</span></>} />
+            <div className="grid-2">
+              {reasons.map(item => (
+                <div key={item.title} className="card">
+                  <Icon name={item.icon} chip="green" />
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "680px" }}>
-            <p className="section-label">How It Works</p>
-            <h2 className="section-title">Formats That Fit Your <span className="accent-green">Agenda</span></h2>
-            <div style={{ marginTop: "2.5rem" }}>
-              {[
-                { title: "Networking Break-Out", desc: "A 60 to 90 minute session that drops into your agenda between keynotes or sessions. Perfect for getting a room of strangers talking and energized." },
-                { title: "Conference Reception Activity", desc: "Run a session during a welcome reception or evening social. Guests rotate through, learn the game, and connect over something more engaging than small talk." },
-                { title: "Exhibit Booth Draw", desc: "A live demo table at your booth pulls attendees in and gives your team a natural reason to start conversations. A standout way to drive booth traffic." },
-                { title: "Out-of-Town Group Activity", desc: "Hosting an incoming group in Las Vegas? A guided mahjong session gives visiting attendees a uniquely local, social experience without leaving the property." },
-                { title: "Large Meeting or General Session", desc: "For big groups, we bring a team of facilitators so every attendee gets hands-on instruction at the same time." },
-              ].map((item, i) => (
-                <div key={item.title} style={{ display: "flex", gap: "1.5rem", padding: "1.5rem 0", borderBottom: i < 4 ? "1px solid rgba(255,255,255,0.06)" : "none" }}>
-                  <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", color: "var(--green)", opacity: 0.35, flexShrink: 0, lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</div>
-                  <div>
-                    <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.3rem" }}>{item.title}</h3>
-                    <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
+        {/* FORMATS */}
+        <section className="section section--deep">
+          <div className="container">
+            <SectionHead label="How It Works" title={<>Formats That Fit Your <span className="accent-green">Agenda</span></>} />
+            <Steps steps={formats} cols />
+            <div className="prose">
+              <p>
+                Every format includes the mahjong equipment (152-tile American sets, racks and other game materials), game setup, and full facilitation from start to finish. NMJL card arrangements are confirmed in your quote. We confirm the venue, tables, chairs and setup arrangements when planning your event. Your venue provides any food or drink you would like.
+              </p>
+              <p>
+                Want a deeper look at how we run company events? See our{" "}
+                <a href="/mahjong-corporate-las-vegas">corporate mahjong events</a> page. Exhibiting at the show and want a game at your booth? See{" "}
+                <a href="/trade-show-booth-activities-las-vegas">trade show booth activities</a>.
+              </p>
             </div>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginTop: "2.5rem" }}>
-              Every format includes the mahjong equipment (152-tile American sets, racks and other game materials), game setup, and full facilitation from start to finish. NMJL card arrangements are confirmed in your quote. We confirm the venue, tables, chairs and setup arrangements when planning your event. Your venue provides any food or drink you would like. Want a deeper look at how we run company events? See our{" "}
-              <a href="/mahjong-corporate-las-vegas" className="accent-green" style={{ textDecoration: "underline" }}>corporate mahjong events</a> page. Exhibiting at the show and want a game at your booth? See{" "}
-              <a href="/trade-show-booth-activities-las-vegas" className="accent-green" style={{ textDecoration: "underline" }}>trade show booth activities</a>.
-            </p>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="section section--mid">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-pink">Conference Activities</span></>} />
+            <QaList items={faqs} />
           </div>
         </section>
 
         <RelatedExperiences
+          surface="deep"
           heading="Planning More Than"
           accent="One Session?"
-          background="var(--navy-dark)"
-          divider
           links={[
             "/las-vegas-meeting-planner-activities",
             "/convention-activities-las-vegas",
@@ -156,31 +161,17 @@ export default function ConferenceActivitiesLasVegas() {
           ]}
         />
 
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-pink">Conference Activities</span></h2>
-            <div style={{ marginTop: "2rem" }}>
-              {faqs.map(faq => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)", textAlign: "center", borderTop: "1px solid rgba(57,230,57,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Make Your Agenda <span className="accent-green">Unforgettable</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
+        <CtaBand
+          title={<>Make Your Agenda <span className="accent-green">Unforgettable</span></>}
+          lead={
+            <>
               Tell us your group size, dates, and the time slot you want to fill. We will follow up with a custom proposal. Planning a broader program? Start with{" "}
-              <a href="/corporate-team-building-las-vegas" className="accent-green" style={{ textDecoration: "underline" }}>corporate team building</a>.
-            </p>
-            <a href="/contact?source=conference" className="btn-primary">Request a Quote</a>
-          </div>
-        </section>
+              <a href="/corporate-team-building-las-vegas" className="text-link">corporate team building</a>.
+            </>
+          }
+        >
+          <a href="/contact?source=conference" className="btn-primary">Request a Quote</a>
+        </CtaBand>
       </main>
 
       <Footer />

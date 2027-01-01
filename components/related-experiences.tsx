@@ -1,9 +1,10 @@
 /**
  * The contextual link system for the corporate and group pages. Each page picks the few
  * experiences that are the natural next step for its reader, so the cluster links to itself
- * without putting any of it in the primary nav. The card style is the one the team building
- * page already used for its related section.
+ * without putting any of it in the primary nav.
  */
+
+import SectionHead from "@/components/ui/section-head";
 
 export type ExperienceHref =
   | "/mahjong-corporate-las-vegas"
@@ -60,24 +61,19 @@ interface RelatedExperiencesProps {
   heading: string;
   accent: string;
   links: ExperienceHref[];
-  background?: string;
-  /** For a slot where the section above shares this background, so the two stay distinct. */
-  divider?: boolean;
+  surface?: "deep" | "mid";
 }
 
-export default function RelatedExperiences({ label = "Related Experiences", heading, accent, links, background = "var(--navy)", divider = false }: RelatedExperiencesProps) {
+export default function RelatedExperiences({ label = "Related Experiences", heading, accent, links, surface = "deep" }: RelatedExperiencesProps) {
   return (
-    <section style={{ padding: "5rem 2rem", background, ...(divider ? { borderTop: "1px solid rgba(57,230,57,0.15)" } : {}) }}>
-      <div className="container" style={{ maxWidth: "780px" }}>
-        <p className="section-label">{label}</p>
-        <h2 className="section-title">
-          {heading} <span className="accent-pink">{accent}</span>
-        </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "1.5rem", marginTop: "2.5rem" }}>
+    <section className={`section section--${surface}`}>
+      <div className="container">
+        <SectionHead label={label} title={<>{heading} <span className="accent-pink">{accent}</span></>} />
+        <div className={`related${links.length % 3 === 0 ? " corp-related-3" : ""}`}>
           {links.map((href) => (
-            <a key={href} href={href} style={{ display: "block", textDecoration: "none", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-              <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.4rem", color: "var(--green)" }}>{EXPERIENCES[href].title}</h3>
-              <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{EXPERIENCES[href].blurb}</p>
+            <a key={href} href={href} className="card">
+              <h3>{EXPERIENCES[href].title}</h3>
+              <p>{EXPERIENCES[href].blurb}</p>
             </a>
           ))}
         </div>

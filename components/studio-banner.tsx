@@ -1,23 +1,28 @@
-import Image from "next/image";
+import Photo from "@/components/ui/photo";
+import SectionHead from "@/components/ui/section-head";
 import { WISHBONE_ROOM } from "@/lib/studio-photos";
 
 export default function StudioBanner() {
   return (
-    <section className="studio-banner" id="studio">
+    <section className="studio-banner section section--deep" id="studio">
       <div className="container">
-        <div className="studio-banner-grid">
+        <div className="split">
           <div className="studio-banner-text">
             <span className="studio-open-badge">Now Open</span>
-            <p className="section-label">
-              Inside Lucky Hare &middot; West Sahara
-            </p>
-            <h2 className="section-title">
-              A Mahjong <span className="accent-green">Studio</span> of Our Own
-            </h2>
-            <p className="studio-banner-lede">
-              We opened a studio inside Lucky Hare at 8687 W. Sahara Ave., Suite
-              200. It has two rooms, and both of them are for you.
-            </p>
+            <SectionHead
+              label={<>Inside Lucky Hare &middot; West Sahara</>}
+              title={
+                <>
+                  A Mahjong <span className="accent-green">Studio</span> of Our Own
+                </>
+              }
+              lead={
+                <>
+                  We opened a studio inside Lucky Hare at 8687 W. Sahara Ave., Suite
+                  200. It has two rooms, and both of them are for you.
+                </>
+              }
+            />
 
             <div className="studio-room-cards">
               {/* The whole card is the link, so there is nothing nested inside it to click. */}
@@ -46,7 +51,7 @@ export default function StudioBanner() {
               </a>
             </div>
 
-            <div className="studio-banner-btns">
+            <div className="studio-banner-btns btn-row">
               <a href="/studio" className="btn-primary">
                 See the Studio
               </a>
@@ -56,16 +61,15 @@ export default function StudioBanner() {
             </div>
           </div>
 
-          <div className="studio-banner-photo">
-            <Image
-              src={WISHBONE_ROOM.src}
-              alt={WISHBONE_ROOM.alt}
-              width={WISHBONE_ROOM.width}
-              height={WISHBONE_ROOM.height}
-              sizes="(max-width: 900px) 100vw, 46vw"
-              style={{ width: "100%", height: "auto", display: "block" }}
-            />
-          </div>
+          <Photo
+            className="studio-banner-photo"
+            src={WISHBONE_ROOM.src}
+            alt={WISHBONE_ROOM.alt}
+            width={WISHBONE_ROOM.width}
+            height={WISHBONE_ROOM.height}
+            ratio="4 / 3"
+            sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 860px) 100vw, 480px"
+          />
         </div>
       </div>
     </section>

@@ -32,7 +32,6 @@ const CATEGORIES = [
   {
     slug: "jokers",
     title: "Jokers",
-    icon: "🃏",
     desc: "The most-debated topic at any mahjong table. When can jokers be used, swapped, and claimed?",
     count: 8,
     highlight: true,
@@ -40,7 +39,6 @@ const CATEGORIES = [
   {
     slug: "charleston",
     title: "The Charleston",
-    icon: "🔄",
     desc: "How many passes, blind passes, courtesy passes, and what happens when you pass wrong.",
     count: 7,
     highlight: false,
@@ -48,7 +46,6 @@ const CATEGORIES = [
   {
     slug: "calling-tiles",
     title: "Calling Tiles",
-    icon: "📢",
     desc: "Pungs, kongs, priority, and what happens when two players call the same discard.",
     count: 7,
     highlight: false,
@@ -56,7 +53,6 @@ const CATEGORIES = [
   {
     slug: "the-card",
     title: "Reading the Card",
-    icon: "🃎",
     desc: "How to read the NMJL card, what the symbols mean, and how to choose your hand.",
     count: 6,
     highlight: false,
@@ -64,7 +60,6 @@ const CATEGORIES = [
   {
     slug: "winning",
     title: "Winning",
-    icon: "🏆",
     desc: "What makes a valid mahjong, self-drawn wins, false mahjong, and wall games.",
     count: 8,
     highlight: false,
@@ -72,7 +67,6 @@ const CATEGORIES = [
   {
     slug: "scoring",
     title: "Scoring and Payment",
-    icon: "💰",
     desc: "Who pays, how much, doubles, joker-free bonuses, and wall game settlements.",
     count: 6,
     highlight: false,
@@ -80,7 +74,6 @@ const CATEGORIES = [
   {
     slug: "dead-hands",
     title: "Dead Hands",
-    icon: "❌",
     desc: "What kills a hand, when it can be saved, and whether a dead hand player still pays.",
     count: 5,
     highlight: false,
@@ -88,7 +81,6 @@ const CATEGORIES = [
   {
     slug: "etiquette",
     title: "Etiquette and Disputes",
-    icon: "🤝",
     desc: "Table talk, taking back discards, resolving disputes, and house rules vs. NMJL rules.",
     count: 6,
     highlight: false,
@@ -124,51 +116,30 @@ export default function RulesIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        {/* HERO */}
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(233,30,140,0.2)" }}>
-          <div className="container">
+      <main id="main-content" className="page">
+        <section className="page-hero page-hero--center">
+          <div className="container container--mid">
             <p className="section-label">Every Common Question, Answered</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.2rem, 7vw, 4.5rem)", marginBottom: "1.5rem" }}>
+            <h1>
               American Mahjong <span className="accent-pink">Rules Guide</span>
             </h1>
-            <p style={{ fontSize: "1.1rem", color: "rgba(255,255,255,0.7)", maxWidth: "600px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
+            <p className="lead">
               Real answers to the questions that come up mid-game. Written the way I&rsquo;d answer them at the table: no ambiguity, no legalese.
             </p>
-            <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.5)", maxWidth: "500px", margin: "0 auto" }}>
+            <p className="note rules-hero-note">
               Based on American Mahjong played with the NMJL card. Rules are updated annually when the new card releases.
             </p>
           </div>
         </section>
 
-        {/* CATEGORIES GRID */}
-        <section style={{ background: "var(--navy)", padding: "5rem 2rem" }}>
-          <div className="container" style={{ maxWidth: "960px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.2rem" }}>
+        <section className="section section--mid">
+          <div className="container">
+            <div className="rules-grid">
               {CATEGORIES.map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={`/rules/${cat.slug}`}
-                  style={{
-                    display: "block",
-                    padding: "1.8rem",
-                    background: cat.highlight ? "rgba(233,30,140,0.1)" : "rgba(255,255,255,0.04)",
-                    border: `1px solid ${cat.highlight ? "rgba(233,30,140,0.4)" : "rgba(255,255,255,0.1)"}`,
-                    borderRadius: 16,
-                    textDecoration: "none",
-                    transition: "border-color 0.15s, background 0.15s",
-                  }}
-                >
-                  <div style={{ fontSize: "2rem", marginBottom: "0.8rem" }}>{cat.icon}</div>
-                  <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "1.5rem", color: cat.highlight ? "var(--pink)" : "white", marginBottom: "0.5rem" }}>
-                    {cat.title}
-                  </h2>
-                  <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.88rem", lineHeight: 1.6, margin: 0 }}>
-                    {cat.desc}
-                  </p>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.75rem", marginTop: "1rem", marginBottom: 0 }}>
-                    {cat.count} questions &rarr;
-                  </p>
+                <Link key={cat.slug} href={`/rules/${cat.slug}`} className={`card rules-card${cat.highlight ? " card--accent" : ""}`}>
+                  <h2 className="card-title">{cat.title}</h2>
+                  <p>{cat.desc}</p>
+                  <span className="card-cue">{cat.count} questions</span>
                 </Link>
               ))}
             </div>
@@ -183,20 +154,18 @@ export default function RulesIndexPage() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section style={{ background: "var(--navy-dark)", padding: "4rem 2rem", textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-          <div className="container">
+        <section className="cta-band">
+          <div className="container container--mid">
             <p className="section-label">Still confused?</p>
-            <h2 className="section-title" style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", marginBottom: "1rem" }}>
+            <h2 className="section-title">
               Learn It Right the <span className="accent-green">First Time</span>
             </h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "500px", margin: "0 auto 2rem", lineHeight: 1.7 }}>
+            <p className="lead">
               Most rule confusion disappears after one lesson. Las Vegas players can book a beginner or intermediate session; online answers only go so far.
             </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/mahjong-lessons-las-vegas" className="btn-primary">Book a Lesson &rarr;</Link>
-              <a href="https://findmymahjgame.com/states" target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-block", padding: "0.85rem 1.8rem", border: "1px solid rgba(255,255,255,0.25)", borderRadius: 10, color: "rgba(255,255,255,0.7)", textDecoration: "none", fontWeight: 600, fontSize: "0.95rem" }}>
+            <div className="btn-row">
+              <Link href="/mahjong-lessons-las-vegas" className="btn-primary">Book a Lesson</Link>
+              <a href="https://findmymahjgame.com/states" target="_blank" rel="noopener noreferrer" className="btn-outline">
                 Find Players Near You
               </a>
             </div>

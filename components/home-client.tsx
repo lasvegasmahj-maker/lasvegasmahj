@@ -24,7 +24,7 @@ export default function HomeClient() {
   return (
     <>
       <Nav />
-      <main id="main-content">
+      <main id="main-content" className="home">
         <Hero />
         <StudioBanner />
         <PressSection />

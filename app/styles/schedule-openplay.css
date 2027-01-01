@@ -1,0 +1,196 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+
+/* ===== SCHEDULE ===== */
+
+/* A compact top: the first dates stay on the first screen. */
+.schedule-hero { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+.schedule-hero h1 { font-size: clamp(2.75rem, 1.9rem + 3vw, 4.25rem); margin-bottom: 0.9rem; }
+
+.schedule-layout { display: flex; flex-direction: column; max-width: 50rem; }
+/* On a phone the heading, the filter and the booking note sit above the list, in that order. */
+.schedule-aside { display: contents; }
+.schedule-aside .section-head { margin-bottom: 1.1rem; }
+.schedule-note { margin: 0 0 1.5rem; }
+.schedule-empty { margin-inline: 0; }
+
+#calendar .sched-filter { max-width: none; margin: 0 0 1.5rem; }
+.sched-filter-label { font-size: var(--fs-label); color: var(--text-muted); }
+.sched-filter-btn { font-size: var(--fs-small); border-color: var(--line-strong); background: var(--card); }
+.sched-filter-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.sched-filter-count { color: var(--text-muted); }
+/* The chosen filter is a solid fill, so it does not depend on telling green from white. */
+.sched-filter-btn[aria-pressed="true"] { color: var(--surface-deep); background: var(--green); border-color: var(--green); }
+.sched-filter-btn[aria-pressed="true"] .sched-filter-count { color: var(--surface-deep); }
+
+.sched-list { display: grid; gap: 2.25rem; }
+.sched-month h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 0.9rem;
+}
+.sched-month h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.sched-cards { display: grid; gap: 0.75rem; }
+
+.sched-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.1rem 1.25rem;
+}
+.sched-date {
+  flex: none;
+  width: 3.75rem;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  padding-right: 1.1rem;
+}
+.sched-day {
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  color: var(--pink-on-card);
+}
+.sched-num { font-family: var(--font-heading); font-size: 2rem; line-height: 1; color: var(--text); }
+.sched-body { flex: 1; min-width: 0; }
+.sched-title { font-family: var(--font-nav); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: var(--text); }
+.sched-when { margin-top: 0.25rem; font-size: var(--fs-card); line-height: 1.4; color: var(--text-soft); }
+.sched-room {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 1px 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.sched-room--pink { color: var(--pink-on-card); }
+.sched-room--green { color: var(--green); }
+.sched-room--gold { color: var(--gold); }
+.sched-span { margin-top: 0.45rem; font-size: var(--fs-small); color: var(--text-soft); }
+.sched-price { margin-top: 0.15rem; font-size: var(--fs-small); font-weight: 700; color: var(--text); }
+.sched-book { flex: none; text-align: right; }
+/* Sixty buttons in one list: no glow, so the list stays calm. */
+.sched-book .btn-primary { min-height: 44px; padding: 0 1.3rem; box-shadow: none; }
+/* Details is 44px tall to tap on any screen; the card gives the height back below it. */
+.sched-details { margin-top: 0; }
+.sched-details summary { min-height: 44px; padding: 12px 0; font-size: var(--fs-small); }
+.sched-card:has(.sched-details) { padding-bottom: 0.4rem; }
+.sched-card:has(.sched-details[open]) { padding-bottom: 1.1rem; }
+.sched-details p { max-width: var(--measure); font-size: var(--fs-card); color: var(--text-soft); }
+
+.schedule-ways .card { display: flex; flex-direction: column; align-items: flex-start; }
+.schedule-ways .card p { margin-bottom: 0.5rem; }
+.schedule-ways .btn-text { margin-top: auto; }
+
+@media (max-width: 860px) {
+  .schedule-hero { padding-block: 1.25rem 1.2rem; }
+  .schedule-hero .section-label { margin-bottom: 0.6rem; }
+  .schedule-hero h1 { font-size: 2.5rem; margin-bottom: 0.6rem; }
+  .schedule-hero .lead { font-size: var(--fs-body); line-height: 1.5; }
+  /* Not shown on a phone, and lazy, so a phone never downloads it. */
+  .schedule-hero-photo { display: none; }
+}
+
+@media (max-width: 768px) {
+  #calendar .sched-book .btn-primary { padding: 0 1.2rem; }
+  #calendar .sched-details, #calendar .sched-card:has(.sched-details) .sched-book { margin-top: 0.3rem; }
+  /* A card with no Details link keeps its button on the right, like every other card. */
+  #calendar .sched-card:not(:has(.sched-details)) .sched-book { justify-self: end; }
+}
+
+/* A phone in its browser shows about 660px: the label gives way so the first date is in view. */
+@media (max-width: 600px) {
+  #calendar.schedule-calendar { padding: 1.25rem var(--gutter) 3.5rem !important; }
+  #calendar .sched-filter { margin-bottom: 1.1rem; }
+  .schedule-aside .section-head { margin-bottom: 0.8rem; }
+  .schedule-aside .section-label { display: none; }
+  .sched-month h3 { margin-bottom: 0.7rem; }
+  .sched-list { gap: 1.75rem; }
+}
+
+/* On a computer the heading, the filter and the booking note stay beside the list while it scrolls.
+   64em is 1024px at the normal text size; when a reader enlarges text the list stays one column
+   instead of pushing the Book buttons off the screen. */
+@media (min-width: 64em) {
+  .schedule-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr);
+    gap: var(--gap-lg);
+    align-items: start;
+    max-width: var(--w-wide);
+  }
+  .schedule-aside { display: block; position: sticky; top: calc(var(--nav-h) + 1.25rem); }
+  .schedule-aside .section-head { margin-bottom: 1.4rem; }
+  /* One line in the side column. */
+  .schedule-aside .section-title { font-size: 2.5rem; }
+  .schedule-note { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  #calendar .sched-filter { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0.4rem; }
+  .sched-filter-label { margin-bottom: 0.2rem; }
+  .sched-filter-btn { display: flex; align-items: center; justify-content: space-between; text-align: left; padding: 0 1.1rem; }
+}
+/* A short window cannot hold the whole side column, so it scrolls with the page there. */
+@media (min-width: 64em) and (max-height: 700px) {
+  .schedule-aside { position: static; }
+}
+
+/* Large text on a narrow screen (see system.css, section 15): a session card reads top to bottom, the day and
+   date on one line, then the session, then its Book button. A card the filter hides stays hidden. */
+@media (max-width: 19.9375em) {
+  #calendar .sched-card { display: block !important; padding: 0.9rem !important; }
+  #calendar .sched-date {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: auto;
+    min-width: 0;
+    margin-bottom: 0.35rem;
+    padding-right: 0 !important;
+    border-right: 0 !important;
+    text-align: left !important;
+  }
+  #calendar .sched-book { margin-top: 0.6rem; }
+}
+
+/* ===== OPEN PLAY ===== */
+
+/* The page title breaks between its phrases, never inside one. */
+.openplay-keep { white-space: nowrap; }
+
+.openplay-price .openplay-price-line {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.8rem + 1.6vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+.openplay-price .btn-primary { width: 100%; }
+
+/* The wide photo sits between the heading and the four reasons, which run two by two. */
+.openplay-band { margin-bottom: var(--gap-lg); }
+.openplay-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-lg); }
+.openplay-reasons .qa { border-top: 1px solid var(--line); border-bottom: 0; }
+
+/* Good to Know stays stacked (price card above the two-column cards) until the side column has room. */
+@media (max-width: 1099px) {
+  .openplay-good { grid-template-columns: minmax(0, 1fr); }
+  .openplay-good .openplay-price { max-width: 28rem; }
+}
+
+@media (max-width: 700px) {
+  .openplay-reasons { grid-template-columns: minmax(0, 1fr); }
+  .openplay-reasons .qa:first-child { border-top: 0; padding-top: 0; }
+}

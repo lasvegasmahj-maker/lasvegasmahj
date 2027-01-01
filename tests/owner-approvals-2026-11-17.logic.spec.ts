@@ -18,20 +18,24 @@ const APPROVED_ALT =
   "Three mahjong tables set for play with mats, tiles, racks and tumblers, surrounded by navy velvet chairs";
 
 test("the leagues page shows the approved studio photo under its buttons, whole and loaded first", () => {
+  // The 2026-12 redesign moved the photo into the shared page hero. The hero renders the
+  // buttons first and the photo after them, so on a phone the photo still sits under them.
   const page = read(LEAGUES);
-  const buttons = page.indexOf('View the Full Schedule</a>');
-  const photo = page.indexOf("src={TABLES_SET_FOR_PLAY.src}");
-  const list = page.indexOf('id="leagues"');
-  expect(buttons).toBeGreaterThan(-1);
-  expect(photo, "the photo sits under the two buttons").toBeGreaterThan(buttons);
-  expect(photo, "and above the league list").toBeLessThan(list);
-  const image = page.slice(page.lastIndexOf("<Image", photo), page.indexOf("/>", photo));
-  expect(image).toContain("alt={TABLES_SET_FOR_PLAY.alt}");
-  expect(image).toContain('fetchPriority="high"');
-  expect(image).toMatch(/\bpriority\b|\bpreload\b|loading="eager"/);
+  const hero = page.slice(page.indexOf("<PageHero"), page.indexOf("</PageHero>"));
+  const photo = hero.indexOf("src: TABLES_SET_FOR_PLAY.src");
+  expect(photo, "the photo is the hero photo").toBeGreaterThan(-1);
+  expect(hero).toContain("View the Full Schedule</a>");
+  expect(page.indexOf("</PageHero>"), "and above the league list").toBeLessThan(page.indexOf('id="leagues"'));
+  const props = hero.slice(hero.lastIndexOf("photo={{", photo), hero.indexOf("}}", photo));
+  expect(props).toContain("alt: TABLES_SET_FOR_PLAY.alt");
   // The frame has the photo's own shape, so nothing is cropped.
   expect(TABLES_SET_FOR_PLAY.width / TABLES_SET_FOR_PLAY.height).toBe(4 / 3);
-  expect(page.slice(page.lastIndexOf("<div", photo), photo)).toContain('aspectRatio: "4 / 3"');
+  expect(props).toContain('ratio: "4 / 3"');
+  const pageHero = read("components/ui/page-hero.tsx");
+  expect(pageHero.indexOf("{children ?"), "buttons render before the photo").toBeLessThan(pageHero.indexOf("<Photo"));
+  expect(pageHero).toMatch(/<Photo [^>]*\bpriority\b/);
+  const component = read("components/ui/photo.tsx");
+  expect(component).toContain('priority={priority} fetchPriority={priority ? "high" : undefined}');
 });
 
 test("the leagues photo's description is the approved wording: no room, no league, no event", () => {
@@ -42,9 +46,10 @@ test("the leagues photo's description is the approved wording: no room, no leagu
   }
   // No caption: the only words the photo adds are its description.
   const page = read(LEAGUES);
-  const block = page.slice(page.indexOf("src={TABLES_SET_FOR_PLAY.src}"), page.indexOf('id="leagues"'));
-  expect(block).not.toContain("<p");
-  expect(block).not.toContain("<figcaption");
+  const at = page.indexOf("src: TABLES_SET_FOR_PLAY.src");
+  expect(at).toBeGreaterThan(-1);
+  const props = page.slice(page.lastIndexOf("photo={{", at), page.indexOf("}}", at));
+  expect(props).not.toContain("caption");
 });
 
 test("the leagues photo is the exact file the owner approved, and it is in the verified list", () => {
@@ -81,6 +86,18 @@ test("every studio photo file in public/ is one the owner identified", () => {
   const files = fs.readdirSync(path.join(ROOT, "public")).filter((f) => /^studio-.*\.(jpe?g|png|webp|avif)$/i.test(f));
   for (const file of files) expect(listed, `public/${file} is not in lib/studio-photos.ts`).toContain(file);
   expect(files.length).toBe(STUDIO_PHOTOS.length);
+});
+
+test("public/ serves no photo that no page, component or data file names", () => {
+  // Everything in public/ is reachable at its own address, so a photo nobody placed must not sit there.
+  const source = ["app", "components", "lib"]
+    .flatMap((dir) => fs.readdirSync(path.join(ROOT, dir), { recursive: true, encoding: "utf8" }).map((f) => path.join(dir, f)))
+    .filter((f) => /\.(tsx?|css)$/.test(f))
+    .map((f) => read(f))
+    .join("\n");
+  const photos = fs.readdirSync(path.join(ROOT, "public")).filter((f) => /\.(jpe?g|png|webp|avif|heic)$/i.test(f));
+  expect(photos.length).toBeGreaterThan(0);
+  for (const file of photos) expect(source, `public/${file} is not used anywhere`).toContain(file);
 });
 
 test("the leagues page's sitemap date is the day its photo was approved", () => {

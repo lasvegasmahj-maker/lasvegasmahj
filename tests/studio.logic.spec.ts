@@ -381,11 +381,15 @@ test.describe("internal linking is deliberate, not stuffed", () => {
   });
 
   test("the nav gives Studio a top level slot, above About", () => {
+    // The 2026-12 redesign lists the menu once, as data, and renders it with LINKS.map.
     const nav = read("components/nav.tsx");
-    expect(nav.indexOf('href="/studio"')).toBeLessThan(nav.indexOf('href="/about"'));
+    const list = nav.slice(nav.indexOf("const LINKS = ["), nav.indexOf("];", nav.indexOf("const LINKS = [")));
+    expect(nav).toMatch(/LINKS\.map\(/);
+    expect(list.indexOf('href: "/studio"'), "Studio is listed").toBeGreaterThan(-1);
+    expect(list.indexOf('href: "/studio"')).toBeLessThan(list.indexOf('href: "/about"'));
     // The existing items all survive.
     for (const href of ["/about", "/schedule", "/mahjong-lessons-las-vegas", "/ask", "/#shop", "/mahjong-parties-las-vegas", "/mahjong-corporate-las-vegas", "/contact"]) {
-      expect(nav, `nav lost ${href}`).toContain(`href="${href}"`);
+      expect(list, `nav lost ${href}`).toContain(`href: "${href}"`);
     }
   });
 });

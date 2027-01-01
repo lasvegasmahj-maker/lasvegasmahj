@@ -52,8 +52,8 @@ const nextConfig: NextConfig = {
       },
       {
         // Safe to cache forever only because the filename carries the version:
-        // a new texture ships as tile-texture-v3, never as a new body for this URL.
-        source: "/tile-texture-v2.:ext(webp|jpg)",
+        // a new texture ships as tile-texture-v4, never as a new body for these URLs.
+        source: "/tile-texture-:file(v2\\.jpg|v3\\.avif)",
         headers: [
           {
             key: "Cache-Control",

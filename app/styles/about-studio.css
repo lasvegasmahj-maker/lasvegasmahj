@@ -1,0 +1,116 @@
+/* Loaded after globals.css, so rules here win at equal specificity. */
+
+/* ===== ABOUT PAGE (/about) ===== */
+
+/* The hero photo is a 4 by 5 portrait frame; the 3 by 4 studio photo fills it with only a sliver trimmed. */
+.about .hero-split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.about .hero-split .page-hero-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-photo);
+  background: var(--surface-mid);
+}
+.about .hero-split .page-hero-photo img {
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* The second sentence of the hero line wraps as one piece, never after "18". */
+.about-keep { display: inline-block; }
+
+/* Five cards as three over two, so the block ends in a full row. */
+.about-experience { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+.about-experience > .card { grid-column: span 2; }
+.about-experience > .card:nth-child(n + 4) { grid-column: span 3; }
+
+/* A short review keeps its own height instead of stretching to match its neighbours. */
+.about .reviews { align-items: start; }
+
+.about .reviews + .about-winners-grid { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+.about .about-winners-grid { gap: var(--gap); }
+
+@media (min-width: 861px) {
+  /* The portrait column matches the photo's size setting. */
+  .about-story { grid-template-columns: 380px minmax(0, 1fr); }
+}
+
+@media (max-width: 1023px) {
+  .about-experience { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-experience > .card, .about-experience > .card:nth-child(n + 4) { grid-column: auto; }
+  .about-experience > .card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .about .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { max-width: 24rem; margin-inline: auto; }
+}
+
+@media (max-width: 768px) {
+  .about-experience { grid-template-columns: minmax(0, 1fr); }
+  .about-experience > .card:last-child { grid-column: auto; }
+  /* Icon beside the card title, so five cards stay short on a phone. */
+  .about-experience > .card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.9rem; }
+  .about-experience > .card .icon-chip, .about-experience > .card h3 { margin-bottom: 0; }
+  .about-experience > .card p { grid-column: 1 / -1; margin-top: 0.75rem; }
+}
+
+/* Large text on a narrow screen (see system.css, section 15): the icon sits above the card title. */
+@media (max-width: 19.9375em) {
+  .about-experience > .card { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; }
+  .about-experience > .card p { margin-top: 0; }
+}
+
+/* ===== STUDIO PAGE (/studio) ===== */
+
+.studio .page-hero .section-label .pill { display: block; width: fit-content; margin-bottom: 0.9rem; }
+
+/* Room cards: the photo sits whole at the top, the room name keeps the big heading face. */
+.studio-space { display: flex; flex-direction: column; }
+.studio-space .photo-frame img { border-radius: var(--r-md); box-shadow: none; }
+.studio-space h3.section-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin: 1.35rem 0 0.75rem;
+}
+
+.studio-door { width: 100%; max-width: 21rem; justify-self: center; }
+@media (min-width: 861px) {
+  /* The door photo fills its own column, so it ends on the page edge like the photo in every other split. */
+  .studio-visit { grid-template-columns: minmax(0, 1fr) 21rem; }
+}
+
+/* The FOX5 cards (frozen component), drawn from the shared tokens. */
+.studio #press .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.studio .press-cards { max-width: 60rem; margin: 0 auto; gap: var(--gap); }
+.studio .press-card { background: var(--card); border-color: var(--line); }
+.studio .press-card:hover { background: var(--card-hover); }
+.studio .press-card-body { padding: 1.25rem 1.5rem 1.4rem; gap: 0.4rem; }
+.studio .press-card-outlet { font-size: var(--fs-label); letter-spacing: 0.14em; }
+.studio .press-card-headline { font-family: var(--font-nav); font-size: var(--fs-h3); line-height: 1.4; }
+.studio .press-card-date { font-size: var(--fs-small); color: var(--text-muted); }
+.studio .press-card-cta { font-size: 0.875rem; letter-spacing: 0.04em; text-transform: none; padding-top: 0.5rem; }
+.studio .press-card-play { width: 56px; height: 56px; }
+.studio .press-credit { font-size: var(--fs-label); color: var(--text-faint); margin-top: 0.25rem; }
+
+@media (max-width: 860px) {
+  .studio-door { max-width: 18rem; }
+}
+
+@media (max-width: 768px) {
+  .studio .press-card-art { aspect-ratio: 16 / 9; }
+  .studio .press-card-body { padding: 1rem 1.1rem 1.1rem; }
+  .studio .press-card-headline { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio .press-card:hover { transform: none; }
+}

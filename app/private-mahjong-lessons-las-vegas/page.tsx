@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import { ogBase, OG_SHAUNA } from "@/lib/og";
 import SubpageNav from "@/components/subpage-nav";
 import Footer from "@/components/footer";
+import PageHero from "@/components/ui/page-hero";
+import TrustStrip from "@/components/ui/trust-strip";
+import SectionHead from "@/components/ui/section-head";
+import Steps from "@/components/ui/steps";
+import QaList from "@/components/ui/qa-list";
+import Photo from "@/components/ui/photo";
+import Icon from "@/components/ui/icon";
+import CtaBand from "@/components/ui/cta-band";
 
 export const metadata: Metadata = {
   title: "Private Mahjong Lessons in Las Vegas",
@@ -55,13 +63,13 @@ const breadcrumb = {
 };
 
 const whoFor = [
-  { title: "You want to set the speed", desc: "Go as slowly as you like on the parts that are hard, and skip ahead on the parts that click. Nothing moves until you are ready." },
-  { title: "The class calendar does not fit", desc: "We find a time that works for you instead of the other way around." },
-  { title: "You would rather not learn in a group", desc: "Plenty of people want to make their mistakes quietly first. That is a completely normal way to start." },
-  { title: "You already play and want to fix something", desc: "Bring the specific thing that trips you up and we will work on that, and only that, for as long as it takes." },
-  { title: "You are learning with your own people", desc: "A couple, a few friends, a mother and daughter. Bring your own table and we teach the group you already have." },
-  { title: "You want a refresher before open play", desc: "One session to shake off the rust so you can walk into a room of players and sit down without hesitating." },
-];
+  { icon: "clock", title: "You want to set the speed", desc: "Go as slowly as you like on the parts that are hard, and skip ahead on the parts that click. Nothing moves until you are ready." },
+  { icon: "calendar", title: "The class calendar does not fit", desc: "We find a time that works for you instead of the other way around." },
+  { icon: "user", title: "You would rather not learn in a group", desc: "Plenty of people want to make their mistakes quietly first. That is a completely normal way to start." },
+  { icon: "tile", title: "You already play and want to fix something", desc: "Bring the specific thing that trips you up and we will work on that, and only that, for as long as it takes." },
+  { icon: "users", title: "You are learning with your own people", desc: "A couple, a few friends, a mother and daughter. Bring your own table and we teach the group you already have." },
+  { icon: "play", title: "You want a refresher before open play", desc: "One session to shake off the rust so you can walk into a room of players and sit down without hesitating." },
+] as const;
 
 const steps = [
   { num: "01", title: "Tell Me Where You Are Starting", desc: "Complete beginner, lapsed player, or somewhere in between. I ask a few questions before we book so the first session starts in the right place." },
@@ -78,34 +86,38 @@ export default function PrivateMahjongLessons() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c") }} />
       <SubpageNav />
 
-      <main id="main-content" style={{ paddingTop: "80px" }}>
-        {/* HERO */}
-        <section style={{ background: "var(--navy-dark)", padding: "5rem 2rem 4rem", textAlign: "center", borderBottom: "1px solid rgba(233,30,140,0.2)" }}>
-          <div className="container">
-            <p className="section-label">Las Vegas, NV &middot; Inside Lucky Hare</p>
-            <h1 className="section-title" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)", marginBottom: "1.5rem" }}>
-              Private <span className="accent-pink">Mahjong Lessons</span> at Our Studio
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "rgba(255,255,255,0.7)", maxWidth: "620px", margin: "0 auto 2rem", lineHeight: 1.75 }}>
-              Just you at the table, or you and the people you choose. We teach at your pace, in a quiet room, with no class to keep up with and no one watching.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=private-lessons" className="btn-primary">Ask About a Private Lesson</a>
-              <a href="/mahjong-lessons-las-vegas" className="btn-outline">See Group Classes</a>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" className="page private-lessons">
+        <PageHero
+          label={<>Las Vegas, NV &middot; Inside Lucky Hare</>}
+          title={<>Private <span className="accent-pink">Mahjong Lessons</span> at Our Studio</>}
+          lead="Just you at the table, or you and the people you choose. We teach at your pace, in a quiet room, with no class to keep up with and no one watching."
+          photo={{
+            src: "/lvm-four-players-neon-wall.jpg",
+            alt: "Four smiling players stand together in front of the studio's tile wallpaper and Let's Mahjong neon sign.",
+            width: 2000,
+            height: 1500,
+            ratio: "6 / 5",
+            focus: "center 60%",
+          }}
+        >
+          <a href="/contact?source=private-lessons" className="btn-primary">Ask About a Private Lesson</a>
+          <a href="/mahjong-lessons-las-vegas" className="btn-outline">See Group Classes</a>
+        </PageHero>
+
+        <TrustStrip />
 
         {/* WHO IT IS FOR */}
-        <section className="tile-bg" style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
+        <section className="section section--mid">
           <div className="container">
-            <p className="section-label">Who It Is For</p>
-            <h2 className="section-title">When a <span className="accent-green">Private Lesson</span> Makes Sense</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.2rem", marginTop: "2.5rem" }}>
+            <SectionHead label="Who It Is For" title={<>When a <span className="accent-green">Private Lesson</span> Makes Sense</>} />
+            <div className="grid-3">
               {whoFor.map(item => (
-                <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "1.8rem" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.5rem" }}>{item.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.95rem", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
+                <div key={item.title} className="card">
+                  <div className="private-lessons-who">
+                    <Icon name={item.icon} chip="green" />
+                    <h3>{item.title}</h3>
+                  </div>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -113,107 +125,98 @@ export default function PrivateMahjongLessons() {
         </section>
 
         {/* HOW IT RUNS */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "680px" }}>
-            <p className="section-label">The Session</p>
-            <h2 className="section-title">How a Private Lesson <span className="accent-pink">Runs</span></h2>
-            {steps.map(step => (
-              <div key={step.num} style={{ display: "flex", gap: "1.5rem", padding: "1.5rem 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                <div style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", color: "var(--pink)", opacity: 0.4, flexShrink: 0, lineHeight: 1 }}>{step.num}</div>
-                <div>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.3rem" }}>{step.title}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
+        <section className="section section--deep">
+          <div className="container">
+            <SectionHead label="The Session" title={<>How a Private Lesson <span className="accent-pink">Runs</span></>} />
+            <Steps steps={steps} cols />
           </div>
         </section>
 
         {/* THE DIFFERENCE */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">The Difference</p>
-            <h2 className="section-title">What Changes When the Table Is <span className="accent-green">Yours</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginBottom: "1rem" }}>
-              In a class, the pace belongs to the room. Someone always has the question you were about to ask, and someone always wants to move on before you are done. That is a good way to learn and most people love it.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginBottom: "1rem" }}>
-              A private lesson is a different thing. We stay on the Charleston for forty minutes if the Charleston is what is bothering you. We deal the same kind of hand over and over until you see the pattern without looking. You ask the question you did not want to ask in front of anyone, and we answer it properly.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85 }}>
-              Neither one is better. They are for different people, and sometimes for the same person at different times. If you would rather learn alongside other beginners, our{" "}
-              <a href="/mahjong-lessons-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>group classes</a> are a very good place to start.
-            </p>
+        <section className="section section--mid">
+          <div className="container split split--aside split--top">
+            <SectionHead label="The Difference" title={<>What Changes When the Table Is <span className="accent-green">Yours</span></>} />
+            <div className="prose">
+              <p>
+                In a class, the pace belongs to the room. Someone always has the question you were about to ask, and someone always wants to move on before you are done. That is a good way to learn and most people love it.
+              </p>
+              <p>
+                A private lesson is a different thing. We stay on the Charleston for forty minutes if the Charleston is what is bothering you. We deal the same kind of hand over and over until you see the pattern without looking. You ask the question you did not want to ask in front of anyone, and we answer it properly.
+              </p>
+              <p>
+                Neither one is better. They are for different people, and sometimes for the same person at different times. If you would rather learn alongside other beginners, our{" "}
+                <a href="/mahjong-lessons-las-vegas">group classes</a> are a very good place to start.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* WHERE WE MEET */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "760px" }}>
-            <p className="section-label">The Studio</p>
-            <h2 className="section-title"><span className="accent-pink">Where</span> We Meet</h2>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginBottom: "1rem" }}>
-              Private lessons are taught at our studio inside Lucky Hare on West Sahara. It is a real table in a quiet room, set up for teaching and nothing else. The tiles are out, the racks are placed, and the cards are on the table before you arrive, so the session starts the moment you sit down.
-            </p>
-            <p style={{ color: "rgba(255,255,255,0.7)", lineHeight: 1.85, marginBottom: "1.5rem" }}>
-              It is also where group classes and open play happen, which matters more than it sounds. When you are ready to play with other people, you will already know the table, the room, and the way a session runs. In home sessions are available by request.
-            </p>
-            <address style={{ fontStyle: "normal", color: "rgba(255,255,255,0.6)", lineHeight: 1.8, borderLeft: "3px solid var(--pink)", paddingLeft: "1.25rem" }}>
-              <strong style={{ color: "rgba(255,255,255,0.85)" }}>Las Vegas Mahjong Studio</strong>
-              <br />Inside Lucky Hare
-              <br />8687 W. Sahara Ave., Suite 200
-              <br />Las Vegas, NV 89117
-            </address>
+        <section className="section section--deep">
+          <div className="container split">
+            <div>
+              <SectionHead label="The Studio" title={<><span className="accent-pink">Where</span> We Meet</>} />
+              <div className="prose">
+                <p>
+                  Private lessons are taught at our studio inside Lucky Hare on West Sahara. It is a real table in a quiet room, set up for teaching and nothing else. The tiles are out, the racks are placed, and the cards are on the table before you arrive, so the session starts the moment you sit down.
+                </p>
+                <p>
+                  It is also where group classes and open play happen, which matters more than it sounds. When you are ready to play with other people, you will already know the table, the room, and the way a session runs. In home sessions are available by request.
+                </p>
+                <address className="place">
+                  <strong>Las Vegas Mahjong Studio</strong>
+                  <br />Inside Lucky Hare
+                  <br />8687 W. Sahara Ave., Suite 200
+                  <br />Las Vegas, NV 89117
+                </address>
+              </div>
+            </div>
+            <Photo
+              src="/lvm-tile-wall-neon-sign.jpg"
+              alt="A wall of mahjong tile wallpaper with a neon sign that reads Let's Mahjong."
+              width={1472}
+              height={1658}
+              className="private-lessons-place"
+              ratio="3 / 2"
+              focus="center 13%"
+              sizes="(max-width: 599px) calc(100vw - 40px), 380px"
+            />
           </div>
         </section>
 
         {/* PRICING */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)", textAlign: "center" }}>
-          <div className="container" style={{ maxWidth: "580px" }}>
+        <section className="section section--mid section--center">
+          <div className="callout">
             <p className="section-label">Pricing</p>
             <h2 className="section-title">Contact for <span className="accent-green">Pricing</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: "2rem" }}>
+            <p>
               Private lessons are priced per session, and what you need shapes what it costs. Tell me what you are hoping to get out of it and I will send you the details.
             </p>
-            <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
+            <div className="btn-row">
               <a href="/contact?source=private-lessons" className="btn-primary">Ask About a Private Lesson</a>
             </div>
           </div>
         </section>
 
         {/* FAQ */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy-dark)" }}>
-          <div className="container" style={{ maxWidth: "720px" }}>
-            <p className="section-label">Questions?</p>
-            <h2 className="section-title">FAQ: <span className="accent-pink">Private Lessons</span></h2>
-            <div style={{ marginTop: "2rem" }}>
-              {faqs.map(faq => (
-                <div key={faq.q} style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "1.5rem 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-nav)", fontSize: "1rem", fontWeight: 700, color: "var(--white)", marginBottom: "0.6rem" }}>{faq.q}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
-                </div>
-              ))}
-            </div>
-            <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.9rem", lineHeight: 1.7, marginTop: "2rem" }}>
+        <section className="section section--deep">
+          <div className="container container--prose">
+            <SectionHead label="Questions?" title={<>FAQ: <span className="accent-pink">Private Lessons</span></>} />
+            <QaList items={faqs} />
+            <p className="note">
               Planning a celebration rather than a lesson? See{" "}
-              <a href="/mahjong-parties-las-vegas" style={{ color: "var(--green)", fontWeight: 600 }}>mahjong parties</a>.
+              <a href="/mahjong-parties-las-vegas">mahjong parties</a>.
             </p>
           </div>
         </section>
 
-        {/* CTA */}
-        <section style={{ padding: "5rem 2rem", background: "var(--navy)", textAlign: "center", borderTop: "1px solid rgba(233,30,140,0.15)" }}>
-          <div className="container">
-            <h2 className="section-title">Ready When <span className="accent-pink">You Are</span></h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", maxWidth: "520px", margin: "1rem auto 2rem", lineHeight: 1.7 }}>
-              Send a note with what you are looking for and roughly when you are free. No experience needed, and no wrong place to start.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/contact?source=private-lessons" className="btn-primary">Ask About a Private Lesson</a>
-              <a href="/schedule" className="btn-outline">See the Class Schedule</a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title={<>Ready When <span className="accent-pink">You Are</span></>}
+          lead="Send a note with what you are looking for and roughly when you are free. No experience needed, and no wrong place to start."
+        >
+          <a href="/contact?source=private-lessons" className="btn-primary">Ask About a Private Lesson</a>
+          <a href="/schedule" className="btn-outline">See the Class Schedule</a>
+        </CtaBand>
       </main>
 
       <Footer />

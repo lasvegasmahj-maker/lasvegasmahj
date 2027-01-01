@@ -11,7 +11,7 @@ const LEARN_URL = "https://www.fox5vegas.com/video/2026/09/02/learn-play-america
 const noSidewaysScroll = (page: import("@playwright/test").Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
-test("the leagues page shows the approved photo between its buttons and the league list", async ({ page }) => {
+test("the leagues page shows the approved photo in its hero, above the league list", async ({ page }) => {
   await page.goto("/mahjong-leagues-las-vegas");
   const photo = page.locator(`main img[alt="${APPROVED_ALT}"]`);
   await expect(photo).toHaveCount(1);
@@ -24,7 +24,12 @@ test("the leagues page shows the approved photo between its buttons and the leag
   const buttons = await page.getByRole("link", { name: "View the Full Schedule" }).first().boundingBox();
   const box = await photo.boundingBox();
   const list = await page.locator("#leagues").boundingBox();
-  expect(box!.y).toBeGreaterThan(buttons!.y + buttons!.height);
+  // The 2026-12 redesign put the photo in the page hero: beside the heading and buttons on a
+  // wide screen, under the buttons once the hero stacks.
+  await expect(page.locator("main .page-hero").first().locator(`img[alt="${APPROVED_ALT}"]`)).toHaveCount(1);
+  const stacked = await page.locator("main .hero-split").first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length === 1);
+  if (stacked) expect(box!.y).toBeGreaterThan(buttons!.y + buttons!.height);
+  else expect(box!.x, "the photo sits beside the buttons, not over them").toBeGreaterThan(buttons!.x + buttons!.width);
   expect(box!.y + box!.height).toBeLessThanOrEqual(list!.y);
   expect(box!.width, "the photo frame is at most 760 pixels wide").toBeLessThanOrEqual(760);
   expect(Math.abs(box!.width / box!.height - 4 / 3), "the whole photo shows, in its own 4:3 shape").toBeLessThan(0.02);

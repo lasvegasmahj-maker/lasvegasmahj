@@ -36,6 +36,9 @@ test.describe("site regression", () => {
   test("tablet widths get a working menu button and an unobstructed CTA", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop project only");
     for (const width of [1024, 820]) {
+      // A blank page first: resizing an open page starts photo requests that the next line would
+      // abandon, and the local server then never answers the next request for the same photo.
+      await page.goto("about:blank");
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       const toggle = page.locator(".nav-toggle");
