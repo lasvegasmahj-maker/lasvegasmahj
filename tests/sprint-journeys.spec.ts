@@ -135,7 +135,7 @@ test.describe("schedule Book links say which session they book", () => {
     test.skip(count === 0, "no sessions on the calendar right now");
 
     const names: string[] = [];
-    const cardTexts: string[] = [];
+    const targets: string[] = [];
     for (let i = 0; i < count; i++) {
       const card = cards.nth(i);
       const link = card.locator(".sched-book a");
@@ -149,8 +149,14 @@ test.describe("schedule Book links say which session they book", () => {
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAccessibleName(name!);
       names.push(name!);
-      cardTexts.push(await card.innerText());
+      targets.push((await link.getAttribute("href")) ?? "");
     }
-    expect(new Set(names).size, "two different sessions share a link name").toBe(new Set(cardTexts).size);
+    // A session is told apart by where its Book link goes. Card text is not enough: the same
+    // class at the same time on two days can show the same words.
+    const targetsByName = new Map<string, Set<string>>();
+    names.forEach((n, i) => targetsByName.set(n, (targetsByName.get(n) ?? new Set<string>()).add(targets[i])));
+    for (const [n, set] of targetsByName) {
+      expect(set.size, `two different sessions share the link name "${n}"`).toBe(1);
+    }
   });
 });
